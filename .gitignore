@@ -2,6 +2,7 @@
 .sass-cache
 coverage
 .idea/
+.vscode/
 .cache/
 .cache-loader/
 vendor/*
