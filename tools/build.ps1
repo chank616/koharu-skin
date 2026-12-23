@@ -11,7 +11,8 @@ if (Test-Path ./public/app) {
 }
 
 # Run webpack
-yarn build
+bun run build
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
 if ($Simple) {
     exit

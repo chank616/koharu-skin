@@ -9,6 +9,7 @@
   "author": "printempw",
   "license": "MIT",
   "private": true,
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "dev": "webpack serve",
     "build": "webpack --env production --progress",
