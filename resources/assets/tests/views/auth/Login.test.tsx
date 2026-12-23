@@ -91,7 +91,7 @@ describe('submit form', () => {
         keep: false,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
   })
 
   it('too many fails', async () => {
@@ -117,8 +117,8 @@ describe('submit form', () => {
         keep: false,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
-    expect(queryByText(t('auth.tooManyFails.captcha'))).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
+    await waitFor(() => expect(queryByText(t('auth.tooManyFails.captcha'))).toBeInTheDocument())
     expect(queryByAltText(t('auth.captcha'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.confirm')))
@@ -159,7 +159,7 @@ describe('submit form', () => {
         keep: false,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
   })
 
   it('too many fails with invisible recaptcha', async () => {
@@ -186,7 +186,7 @@ describe('submit form', () => {
         keep: false,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByText(t('auth.tooManyFails.recaptcha'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.confirm')))

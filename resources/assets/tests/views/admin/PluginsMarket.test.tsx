@@ -52,7 +52,7 @@ test('install a plugin after first page', async () => {
       name: fixture.name,
     }),
   )
-  expect(queryByText(t('admin.installPlugin'))).toBeDisabled()
+  await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeDisabled())
 
   fireEvent.click(getByText('1'))
   expect(queryAllByText(t('admin.installPlugin'))[0]).toBeEnabled()
@@ -119,8 +119,8 @@ describe('install plugin', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText(t('admin.installPlugin'))).toBeDisabled()
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeDisabled())
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
   })
 
@@ -136,8 +136,8 @@ describe('install plugin', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
-    expect(queryByText(t('admin.installPlugin'))).toBeEnabled()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
+    await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeEnabled())
 
     fireEvent.click(getByText(t('general.confirm')))
   })
@@ -158,7 +158,7 @@ describe('install plugin', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByText('version is too low')).toBeInTheDocument()
     expect(queryByText(t('admin.installPlugin'))).toBeEnabled()
 
@@ -206,7 +206,7 @@ describe('update plugin', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByText(t('admin.updatePlugin'))).not.toBeInTheDocument()
     expect(queryByText(t('admin.installPlugin'))).toBeDisabled()
   })

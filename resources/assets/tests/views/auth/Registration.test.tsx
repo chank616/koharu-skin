@@ -67,7 +67,7 @@ test('succeeded', async () => {
       captcha: 'a',
     }),
   )
-  expect(queryByText('ok')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
   expect(getByRole('status')).toHaveClass('alert-success')
 })
 
@@ -101,7 +101,7 @@ test('failed', async () => {
       captcha: 'a',
     }),
   )
-  expect(queryByText('failed')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
 })
 
 test('register with new player', async () => {
@@ -135,5 +135,5 @@ test('register with new player', async () => {
       captcha: 'a',
     }),
   )
-  expect(queryByText('ok')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
 })

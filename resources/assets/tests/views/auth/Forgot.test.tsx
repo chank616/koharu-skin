@@ -26,7 +26,7 @@ describe('submit', () => {
         captcha: 'abc',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
   })
 
   it('failed', async () => {
@@ -47,6 +47,6 @@ describe('submit', () => {
         captcha: 'abc',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
   })
 })

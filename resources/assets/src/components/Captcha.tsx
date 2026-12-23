@@ -16,7 +16,7 @@ type State = {
 
 class Captcha extends React.Component<Record<string, unknown>, State> {
   state: State
-  ref: React.MutableRefObject<Reaptcha | null>
+  ref: React.RefObject<Reaptcha | null>
 
   constructor(props: Record<string, unknown>) {
     super(props)

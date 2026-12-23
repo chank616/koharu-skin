@@ -136,7 +136,7 @@ test('set as avatar', async () => {
   fireEvent.click(getByText(t('general.confirm')))
   await waitFor(() => expect(fetch.post).toHaveBeenCalledTimes(1))
 
-  expect(queryByText('ok')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
   expect(getByRole('status')).toHaveClass('alert-success')
 })
 
@@ -233,7 +233,7 @@ describe('edit texture name', () => {
         name: 't',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('t')).toBeInTheDocument()
   })
@@ -260,7 +260,7 @@ describe('edit texture name', () => {
         name: 't',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixtureSkin.name)).toBeInTheDocument()
   })
@@ -300,7 +300,7 @@ describe('edit texture type', () => {
         type: 'alex',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('alex')).toBeInTheDocument()
   })
@@ -320,7 +320,7 @@ describe('edit texture type', () => {
         type: 'alex',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText('steve')).toBeInTheDocument()
   })
@@ -366,7 +366,7 @@ describe('add to closet', () => {
         name: 't',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('2')).toBeInTheDocument()
   })
@@ -390,7 +390,7 @@ describe('add to closet', () => {
         name: 't',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText('1')).toBeInTheDocument()
   })
@@ -414,7 +414,7 @@ describe('remove from closet', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(`/user/closet/${fixtureSkin.tid}`),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('0')).toBeInTheDocument()
   })
@@ -430,7 +430,7 @@ describe('remove from closet', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(`/user/closet/${fixtureSkin.tid}`),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText('1')).toBeInTheDocument()
   })
@@ -487,7 +487,7 @@ describe('report texture', () => {
         reason: 'illegal',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -510,7 +510,7 @@ describe('report texture', () => {
         reason: 'illegal',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -544,7 +544,7 @@ describe('change privacy', () => {
     await waitFor(() =>
       expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText(t('skinlib.setAsPublic'))).toBeInTheDocument()
   })
@@ -561,7 +561,7 @@ describe('change privacy', () => {
     await waitFor(() =>
       expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(t('skinlib.setAsPublic'))).toBeInTheDocument()
   })
@@ -582,7 +582,7 @@ describe('change privacy', () => {
     await waitFor(() =>
       expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
     )
-    expect(queryByText('duplicated')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('duplicated')).toBeInTheDocument())
     expect(queryByText(t('skinlib.setAsPublic'))).toBeInTheDocument()
     fireEvent.click(getByText(t('user.viewInSkinlib')))
   })
@@ -604,7 +604,7 @@ describe('change privacy', () => {
       expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
     )
 
-    expect(queryByText('duplicated')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('duplicated')).toBeInTheDocument())
     expect(queryByText(t('skinlib.setAsPublic'))).toBeInTheDocument()
     fireEvent.click(getByText(t('general.cancel')))
   })
@@ -636,7 +636,7 @@ describe('delete texture', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.texture.delete(fixtureSkin.tid)),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
 
   })
@@ -652,7 +652,7 @@ describe('delete texture', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.texture.delete(fixtureSkin.tid)),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })

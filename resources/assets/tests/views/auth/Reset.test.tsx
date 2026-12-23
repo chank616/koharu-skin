@@ -40,7 +40,7 @@ test('succeeded', async () => {
       { password: 'password' },
     ),
   )
-  expect(queryByText('ok')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
   expect(getByRole('status')).toHaveClass('alert-success')
 })
 
@@ -61,5 +61,5 @@ test('failed', async () => {
       { password: 'password' },
     ),
   )
-  expect(queryByText('failed')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
 })

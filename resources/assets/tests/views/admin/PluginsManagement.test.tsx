@@ -77,9 +77,9 @@ describe('enable plugin', () => {
         name: 'a',
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    expect(getByTitle(t('admin.disablePlugin'))).toBeChecked()
+    await waitFor(() => expect(getByTitle(t('admin.disablePlugin'))).toBeChecked())
   })
 
   it('failed', async () => {
@@ -134,9 +134,9 @@ describe('disable plugin', () => {
         name: 'a',
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    expect(getByTitle(t('admin.enablePlugin'))).not.toBeChecked()
+    await waitFor(() => expect(getByTitle(t('admin.enablePlugin'))).not.toBeChecked())
   })
 
   it('failed', async () => {
@@ -156,7 +156,7 @@ describe('disable plugin', () => {
       action: 'disable',
       name: 'a',
     })
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -198,7 +198,7 @@ describe('delete plugin', () => {
         name: 'a',
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('My Plugin')).toBeNull()
   })
@@ -223,7 +223,7 @@ describe('delete plugin', () => {
       action: 'delete',
       name: 'a',
     })
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText('My Plugin')).not.toBeNull()
   })
@@ -264,7 +264,7 @@ describe('upload plugin archive', () => {
     const formData = fetch.post.mock.calls[0]![1] as FormData
     expect(formData.get('file')).toStrictEqual(file)
     expect(queryByText('plugin.zip')).not.toBeInTheDocument()
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -290,7 +290,7 @@ describe('upload plugin archive', () => {
       )
     })
     expect(queryByText('plugin.zip')).toBeInTheDocument()
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -322,7 +322,7 @@ describe('submit remote URL', () => {
     expect(
       queryByDisplayValue('https://example.com/a.zip'),
     ).not.toBeInTheDocument()
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -350,7 +350,7 @@ describe('submit remote URL', () => {
       })
     })
     expect(queryByDisplayValue('https://example.com/a.zip')).toBeInTheDocument()
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })

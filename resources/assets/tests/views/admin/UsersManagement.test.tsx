@@ -277,7 +277,7 @@ describe('update email', () => {
         email: 'd@e.f',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText('d@e.f')).toBeInTheDocument()
   })
@@ -301,7 +301,7 @@ describe('update email', () => {
         email: 'd@e.f',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
@@ -349,7 +349,7 @@ describe('update nickname', () => {
         nickname: 'kumiko',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText('kumiko')).toBeInTheDocument()
   })
@@ -373,7 +373,7 @@ describe('update nickname', () => {
         nickname: 'kumiko',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.nickname)).toBeInTheDocument()
   })
@@ -413,7 +413,7 @@ describe('update score', () => {
         score: 999,
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText('999')).toBeInTheDocument()
   })
@@ -437,7 +437,7 @@ describe('update score', () => {
         score: 999,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.score.toString())).toBeInTheDocument()
   })
@@ -478,7 +478,7 @@ describe('update permission', () => {
         },
       ),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(t('admin.banned'))).toBeInTheDocument()
   })
@@ -503,7 +503,7 @@ describe('update permission', () => {
         },
       ),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(t('admin.normal'))).toBeInTheDocument()
   })
@@ -535,7 +535,7 @@ describe('update permission', () => {
         },
       ),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(t('admin.admin'))).toBeInTheDocument()
   })
@@ -559,9 +559,9 @@ describe('toggle verification', () => {
         urls.admin.users.verification(fixture.uid),
       ),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
-    expect(queryByText(t('admin.unverified'))).toBeInTheDocument()
+    await waitFor(() => expect(queryByText(t('admin.unverified'))).toBeInTheDocument())
   })
 
   it('failed', async () => {
@@ -577,7 +577,7 @@ describe('toggle verification', () => {
         urls.admin.users.verification(fixture.uid),
       ),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(t('admin.verified'))).toBeInTheDocument()
   })
@@ -616,7 +616,7 @@ describe('update password', () => {
         password: '123',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
   })
 
@@ -638,7 +638,7 @@ describe('update password', () => {
         password: '123',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -670,7 +670,7 @@ describe('delete user', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(fixture.email)).not.toBeInTheDocument()
   })
@@ -687,7 +687,7 @@ describe('delete user', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
@@ -763,9 +763,9 @@ describe('table mode', () => {
     fireEvent.click(getByTitle(t('admin.toggleVerification')))
 
     await waitFor(() => expect(fetch.put).toHaveBeenCalled())
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
-    expect(queryByText(t('admin.unverified'))).toBeInTheDocument()
+    await waitFor(() => expect(queryByText(t('admin.unverified'))).toBeInTheDocument())
   })
 
   it('update password', async () => {

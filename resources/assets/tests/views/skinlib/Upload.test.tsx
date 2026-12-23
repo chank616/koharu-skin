@@ -248,7 +248,7 @@ describe('upload texture', () => {
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
     await waitFor(() => expect(fetch.post).toHaveBeenCalled())
-    expect(queryByText('dup')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('dup')).toBeInTheDocument())
 
     fireEvent.click(getByText(t('user.viewInSkinlib')))
   })
@@ -265,7 +265,7 @@ describe('upload texture', () => {
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
     await waitFor(() => expect(fetch.post).toHaveBeenCalled())
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })

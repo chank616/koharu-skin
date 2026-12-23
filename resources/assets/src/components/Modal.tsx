@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'
 import $ from 'jquery'
 import 'bootstrap'
 import { t } from '../scripts/i18n'
@@ -61,7 +61,7 @@ const Modal: React.FC<ModalOptions & Props> = (props) => {
 
   const { show } = props
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!show) {
       return
     }
@@ -111,7 +111,8 @@ const Modal: React.FC<ModalOptions & Props> = (props) => {
 
   useEffect(() => {
     if (show) {
-      setTimeout(() => $(ref.current!).modal('show'), 50)
+      const timer = setTimeout(() => $(ref.current!).modal('show'), 50)
+      return () => clearTimeout(timer)
     }
   }, [show])
 

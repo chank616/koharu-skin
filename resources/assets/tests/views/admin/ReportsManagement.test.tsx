@@ -122,7 +122,7 @@ describe('proceed report', () => {
           action: 'ban',
         }),
       )
-      expect(queryByText('ok')).toBeInTheDocument()
+      await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
       expect(getByRole('status')).toBeInTheDocument()
       expect(queryByText(t('report.status.1'))).toBeInTheDocument()
     })
@@ -141,7 +141,7 @@ describe('proceed report', () => {
           action: 'ban',
         }),
       )
-      expect(queryByText('failed')).toBeInTheDocument()
+      await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
       expect(getByRole('alert')).toBeInTheDocument()
       expect(queryByText(t('report.status.0'))).toBeInTheDocument()
     })
@@ -176,7 +176,7 @@ describe('proceed report', () => {
           action: 'delete',
         }),
       )
-      expect(queryByText('ok')).toBeInTheDocument()
+      await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
       expect(getByRole('status')).toBeInTheDocument()
       expect(queryByText(t('report.status.1'))).toBeInTheDocument()
     })
@@ -198,7 +198,7 @@ describe('proceed report', () => {
         action: 'reject',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toBeInTheDocument()
     expect(queryByText(t('report.status.2'))).toBeInTheDocument()
   })

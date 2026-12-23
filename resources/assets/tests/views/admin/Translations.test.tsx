@@ -50,7 +50,7 @@ describe('edit line', () => {
       }),
     )
     expect(queryByText('finish')).toBeInTheDocument()
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -73,7 +73,7 @@ describe('edit line', () => {
       }),
     )
     expect(queryByText(fixtureLine.text.en!)).toBeInTheDocument()
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 
@@ -110,7 +110,7 @@ describe('delete line', () => {
       expect(fetch.del).toHaveBeenCalledWith(`/admin/i18n/${fixtureLine.id}`),
     )
     expect(queryByText(fixtureLine.text.en!)).not.toBeInTheDocument()
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 

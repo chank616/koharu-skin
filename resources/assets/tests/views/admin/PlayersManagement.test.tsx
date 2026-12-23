@@ -117,7 +117,7 @@ describe('update player name', () => {
         player_name: 'reina',
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText('reina')).toBeInTheDocument()
   })
@@ -141,7 +141,7 @@ describe('update player name', () => {
         player_name: 'reina',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })
@@ -184,7 +184,7 @@ describe('update owner', () => {
         uid: 2,
       }),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(`${t('general.player.owner')}: 2`)).toBeInTheDocument()
   })
@@ -208,7 +208,7 @@ describe('update owner', () => {
         uid: 2,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(
       queryByText(`${t('general.player.owner')}: ${fixture.uid}`),
@@ -254,7 +254,7 @@ describe('update texture', () => {
         },
       ),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
   })
 
@@ -282,7 +282,7 @@ describe('update texture', () => {
         },
       ),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
   })
 
@@ -309,7 +309,7 @@ describe('update texture', () => {
         },
       ),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -344,7 +344,7 @@ describe('delete player', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.admin.players.delete(fixture.pid)),
     )
-    expect(queryByText('ok')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(fixture.name)).not.toBeInTheDocument()
   })
@@ -363,7 +363,7 @@ describe('delete player', () => {
     await waitFor(() =>
       expect(fetch.del).toHaveBeenCalledWith(urls.admin.players.delete(fixture.pid)),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })

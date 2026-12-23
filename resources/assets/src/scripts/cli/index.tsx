@@ -46,6 +46,7 @@ const TerminalContainer = styled.div`
 `
 
 const TerminalWindow: React.FC<{ onClose(): void }> = (props) => {
+  const terminalRef = useRef<HTMLDivElement>(null)
   const mount = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -105,8 +106,8 @@ const TerminalWindow: React.FC<{ onClose(): void }> = (props) => {
   }, [])
 
   return (
-    <Draggable handle=".card-header">
-      <TerminalContainer className="card">
+    <Draggable nodeRef={terminalRef} handle=".card-header">
+      <TerminalContainer ref={terminalRef} className="card">
         <div className="card-header">
           <div className="d-flex justify-content-between">
             <h4 className="card-title d-flex align-items-center">

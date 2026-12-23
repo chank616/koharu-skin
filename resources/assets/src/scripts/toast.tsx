@@ -57,7 +57,7 @@ export class Toast {
   private root?: Root
   private container: HTMLDivElement
 
-  constructor(render?: (element: JSX.Element) => void) {
+  constructor(render?: (element: React.JSX.Element) => void) {
     this.container = document.createElement('div')
     document.body.appendChild(this.container)
 

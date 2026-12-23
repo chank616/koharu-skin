@@ -66,7 +66,7 @@ describe('select player automatically', () => {
     render(<Players />)
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
-    expect(fetch.get).toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_skin}`)
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_skin}`))
     expect(fetch.get).toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_cape}`)
   })
 
@@ -199,9 +199,9 @@ describe('create player', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    expect(queryByText(fixture.pid.toString())).toBeInTheDocument()
+    await waitFor(() => expect(queryByText(fixture.pid.toString())).toBeInTheDocument())
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })
 
@@ -223,7 +223,7 @@ describe('create player', () => {
         name: fixture.name,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.name)).not.toBeInTheDocument()
   })
@@ -281,7 +281,7 @@ describe('edit player name', () => {
         name: 'reina',
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText('reina')).toBeInTheDocument()
   })
@@ -321,7 +321,7 @@ describe('edit player name', () => {
         name: 'reina',
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })
@@ -352,7 +352,7 @@ describe('reset texture', () => {
         `${urls.user.player.clear(fixture.pid)}?skin=true&cape=true`,
       ),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -372,7 +372,7 @@ describe('reset texture', () => {
         `${urls.user.player.clear(fixture.pid)}?skin=true`,
       ),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -392,7 +392,7 @@ describe('reset texture', () => {
         `${urls.user.player.clear(fixture.pid)}?cape=true`,
       ),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -423,7 +423,7 @@ describe('reset texture', () => {
         `${urls.user.player.clear(fixture.pid)}?skin=true`,
       ),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 

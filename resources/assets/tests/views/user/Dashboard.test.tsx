@@ -83,7 +83,7 @@ describe('sign', () => {
     expect(getByText('ok')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(button).toBeDisabled()
-    expect(queryByText(/905/)).toBeInTheDocument()
+    await waitFor(() => expect(queryByText(/905/)).toBeInTheDocument())
   })
 
   it('cannot sign', async () => {

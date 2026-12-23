@@ -1,0 +1,12 @@
+diff --git a/index.d.ts b/index.d.ts
+index c106b25b91fa6363d500bcc70b9fb89b45add224..f8754e9c2c62e43d5eced01674b2881ef46c1259 100644
+--- a/index.d.ts
++++ b/index.d.ts
+@@ -77,6 +77,6 @@ declare class Reaptcha extends Component<Props, State> {
+     reset: () => Promise<void>;
+     execute: () => Promise<void>;
+     getResponse: () => Promise<string>;
+-    render: () => string | number | boolean | React.ReactFragment | JSX.Element | null | undefined;
++    render: () => ReactNode;
+ }
+ export default Reaptcha;

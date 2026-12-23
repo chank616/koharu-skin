@@ -16,7 +16,7 @@ describe('send email', () => {
     await waitFor(() =>
       expect(fetch.post).toHaveBeenCalledWith('/user/email-verification'),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -30,7 +30,7 @@ describe('send email', () => {
       expect(fetch.post).toHaveBeenCalledWith('/user/email-verification'),
     )
     expect(fetch.post).toHaveBeenCalledWith('/user/email-verification')
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })

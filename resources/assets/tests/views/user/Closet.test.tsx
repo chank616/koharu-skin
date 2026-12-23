@@ -250,7 +250,7 @@ describe('rename item', () => {
       ),
     )
     expect(queryByText('my skin')).toBeInTheDocument()
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -289,7 +289,7 @@ describe('rename item', () => {
       ),
     )
     expect(queryByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 })
@@ -313,7 +313,7 @@ describe('remove item', () => {
       ),
     )
     expect(queryByText(/skin library/i)).toBeInTheDocument()
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -331,7 +331,7 @@ describe('remove item', () => {
       ),
     )
     expect(queryByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 
@@ -418,7 +418,7 @@ describe('set avatar', () => {
         tid: fixtureSkin.tid,
       }),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(document.querySelector('[alt="User Image"]')).toHaveAttribute(
       'src',
@@ -439,7 +439,7 @@ describe('set avatar', () => {
         tid: fixtureSkin.tid,
       }),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 
@@ -511,7 +511,7 @@ describe('apply textures to player', () => {
         { skin: fixtureSkin.tid },
       ),
     )
-    expect(queryByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
   })
 
@@ -535,7 +535,7 @@ describe('apply textures to player', () => {
         { skin: fixtureSkin.tid },
       ),
     )
-    expect(queryByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })
 

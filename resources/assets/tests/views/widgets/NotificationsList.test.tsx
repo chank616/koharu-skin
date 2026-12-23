@@ -59,7 +59,7 @@ test('read notification', async () => {
   expect(queryByText(fixture.title)).toBeInTheDocument()
   expect(queryByText(fixture.content)).toBeInTheDocument()
   expect(queryByText(fixture.time)).toBeInTheDocument()
-  expect(queryByText('no unread')).toBeInTheDocument()
+  await waitFor(() => expect(queryByText('no unread')).toBeInTheDocument())
   expect(queryByText('1')).not.toBeInTheDocument()
 
   fireEvent.click(getByText(t('general.confirm')))
