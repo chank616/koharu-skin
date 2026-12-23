@@ -37,7 +37,6 @@ const Closet: React.FC = () => {
 
   useEffect(() => {
     const element = containerRef.current
-    /* istanbul ignore next */
     if (element) {
       const { width } = element.getBoundingClientRect()
       if (width >= 500) {

@@ -8,7 +8,6 @@ export function t(key: string, parameters = Object.create(null)): string {
   let result = ''
 
   for (const segment of segments) {
-    /* istanbul ignore next */
     const middle = temp?.[segment]
     if (!middle) {
       return key

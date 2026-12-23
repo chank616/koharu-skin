@@ -11,12 +11,6 @@ window.blessing = {
   i18n: yaml.load(fs.readFileSync('resources/lang/en/front-end.yml', 'utf8')),
 }
 
-class Headers extends Map {
-  constructor(headers: object = {}) {
-    // @ts-ignore
-    super(Object.entries(headers))
-  }
-}
 class Request {
   public url: string
 
@@ -25,10 +19,11 @@ class Request {
   constructor(url: string, init: RequestInit) {
     this.url = url
     Object.assign(this, init)
-    this.headers = new Headers(Object.entries(init.headers || {}))
+    this.headers = new Headers(init.headers)
   }
 }
-Object.assign(window, { Headers, Request })
+// Tests use relative URLs, which Node’s Request constructor rejects.
+Object.assign(window, { Request })
 
 const noop = () => undefined
 Object.assign(console, {

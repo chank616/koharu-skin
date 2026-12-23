@@ -1,30 +1,32 @@
 import type { Stdio } from 'blessing-skin-shell'
 import * as event from '../event'
 
-/* istanbul ignore next */
 export function hackStdin() {
   if (process.env.NODE_ENV === 'test') {
     return process.stdin
   }
 
-  // @ts-ignore
+  let off: (() => void) | undefined
   return {
-    on(eventName: string, handler: (str: string, key: string) => void) {
+    on(eventName: string | symbol, handler: (...args: any[]) => void) {
       if (eventName === 'keypress') {
-        this._off = event.on('terminalKeyPress', (key: string) => {
+        off = event.on('terminalKeyPress', (key: string) => {
           handler(key, key)
         })
       }
+      return this
     },
     isTTY: true,
-    setRawMode() {},
-    removeListener() {
-      this._off()
+    setRawMode(_enabled: boolean) {
+      return this
     },
-  } as NodeJS.ReadStream & { _off(): void }
+    removeListener(_name: string | symbol, _handler: (...args: any[]) => void) {
+      off?.()
+      return this
+    },
+  } as NodeJS.ReadStream
 }
 
-/* istanbul ignore next */
 export function hackStdout(stdio: Stdio) {
   return {
     write(msg: string) {

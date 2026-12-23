@@ -1,6 +1,5 @@
 const blessingElement = document.querySelector('#blessing-globals')!
-// @ts-ignore
-window.blessing = JSON.parse(blessingElement.textContent!)
+Object.assign(window, { blessing: JSON.parse(blessingElement.textContent!) })
 
 window.addEventListener('load', () => {
   navigator.serviceWorker.register('/sw.js?v6')

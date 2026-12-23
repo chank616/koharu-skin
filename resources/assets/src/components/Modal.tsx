@@ -95,7 +95,6 @@ const Modal: React.FC<ModalOptions & Props> = (props) => {
     $(ref.current!).modal('hide')
 
     // The "hidden.bs.modal" event can't be trigged automatically when testing.
-    /* istanbul ignore next */
     if (process.env.NODE_ENV === 'test') {
       $(ref.current!).trigger('hidden.bs.modal')
     }
@@ -105,7 +104,6 @@ const Modal: React.FC<ModalOptions & Props> = (props) => {
     props.onDismiss?.()
     $(ref.current!).modal('hide')
 
-    /* istanbul ignore next */
     if (process.env.NODE_ENV === 'test') {
       $(ref.current!).trigger('hidden.bs.modal')
     }
