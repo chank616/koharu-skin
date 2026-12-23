@@ -15,7 +15,11 @@
     "build": "vite build",
     "type:check": "tsc -p . && tsc -p tsconfig.worker.json && tsc -p resources/assets/tests",
     "test": "vitest run",
-    "build:urls": "tsc -p . --noEmit && bun tools/generateUrls.ts"
+    "build:urls": "tsc -p . --noEmit && bun tools/generateUrls.ts",
+    "lint": "eslint resources/assets tools *.config.* --max-warnings=0",
+    "format": "prettier --write resources/assets tools/*.ts *.config.* tsconfig*.json package.json",
+    "format:check": "prettier --check resources/assets tools/*.ts *.config.* tsconfig*.json package.json",
+    "check": "bun run lint && bun run format:check && bun run type:check && bun run test && bun run build"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -50,6 +54,9 @@
     "xterm-addon-fit": "^0.4.0"
   },
   "devDependencies": {
+    "@babel/core": "8",
+    "@babel/eslint-parser": "8",
+    "@eslint/js": "10",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.0",
@@ -64,9 +71,12 @@
     "@types/tween.js": "^18.5.0",
     "@vitejs/plugin-react": "6.4.0",
     "autoprefixer": "^10.2.6",
+    "eslint": "10",
+    "eslint-plugin-react-hooks": "7",
     "js-yaml": "^3.13.1",
     "jsdom": "^26.1.0",
     "postcss": "^8.5.35",
+    "prettier": "3",
     "typescript": "7.1.2",
     "vite": "8.4.5",
     "vite-plugin-wasm": "3.6.0",

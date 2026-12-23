@@ -44,7 +44,7 @@ const { stdout } = spawnSync(
   ['artisan', 'route:list', '--json', '--columns=uri,name'],
   { encoding: 'utf-8' },
 )
-let routes: Route[] = []
+let routes: Route[]
 try {
   routes = JSON.parse(stdout)
 } catch (e) {
