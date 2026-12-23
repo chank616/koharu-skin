@@ -13,7 +13,7 @@ const origin = 'http://localhost:8080'
 const classicScripts = ['meta', 'sw']
 const entries = {
   app: 'src/index.tsx',
-  home: 'src/scripts/homePage.ts',
+  home: 'src/scripts/entries/homePage.ts',
   style: 'src/styles/style.css',
   'home-css': 'src/styles/home.css',
   spectre: 'src/styles/setup.css',
@@ -42,7 +42,7 @@ async function buildClassic(name, dev) {
       outDir: 'public',
       emptyOutDir: false,
       lib: {
-        entry: resolve(src, 'scripts', name + '.ts'),
+        entry: resolve(src, 'scripts/entries', name + '.ts'),
         formats: ['iife'],
         name,
         fileName: () => name + '.js',
@@ -63,7 +63,7 @@ function twigAssets() {
       await writeTemplates()
       server.watcher.on('change', async file => {
         for (const name of classicScripts) {
-          if (resolve(file) === resolve(src, 'scripts', name + '.ts')) {
+          if (resolve(file) === resolve(src, 'scripts/entries', name + '.ts')) {
             await buildClassic(name, true)
             server.ws.send({ type: 'full-reload' })
           }

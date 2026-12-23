@@ -1,4 +1,4 @@
-import { getExtraData } from './extra'
+import { getExtraData } from '../extra'
 
 export function scrollHander() {
   const header = document.querySelector('.navbar')

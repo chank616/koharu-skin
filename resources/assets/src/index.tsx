@@ -2,8 +2,8 @@ import * as React from 'react'
 import * as ReactDOM from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import $ from 'jquery'
-import './scripts/app'
-import routes from './scripts/route'
+import './scripts/bootstrap'
+import routes from './scripts/routes'
 
 Object.assign(window, { React, ReactDOM, $ })
 

@@ -1,4 +1,4 @@
-import { logout } from '@/scripts/logout'
+import { logout } from '@/scripts/bootstrap/logout'
 import { post } from '@/scripts/net'
 import { showModal } from '@/scripts/notify'
 import urls from '@/scripts/urls'

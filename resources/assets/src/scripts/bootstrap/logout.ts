@@ -1,7 +1,7 @@
-import { post } from './net'
-import { t } from './i18n'
-import { showModal } from './notify'
-import urls from './urls'
+import { post } from '../net'
+import { t } from '../i18n'
+import { showModal } from '../notify'
+import urls from '../urls'
 
 export async function logout() {
   try {

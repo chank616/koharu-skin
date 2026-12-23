@@ -1,4 +1,4 @@
-import { scrollHander } from '@/scripts/homePage'
+import { scrollHander } from '@/scripts/entries/homePage'
 
 describe('scroll handler', () => {
   beforeAll(() => {
