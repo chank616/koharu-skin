@@ -54,3 +54,24 @@ test('plugin scripts run in order before later footer code', async (t) => {
   assert.equal(dom.window.ready, true)
   assert.equal(dom.window.snapshot, 'first,second')
 })
+
+test('custom JS shares classic globals with inline handlers and footer scripts', async (t) => {
+  const inline = footer
+    .split('{% if inline_js %}')[1]
+    .split('{% endif %}')[0]
+    .replace(
+      /{{ inline_js.*}}/,
+      `
+      var customValue = window.order.length
+      function customHandler() { return customValue + 1 }
+    `,
+    )
+  const dom = await page(`${tag('first')}${inline}
+    <script>window.beforeClick = window.customValue</script>
+    <button onclick="this.textContent = customHandler()">run</button>`)
+  t.after(() => dom.window.close())
+  assert.equal(dom.window.beforeClick, 1)
+  const button = dom.window.document.querySelector('button')
+  button.click()
+  assert.equal(button.textContent, '2')
+})

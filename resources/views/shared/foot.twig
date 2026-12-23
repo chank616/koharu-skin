@@ -4,7 +4,7 @@
   <script{% for attribute, value in script %} {{ attribute }}="{{ value }}"{% endfor %}></script>
 {% endfor %}
 {% if inline_js %}
-  <script type="module">
+  <script>
     {{ inline_js|striptags('<div><span><ul><li><p><a><img><i>')|raw }}
   </script>
 {% endif %}
