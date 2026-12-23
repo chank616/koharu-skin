@@ -1,185 +1,74 @@
-- [简体中文](./README-zh.md)
-- **English**
+<div align="center">
 
-<p align="center"><img src="https://media.githubusercontent.com/media/bs-community/logo/main/logo.png"></p>
+<img src="docs/koharu-chibi.png" alt="Q版海凪小春" height="180" />
 
-<p align="center">
-<a href="https://github.com/bs-community/blessing-skin-server/actions"><img alt="GitHub Workflow Status" src="https://img.shields.io/github/workflow/status/bs-community/blessing-skin-server/CI?style=flat-square"></a>
-<a href="https://codecov.io/gh/bs-community/blessing-skin-server"><img alt="Codecov" src="https://img.shields.io/codecov/c/github/bs-community/blessing-skin-server?style=flat-square"></a>
-<a href="https://github.com/bs-community/blessing-skin-server/releases"><img alt="GitHub release (latest SemVer including pre-releases)" src="https://img.shields.io/github/v/release/bs-community/blessing-skin-server?include_prereleases&style=flat-square"></a>
-<a href="https://github.com/bs-community/blessing-skin-server/blob/master/LICENSE"><img alt="GitHub" src="https://img.shields.io/github/license/bs-community/blessing-skin-server?style=flat-square"></a>
-<a href="https://discord.com/invite/QAsyEyt"><img alt="Discord" src="https://discord.com/api/guilds/761226550921658380/widget.png"></a>
-</p>
+# 🎣 Koharu Skin 🌸
 
-Puzzled by losing your custom skins in Minecraft servers runing in offline mode? Now you can easily get them back with the help of Blessing Skin!
+**给 Minecraft 的小伙伴们开一间海边衣柜，收藏喜欢的皮肤和披风。**
 
-Blessing Skin is a web application where you can upload, manage and share your custom skins & capes! Unlike modifying a resource pack, everyone in the game will see the different skins of each other (of course they should register at the same website too).
+[![PHP](https://img.shields.io/badge/PHP-8.0.2%2B-f9d5e5?style=flat-square)](composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-8-ffd6a5?style=flat-square)](composer.json)
+[![React](https://img.shields.io/badge/React-17-d0f4de?style=flat-square)](package.json)
+[![Blessing Skin](https://img.shields.io/badge/Blessing%20Skin-6.0.2-cadcf8?style=flat-square)](https://github.com/bs-community/blessing-skin-server/tree/6.0.2)
+[![License](https://img.shields.io/badge/License-MIT-e6dcfa?style=flat-square)](LICENSE)
 
-Blessing Skin is an open-source project written in PHP, which means you can deploy it freely on your own web server!
+_「今天的风也很舒服呢，换上喜欢的皮肤，再一起慢慢出发吧！」_ 🐟✨
 
-## Features
+</div>
 
-- A fully functional skin hosting service
-- Multiple player names can be owned by one user on the website
-- Share your skins and capes online with skin library!
-- Easy-to-use
-  - Visual page for user/player/texture management
-  - Detailed option pages
-  - Many tweaks for a better UI/UX
-- Security
-  - Support many secure password hash algorithms
-  - Email verification for registration
-  - Score system for preventing evil requests
-- Incredibly extensible
-  - Plenty of plugins available
-  - Integration with Authme/Discuz (available as plugin)
-  - Support custom Yggdrasil API authentication (available as plugin)
+## ☀️ 关于小春
 
-## Requirements
+名字取自《女孩的钓鱼慢活》（_Slow Loop_）里的海凪小春。她喜欢和大家一起钓鱼，也喜欢把当天的收获做成一桌热腾腾的饭菜。
 
-Blessing Skin has only a few system requirements. In most cases, these PHP extensions are already enabled.
+在这里，收获可以是一件自己画的披风，也可以是朋友刚分享到皮肤库的雨衣。把它们收进衣柜，给不同的角色各挑一套。下次约好去海边钓鱼，隔着老远就能认出彼此啦。
 
-- Web server with URL rewriting enabled (Nginx or Apache)
-- PHP >= 8.0.2
-- PHP Extensions
-  - OpenSSL
-  - PDO
-  - Mbstring
-  - Tokenizer
-  - GD
-  - XML
-  - Ctype
-  - JSON
-  - fileinfo
-  - zip
+Koharu Skin 是一款可以自己搭建的 Minecraft 皮肤站，基于 [Blessing Skin Server 6.0.2](https://github.com/bs-community/blessing-skin-server/tree/6.0.2) 独立维护。站长可以在后台管理用户、角色和材质，也可以通过插件接入 Yggdrasil 外置登录。
 
-## Quick Install
+## 🎣 第一次搭建
 
-Please read [Installation Guide](https://blessing.netlify.app/en/setup.html).
+先准备 PHP、Composer、Node.js 和 Yarn Classic。源码声明的 PHP 最低版本是 8.0.2，扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
 
-## Plugin System
+在全新的本地开发目录里，先装好依赖，再给站点生成一把自己的密钥。
 
-Blessing Skin provides an elegant and powerful plugin system, and you can attach plenty of functions and customization to your site via installing plugins.
+```bash
+cp .env.example .env
+composer install
+php artisan key:generate
+yarn install --frozen-lockfile
+```
 
-## Supporting Blessing Skin
+打开 `.env`，将 `APP_ENV` 设为 `local`，填好独立测试数据库的连接信息。接着构建前端，启动本地服务。
 
-Welcome to sponsoring Blessing Skin if this software is useful for you!
+```bash
+yarn build
+php artisan serve --host=127.0.0.1 --port=8000
+```
 
-Currently you can sponsor us via [爱发电](https://afdian.net/@blessing-skin).
+访问 [本地首页](http://127.0.0.1:8000)，跟着安装向导走完最后几步。使用 Nginx 或 Apache 时，记得把网站根目录指向 `public/`。
 
-### Sponsors
+> 已经有自己的皮肤站了？先备份数据库、`.env`、插件和材质文件，在独立副本里试跑。上面的初始化步骤只适合新站。
 
-<table>
-  <tbody>
-    <tr>
-      <td align=center>
-        <a href="https://afdian.net/@gao_cai_sheng">
-          <img src="https://pic1.afdiancdn.com/user/2aac23481b1b11ea9f6e52540025c377/avatar/96a8b23d98cbac5aa36601db15a27e5e_w512_h512_s234.jpg" width="120" height="120">
-          <br>
-          gao_cai_sheng
-        </a>
-      </td>
-      <td align=center>
-        <a href="https://afdian.net/@LD_fantasy">
-          <img src="https://pic1.afdiancdn.com/user/9bed7bb454f011eb821652540025c377/avatar/cb679e3eac693e0eea2eac527c7954e0_w700_h1307_s137.jpg" width="120" height="120">
-          <br>
-          K_LazyCat
-        </a>
-      </td>
-      <td align=center>
-        <a href="https://afdian.net/@nmzy2018">
-          <img src="https://pic1.afdiancdn.com/user/a66f79d2f5a311e9af4e52540025c377/avatar/98682fb3c5914a39c8986bb1e97b5501_w512_h512_s248.jpg" width="120" height="120">
-          <br>
-          伊南
-        </a>
-      </td>
-      <td align=center>
-        <a href="">
-          <img src="https://pic1.afdiancdn.com/default/avatar/avatar-blue.png" width="120" height="120">
-          <br>
-          家乐
-        </a>
-      </td>
-      <td align=center>
-        <a href="https://afdian.net/@oar-01">
-          <img src="https://pic1.afdiancdn.com/user/e391f6ccdfa911ebb0e352540025c377/avatar/74da4afa92fa2666c306d43ab7a8804b_w1920_h1080_s338.jpg" width="120" height="120">
-          <br>
-          黄金鞘翅的郡主
-        </a>
-      </td>
-      </tr>
-    <tr>
-      <td align=center>
-        <a href="https://www.bilibili.plus/caucmc1.orz">
-          <img src="https://pic1.afdiancdn.com/user/edde2efc879611e889f552540025c377/avatar/d6a712efd6560b28989ac33f99c8915d_w473_h454_s24.jpg" width="120" height="120">
-          <br>
-          睡觉塞牙
-        </a>
-      </td>
-      </tr>
-    </tbody>
-</table>
+## 🧰 小春的工作台
 
-### Backers
+| 想做什么 | 从这里开始 |
+| --- | --- |
+| 调整页面和交互 | [前端源码](resources/assets/src) · [Twig 模板](resources/views) |
+| 查看请求怎么处理 | [路由](routes) · [控制器](app/Http/Controllers) |
+| 给站点添个小功能 | [插件目录](plugins) · [原版插件开发文档](https://bs-plugin.netlify.app/) |
+| 查阅原版功能 | [Blessing Skin 用户手册](https://blessing.netlify.app/) |
 
-<table>
-  <tbody>
-    <tr>
-      <td align=center>
-        <a href="https://afdian.net/@ValiantShishu976400">
-          <img src="https://pic1.afdiancdn.com/user/178a08963a5e11e9addd52540025c377/avatar/ece9f089aaf2c2f83204a8de11697caf_w350_h350_s16.jpg" width="75" height="75">
-          <br>
-          飒爽师叔
-        </a>
-      </td>
-      <td align=center>
-        <a href="https://afdian.net/@PAKingdom">
-          <img src="https://pic1.afdiancdn.com/user/18ad3338e58a11e9b29352540025c377/avatar/1e8b6476b589ddac545ac1ce13166e59_w584_h797_s59.jpg" width="75" height="75">
-          <br>
-          皮皮帕
-        </a>
-      </td>
-      <td align=center>
-        <a href="https://afdian.net/@oar-01">
-          <img src="https://pic1.afdiancdn.com/user/e391f6ccdfa911ebb0e352540025c377/avatar/74da4afa92fa2666c306d43ab7a8804b_w1920_h1080_s338.jpg" width="75" height="75">
-          <br>
-          黄金鞘翅的郡主
-        </a>
-      </td>
-      <td align=center>
-        <a href="">
-          <img src="https://pic1.afdiancdn.com/user/fc143860efa111ebb3e552540025c377/avatar/6e1d0f3f6ffb80b89b44269f59aa775f_w1080_h1080_s107.jpg" width="75" height="75">
-          <br>
-          ♂sudo rm -rf /*[幼稚鬼]
-        </a>
-      </td>
-      </tr>
-    </tbody>
-</table>
+## 🌊 谢谢一路同行的大家
 
-## Build From Source
+这个项目的大部分代码来自原作者 [@printempw](https://printempw.github.io/)、The Blessing Skin Team 和[所有原项目贡献者](https://github.com/bs-community/blessing-skin-server/graphs/contributors)。感谢大家写下的代码、翻译、文档和插件，让我们今天还能在这片海边继续搭建自己的小站。
 
-Please refer to [Manual Build](https://blessing.netlify.app/build.html).
-
-## Internationalization
-
-Blessing Skin supports multiple languages, while currently supporting English, Simplified Chinese and Spanish.
-
-If you are willing to contribute your translation, welcome to join [our Crowdin project](https://crowdin.com/project/blessing-skin).
-
-## Report Bugs
-
-Read [FAQ](https://blessing.netlify.app/faq.html) and double check if your situation doesn't suit any case mentioned there before reporting.
-
-When reporting a problem, please attach your log file (located at `storage/logs/laravel.log`) and the information of your server where the error occured on. You should also read this [guide](https://blessing.netlify.app/report.html) before reporting a problem.
-
-## Related Links
-
-- [User Manual](https://blessing.netlify.app/en/)
-- [Plugins Development Documentation](https://bs-plugin.netlify.app/)
-
-## Copyright & License
-
-MIT License
+项目代码沿用 [MIT 许可证](LICENSE)。第三方依赖和插画遵循各自的授权条款。
 
 Copyright (c) 2016-present The Blessing Skin Team
+
+---
+
+<div align="center">
+
+<sub>🐟 鱼竿收好，披风晾干。今天就到这里，明天海边见！</sub>
+
+</div>
