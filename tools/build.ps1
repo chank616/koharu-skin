@@ -1,24 +1,9 @@
-param (
-    # Clean files and run webpack only.
-    [Parameter()]
-    [switch]
-    $Simple
-)
+param([switch]$Simple)
 
-# Clean files
-if (Test-Path ./public/app) {
-    Remove-Item ./public/app -Recurse -Force
-}
-
-# Run webpack
-bun run build
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
+# Vite cleans public/app and copies the default images unless -Simple is set.
 if ($Simple) {
-    exit
+    bun run build --mode simple
+} else {
+    bun run build
 }
-
-# Copy static files
-Copy-Item -Path ./resources/assets/src/images/bg.webp -Destination ./public/app
-Copy-Item -Path ./resources/assets/src/images/favicon.ico -Destination ./public/app
-Write-Host 'Static files copied.' -ForegroundColor Green
+exit $LASTEXITCODE

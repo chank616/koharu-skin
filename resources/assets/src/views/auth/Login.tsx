@@ -1,5 +1,4 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { hot } from 'react-hot-loader/root'
 import useBlessingExtra from '@/scripts/hooks/useBlessingExtra'
 import useEmitMounted from '@/scripts/hooks/useEmitMounted'
 import { t } from '@/scripts/i18n'
@@ -154,4 +153,4 @@ const Login: React.FC = () => {
   )
 }
 
-export default hot(Login)
+export default Login

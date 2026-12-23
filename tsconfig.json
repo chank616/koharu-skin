@@ -14,9 +14,7 @@
   },
   "include": [
     "resources/assets/src",
-    "resources/assets/webpack.d.ts",
-    "tools",
-    "webpack.config.ts"
+    "tools"
   ],
   "ts-node": {
     "compilerOptions": {

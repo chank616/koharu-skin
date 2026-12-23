@@ -1,10 +1,10 @@
 <script src="{{ i18n }}" crossorigin="anonymous"></script>
 {{ include('assets.app', ignore_missing = true) }}
 {% for script in scripts %}
-  <script{% for attribute, value in script %} {{ attribute }}="{{ value }}"{% endfor %}></script>
+  <script defer{% for attribute, value in script %} {{ attribute }}="{{ value }}"{% endfor %}></script>
 {% endfor %}
 {% if inline_js %}
-  <script>
+  <script type="module">
     {{ inline_js|striptags('<div><span><ul><li><p><a><img><i>')|raw }}
   </script>
 {% endif %}

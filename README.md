@@ -26,7 +26,7 @@ Koharu Skin 是一款可以自己搭建的 Minecraft 皮肤站，基于 [Blessin
 
 ## 🎣 第一次搭建
 
-先准备 PHP、Composer、Node.js 和 Bun 1.4.4。源码声明的 PHP 最低版本是 8.0.2，扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
+先准备 PHP、Composer、Node.js（建议使用 22.12 以上的 LTS 版本）和 Bun 1.4.4。源码声明的 PHP 最低版本是 8.0.2，扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
 
 在全新的本地开发目录里，先装好依赖，再给站点生成一把自己的密钥。
 
@@ -49,6 +49,8 @@ php artisan serve --host=127.0.0.1 --port=8000
 > 已经有自己的皮肤站了？先备份数据库、`.env`、插件和材质文件，在独立副本里试跑。上面的初始化步骤只适合新站。
 
 ## 🧰 小春的工作台
+
+开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |

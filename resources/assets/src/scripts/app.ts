@@ -1,4 +1,3 @@
-import './init' // must be first
 import 'admin-lte'
 import './extra'
 import './i18n'
