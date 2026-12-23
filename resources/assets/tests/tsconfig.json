@@ -1,14 +1,12 @@
 {
   "extends": "../../../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "..",
-    "noEmit": true,
-    "importsNotUsedAsValues": "remove",
     "paths": {
-      "@/scripts/*": ["./tests/ts-shims/*", "./src/scripts/*"],
-      "@/components/*": ["./src/components/*"],
-      "@/views/*": ["./src/views/*"],
-      "@/*": ["./src/*"]
+      "@/scripts/*": ["./ts-shims/*", "../src/scripts/*"],
+      "@/components/*": ["../src/components/*"],
+      "@/views/*": ["../src/views/*"],
+      "@/*": ["../src/*"],
+      "cac": ["../../../node_modules/cac/dist/index.d.ts"]
     }
   },
   "include": ["."]

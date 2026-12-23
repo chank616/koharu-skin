@@ -1,27 +1,26 @@
 {
-  "extends": "@gplane/tsconfig",
   "compilerOptions": {
     "target": "es2017",
     "module": "esnext",
-    "moduleResolution": "node",
-    "declaration": false,
-    "declarationMap": false,
-    "baseUrl": ".",
+    "moduleResolution": "bundler",
+    "types": ["node", "vite/client", "tween.js", "jquery", "bootstrap", "react", "react-dom"],
+    "jsx": "react",
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false,
+    "skipLibCheck": true,
+    "useDefineForClassFields": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
     "paths": {
-      "@/*": ["./resources/assets/src/*"]
-    },
-    "resolveJsonModule": true
-  },
-  "include": [
-    "resources/assets/src",
-    "tools",
-    "resources/assets/tests/globals.d.ts"
-  ],
-  "ts-node": {
-    "compilerOptions": {
-      "noUnusedLocals": false,
-      "noUnusedParameters": false,
-      "module": "commonjs"
+      "@/*": ["./resources/assets/src/*"],
+      "cac": ["./node_modules/cac/dist/index.d.ts"]
     }
-  }
+  },
+  "include": ["resources/assets/src", "tools", "resources/assets/tests/globals.d.ts"]
 }

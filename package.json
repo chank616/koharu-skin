@@ -15,7 +15,7 @@
     "build": "vite build",
     "type:check": "tsc -p . --noEmit && tsc -p ./resources/assets/tests --noEmit",
     "test": "vitest run",
-    "build:urls": "tsc -p . --noEmit && ts-node --transpile-only tools/generateUrls.ts"
+    "build:urls": "tsc -p . --noEmit && bun tools/generateUrls.ts"
   },
   "dependencies": {
     "@emotion/react": "^11.0.0",
@@ -52,7 +52,6 @@
     "xterm-addon-fit": "^0.4.0"
   },
   "devDependencies": {
-    "@gplane/tsconfig": "^4.2.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^11.2.6",
     "@types/bootstrap": "^4.3.3",
@@ -70,8 +69,7 @@
     "js-yaml": "^3.13.1",
     "jsdom": "^26.1.0",
     "postcss": "^8.3.0",
-    "ts-node": "^10.0.0",
-    "typescript": "4.9.5",
+    "typescript": "7.1.2",
     "vite": "8.4.5",
     "vite-plugin-wasm": "3.6.0",
     "vitest": "^4.1.0"

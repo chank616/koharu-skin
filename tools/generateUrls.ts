@@ -1,6 +1,5 @@
 import { spawnSync } from 'child_process'
 import * as fs from 'fs'
-import ts from 'typescript'
 
 type Route = { uri: string; name: string | null }
 const supportedPrefixes = ['auth.', 'user.', 'skinlib.', 'texture.', 'admin.']
@@ -9,83 +8,35 @@ type TreeObject = { [key: string]: Tree }
 type Tree = TreeObject | string
 const tree: TreeObject = {}
 
-function parseURI(uri: string): ts.ArrowFunction {
-  const matches = /\{([a-z]+)\}/.exec(uri)
-  if (matches?.[0] && matches?.[1]) {
-    const param = matches[1]
-    const type =
-      param.endsWith('id') ||
-      param === 'texture' ||
-      param === 'user' ||
-      param === 'player' ||
-      param === 'report'
-        ? ts.factory.createKeywordTypeNode(ts.SyntaxKind.NumberKeyword)
-        : ts.factory.createKeywordTypeNode(ts.SyntaxKind.StringKeyword)
-
-    return ts.factory.createArrowFunction(
-      undefined,
-      undefined,
-      [
-        ts.factory.createParameterDeclaration(
-          undefined,
-          undefined,
-          ts.factory.createIdentifier(param),
-          undefined,
-          type,
-          undefined,
-        ),
-      ],
-      undefined,
-      ts.factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-      ts.factory.createTemplateExpression(
-        ts.factory.createTemplateHead(
-          '/' + uri.slice(0, matches.index),
-          '/' + uri.slice(0, matches.index),
-        ),
-        [
-          ts.factory.createTemplateSpan(
-            ts.factory.createIdentifier(param),
-            ts.factory.createTemplateTail(
-              uri.slice(matches.index + matches[0].length),
-              uri.slice(matches.index + matches[0].length),
-            ),
-          ),
-        ],
-      ),
-    )
-  }
-
-  return ts.factory.createArrowFunction(
-    undefined,
-    undefined,
-    [],
-    undefined,
-    ts.factory.createToken(ts.SyntaxKind.EqualsGreaterThanToken),
-    ts.factory.createAsExpression(
-      ts.factory.createStringLiteral(`/${uri}`),
-      ts.factory.createTypeReferenceNode(ts.factory.createIdentifier('const'), undefined),
-    ),
-  )
+function escapeTemplate(text: string): string {
+  return text.replace(/[\\`]|\$\{/g, '\\$&')
 }
 
-function parseTree(tree: Tree): ts.ObjectLiteralExpression {
+function parseURI(uri: string): string {
+  const match = /\{([a-z]+)\}/.exec(uri)
+  const param = match?.[1]
+  if (!match || !param) {
+    return `() => ${JSON.stringify('/' + uri)} as const`
+  }
+
+  const type =
+    param.endsWith('id') || ['texture', 'user', 'player', 'report'].includes(param)
+      ? 'number'
+      : 'string'
+  const before = escapeTemplate(uri.slice(0, match.index))
+  const after = escapeTemplate(uri.slice(match.index + match[0].length))
+  return `(${param}: ${type}) => \`/${before}\${${param}}${after}\``
+}
+
+function parseTree(tree: TreeObject): string {
   const properties = Object.entries(tree)
     .sort(([a], [b]) => (a > b ? 1 : -1))
     .map(([key, value]) => {
-      if (typeof value === 'string') {
-        return ts.factory.createPropertyAssignment(
-          ts.factory.createIdentifier(key),
-          parseURI(value),
-        )
-      } else {
-        return ts.factory.createPropertyAssignment(
-          ts.factory.createIdentifier(key),
-          parseTree(value),
-        )
-      }
+      const name = /^[a-zA-Z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)
+      const code = typeof value === 'string' ? parseURI(value) : parseTree(value)
+      return `${name}: ${code}`
     })
-
-  return ts.factory.createObjectLiteralExpression(properties)
+  return `{ ${properties.join(', ')} }`
 }
 
 const { stdout } = spawnSync(
@@ -124,22 +75,7 @@ routes
     }, tree)
   })
 
-const ast = ts.factory.createExportAssignment(
-  undefined,
-  false,
-  parseTree(tree),
-)
-const sourceFile = ts.createSourceFile(
-  'urls.ts',
-  '',
-  ts.ScriptTarget.ES2017,
-  false,
-  ts.ScriptKind.TS,
-)
-const printer = ts.createPrinter({
-  newLine: ts.NewLineKind.LineFeed,
-})
-const code = printer.printNode(ts.EmitHint.Unspecified, ast, sourceFile) + '\n'
+const code = `export default ${parseTree(tree)};\n`
 fs.writeFileSync('./resources/assets/src/scripts/urls.ts', code, {
   encoding: 'utf-8',
 })
