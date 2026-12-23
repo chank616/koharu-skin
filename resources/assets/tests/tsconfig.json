@@ -2,7 +2,7 @@
   "extends": "../../../tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@/scripts/*": ["./ts-shims/*", "../src/scripts/*"],
+      "@/scripts/*": ["./types/scripts/*", "../src/scripts/*"],
       "@/components/*": ["../src/components/*"],
       "@/views/*": ["../src/views/*"],
       "@/*": ["../src/*"],

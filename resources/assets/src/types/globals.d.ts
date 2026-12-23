@@ -1,6 +1,5 @@
-import JQuery from 'jquery'
-import { ModalOptions, ModalResult } from './components/Modal'
-import { Toast } from './scripts/toast'
+import type { ModalOptions, ModalResult } from '../components/Modal'
+import type { Toast } from '../scripts/toast'
 
 declare global {
   let blessing: {

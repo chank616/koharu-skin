@@ -1,9 +1,3 @@
-declare class Request {
-  url: string
-
-  headers: Map<string, string>
-}
-
 interface Window {
   trans(key: string, parameters: object): string
 
