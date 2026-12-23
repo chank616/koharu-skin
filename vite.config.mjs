@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { build, defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -100,20 +101,25 @@ export default defineConfig({
   },
   resolve: {
     dedupe: ['react', 'react-dom', 'jquery', '@emotion/react'],
-    alias: {
-      '@': src,
-      readline: resolve(src, 'scripts/cli/readline.ts'),
-      prompts: 'prompts/lib/index.js',
-    },
+    alias: [
+      { find: '@', replacement: src },
+      { find: 'readline', replacement: resolve(src, 'scripts/cli/readline.ts') },
+      { find: 'prompts', replacement: 'prompts/lib/index.js' },
+      // cac's ESM entry also writes to module.exports.
+      { find: 'cac', replacement: createRequire(import.meta.url).resolve('cac') },
+      // Use Three's source modules so shader strings can be cached separately.
+      { find: /^three$/, replacement: 'three/src/Three.js' },
+    ],
   },
   optimizeDeps: {
     entries: ['dev.js', 'src/**/*.tsx', entries.home],
     include: [
+      'cac',
       'react', 'react-dom', 'jquery', 'admin-lte', 'bootstrap', 'nanoid',
       '@emotion/react', '@emotion/react/jsx-dev-runtime', '@emotion/styled',
       'react-autosuggest', 'reaptcha',
     ],
-    exclude: ['blessing-skin-shell', 'cac'],
+    exclude: ['blessing-skin-shell'],
   },
   build: {
     outDir,
@@ -122,6 +128,12 @@ export default defineConfig({
     manifest: true,
     rolldownOptions: {
       output: {
+        codeSplitting: {
+          groups: [
+            { name: 'zrender', test: /node_modules[\\/]zrender[\\/]/ },
+            { name: 'shaders', test: /\.glsl\.js$/ },
+          ],
+        },
         // The existing service worker matches seven word characters per hash.
         hashCharacters: 'base36',
         entryFileNames: '[name].[hash:7].js',
