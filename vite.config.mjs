@@ -46,8 +46,21 @@ async function buildPluginRuntime() {
   const [bundle] = await build({
     configFile: false,
     publicDir: false,
+    // Keep the standalone runtime and its JSX transform in the same mode under Vite dev.
+    oxc: { jsx: { development: false } },
     define: { 'process.env.NODE_ENV': JSON.stringify('production') },
-    resolve: { alias: { '@': src } },
+    // Only the blocking plugin bundle uses the 6.0.2 React pair.
+    resolve: {
+      alias: [
+        { find: '@', replacement: src },
+        {
+          find: 'react-dom/client',
+          replacement: resolve(src, 'scripts/entries/legacyRoot.js'),
+        },
+        { find: 'react-dom', replacement: 'react-dom-legacy' },
+        { find: 'react', replacement: 'react-legacy' },
+      ],
+    },
     build: {
       outDir,
       emptyOutDir: false,

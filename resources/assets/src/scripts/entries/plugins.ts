@@ -1,5 +1,6 @@
 import * as React from 'react'
-import { pluginReactDOM } from '../pluginReactDOM'
+import * as ReactDOM from 'react-dom'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import $ from 'jquery'
 import 'admin-lte'
 import { getExtraData } from '../extra'
@@ -11,4 +12,8 @@ import { showModal, toast } from '../notify'
 blessing.extra = getExtraData()
 blessing.fetch = { get, post, put, del }
 blessing.notify = { showModal, toast }
-Object.assign(window, { React, ReactDOM: pluginReactDOM, $ })
+Object.assign(window, {
+  React,
+  ReactDOM: { ...ReactDOM, createRoot, hydrateRoot },
+  $,
+})

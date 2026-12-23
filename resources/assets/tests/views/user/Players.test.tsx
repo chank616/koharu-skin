@@ -471,7 +471,7 @@ describe('delete player', () => {
         urls.user.player.delete(fixture.pid),
       ),
     )
-    expect(getByText('success')).toBeInTheDocument()
+    await waitFor(() => expect(getByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(queryByText(fixture.name)).not.toBeInTheDocument()
   })
@@ -489,7 +489,7 @@ describe('delete player', () => {
         urls.user.player.delete(fixture.pid),
       ),
     )
-    expect(getByText('failed')).toBeInTheDocument()
+    await waitFor(() => expect(getByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })

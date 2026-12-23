@@ -8,7 +8,7 @@
 
 [![PHP](https://img.shields.io/badge/PHP-8.0.2%2B-f9d5e5?style=flat-square)](composer.json)
 [![Laravel](https://img.shields.io/badge/Laravel-8-ffd6a5?style=flat-square)](composer.json)
-[![React](https://img.shields.io/badge/React-17-d0f4de?style=flat-square)](package.json)
+[![React](https://img.shields.io/badge/React-19-d0f4de?style=flat-square)](package.json)
 [![Blessing Skin](https://img.shields.io/badge/Blessing%20Skin-6.0.2-cadcf8?style=flat-square)](https://github.com/bs-community/blessing-skin-server/tree/6.0.2)
 [![License](https://img.shields.io/badge/License-MIT-e6dcfa?style=flat-square)](LICENSE)
 
@@ -53,6 +53,8 @@ php artisan serve --host=127.0.0.1 --port=8000
 开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
 
 修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件兼容性测试。只跑测试时用 `bun run test`。
+
+插件可以继续按 Blessing Skin 6.0.2 的方式注入脚本。页面提供的 `window.React` 和 `window.ReactDOM` 保留 17.0.1 版，站点内部使用 React 19。插件组件请配套使用这两个全局对象，避免跨版本混用组件和渲染器。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |

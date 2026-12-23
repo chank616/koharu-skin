@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useLayoutEffect } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot, type Root } from 'react-dom/client'
 import { nanoid } from 'nanoid'
@@ -18,7 +18,7 @@ export const ToastContainer: React.FC = () => {
     setQueue((queue) => queue.filter((el) => el.id !== id))
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const off1 = emitter.on(TOAST_EVENT, (toast: QueueElement) => {
       setQueue((queue) => {
         queue.push(toast)
