@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, fireEvent, waitFor } from '@testing-library/react'
+import { act, render, fireEvent, waitFor } from '@testing-library/react'
 import { createPaginator } from '../../utils'
 import $ from 'jquery'
 import { t } from '@/scripts/i18n'
@@ -83,6 +83,50 @@ test('search textures', async () => {
     target: { value: 'abc' },
   })
   expect(await findByText(/no result/i)).toBeInTheDocument()
+})
+
+describe('texture search debounce', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
+  it('requests only the latest value after 350 ms of inactivity', async () => {
+    fetch.get.mockResolvedValue(createPaginator([]))
+    const { getByPlaceholderText } = render(<Closet />)
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
+    const input = getByPlaceholderText(t('user.typeToSearch'))
+
+    vi.useFakeTimers()
+    fireEvent.input(input, { target: { value: 'a' } })
+    vi.advanceTimersByTime(200)
+    fireEvent.input(input, { target: { value: 'abc' } })
+    expect(input).toHaveValue('abc')
+    vi.advanceTimersByTime(349)
+    expect(fetch.get).toHaveBeenCalledTimes(1)
+
+    await act(async () => {
+      vi.advanceTimersByTime(1)
+    })
+    expect(fetch.get).toHaveBeenCalledTimes(2)
+    expect(fetch.get).toHaveBeenLastCalledWith(
+      urls.user.closet.list(),
+      expect.objectContaining({ q: 'abc' }),
+    )
+  })
+
+  it('clears the pending timer when unmounted', async () => {
+    fetch.get.mockResolvedValue(createPaginator([]))
+    const { getByPlaceholderText, unmount } = render(<Closet />)
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
+
+    vi.useFakeTimers()
+    fireEvent.input(getByPlaceholderText(t('user.typeToSearch')), {
+      target: { value: 'abc' },
+    })
+    expect(vi.getTimerCount()).toBe(1)
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
+  })
 })
 
 test('switch page', async () => {

@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react'
-import debounce from 'lodash.debounce'
 import useEmitMounted from '@/scripts/hooks/useEmitMounted'
 import { t } from '@/scripts/i18n'
 import * as fetch from '@/scripts/net'
@@ -19,14 +18,6 @@ import ModalApply from './ModalApply'
 import removeClosetItem from './removeClosetItem'
 
 type Category = 'skin' | 'cape'
-
-const updater = debounce(
-  <T extends unknown>(
-    value: React.SetStateAction<T>,
-    setter: React.Dispatch<React.SetStateAction<T>>,
-  ) => setter(value),
-  350,
-)
 
 const Closet: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true)
@@ -54,6 +45,13 @@ const Closet: React.FC = () => {
       }
     }
   }, [])
+
+  useEffect(() => {
+    if (search === query) return
+
+    const timer = window.setTimeout(() => setQuery(search), 350)
+    return () => window.clearTimeout(timer)
+  }, [search, query])
 
   useEffect(() => {
     const getItems = async () => {
@@ -85,9 +83,7 @@ const Closet: React.FC = () => {
   }
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const value = event.target.value
-    setSearch(value)
-    updater(value, setQuery)
+    setSearch(event.target.value)
   }
 
   const handlePageChange = (page: number) => setPage(page)

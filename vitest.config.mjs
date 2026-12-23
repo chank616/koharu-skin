@@ -7,7 +7,7 @@ export default defineConfig({
     alias: {
       '@': resolve('resources/assets/src'),
       ...Object.fromEntries(
-        ['lodash.debounce', 'reaptcha', 'skinview-utils', 'skinview3d'].map(name => [
+        ['reaptcha', 'skinview-utils', 'skinview3d'].map(name => [
           name, resolve(tests, '__mocks__', name),
         ]),
       ),
