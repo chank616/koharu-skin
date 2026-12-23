@@ -79,7 +79,9 @@ describe('sign', () => {
 
     const button = getByRole('button')
     fireEvent.click(button)
-    await waitFor(() => expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()))
+    await waitFor(() =>
+      expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()),
+    )
     expect(getByText('ok')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
     expect(button).toBeDisabled()
@@ -93,7 +95,9 @@ describe('sign', () => {
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByRole('button'))
-    await waitFor(() => expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()))
+    await waitFor(() =>
+      expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()),
+    )
 
     expect(getByText(/2[34]\sh/)).toBeInTheDocument()
     expect(getByRole('alert')).toHaveClass('alert-warning')
@@ -106,7 +110,9 @@ describe('sign', () => {
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByRole('button'))
-    await waitFor(() => expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()))
+    await waitFor(() =>
+      expect(fetch.post).toHaveBeenCalledWith(urls.user.sign()),
+    )
 
     expect(getByText('f')).toBeInTheDocument()
     expect(getByRole('alert')).toHaveClass('alert-danger')

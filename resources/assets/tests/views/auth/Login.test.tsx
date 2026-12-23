@@ -118,7 +118,9 @@ describe('submit form', () => {
       }),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
-    await waitFor(() => expect(queryByText(t('auth.tooManyFails.captcha'))).toBeInTheDocument())
+    await waitFor(() =>
+      expect(queryByText(t('auth.tooManyFails.captcha'))).toBeInTheDocument(),
+    )
     expect(queryByAltText(t('auth.captcha'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.confirm')))

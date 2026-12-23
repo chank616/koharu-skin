@@ -273,9 +273,12 @@ describe('update email', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.email(fixture.uid), {
-        email: 'd@e.f',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.email(fixture.uid),
+        {
+          email: 'd@e.f',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -297,9 +300,12 @@ describe('update email', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.email(fixture.uid), {
-        email: 'd@e.f',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.email(fixture.uid),
+        {
+          email: 'd@e.f',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -345,9 +351,12 @@ describe('update nickname', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.nickname(fixture.uid), {
-        nickname: 'kumiko',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.nickname(fixture.uid),
+        {
+          nickname: 'kumiko',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -369,9 +378,12 @@ describe('update nickname', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.nickname(fixture.uid), {
-        nickname: 'kumiko',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.nickname(fixture.uid),
+        {
+          nickname: 'kumiko',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -409,9 +421,12 @@ describe('update score', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.score(fixture.uid), {
-        score: 999,
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.score(fixture.uid),
+        {
+          score: 999,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -433,9 +448,12 @@ describe('update score', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.score(fixture.uid), {
-        score: 999,
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.score(fixture.uid),
+        {
+          score: 999,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -561,7 +579,9 @@ describe('toggle verification', () => {
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
-    await waitFor(() => expect(queryByText(t('admin.unverified'))).toBeInTheDocument())
+    await waitFor(() =>
+      expect(queryByText(t('admin.unverified'))).toBeInTheDocument(),
+    )
   })
 
   it('failed', async () => {
@@ -612,9 +632,12 @@ describe('update password', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.password(fixture.uid), {
-        password: '123',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.password(fixture.uid),
+        {
+          password: '123',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -634,9 +657,12 @@ describe('update password', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.password(fixture.uid), {
-        password: '123',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.users.password(fixture.uid),
+        {
+          password: '123',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -668,7 +694,9 @@ describe('delete user', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.admin.users.delete(fixture.uid),
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -685,7 +713,9 @@ describe('delete user', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.admin.users.delete(fixture.uid),
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -765,7 +795,9 @@ describe('table mode', () => {
     await waitFor(() => expect(fetch.put).toHaveBeenCalled())
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
-    await waitFor(() => expect(queryByText(t('admin.unverified'))).toBeInTheDocument())
+    await waitFor(() =>
+      expect(queryByText(t('admin.unverified'))).toBeInTheDocument(),
+    )
   })
 
   it('update password', async () => {

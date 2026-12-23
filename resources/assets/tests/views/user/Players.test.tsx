@@ -66,7 +66,11 @@ describe('select player automatically', () => {
     render(<Players />)
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
-    await waitFor(() => expect(fetch.get).toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_skin}`))
+    await waitFor(() =>
+      expect(fetch.get).toHaveBeenCalledWith(
+        `/skinlib/info/${fixture.tid_skin}`,
+      ),
+    )
     expect(fetch.get).toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_cape}`)
   })
 
@@ -83,8 +87,12 @@ describe('select player automatically', () => {
     render(<Players />)
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
-    expect(fetch.get).not.toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_skin}`)
-    expect(fetch.get).not.toHaveBeenCalledWith(`/skinlib/info/${fixture.tid_cape}`)
+    expect(fetch.get).not.toHaveBeenCalledWith(
+      `/skinlib/info/${fixture.tid_skin}`,
+    )
+    expect(fetch.get).not.toHaveBeenCalledWith(
+      `/skinlib/info/${fixture.tid_cape}`,
+    )
   })
 })
 
@@ -115,9 +123,7 @@ describe('2d preview', () => {
       .mockResolvedValueOnce([{ ...fixture, tid_cape: 0 }])
       .mockResolvedValueOnce({ hash: 'a', type: TextureType.Steve })
 
-    const { getByAltText, queryByAltText, queryByText } = render(
-      <Players />,
-    )
+    const { getByAltText, queryByAltText, queryByText } = render(<Players />)
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(await screen.findByText(t('user.switch2dPreview')))
@@ -135,9 +141,7 @@ describe('2d preview', () => {
       .mockResolvedValueOnce([{ ...fixture, tid_skin: 0 }])
       .mockResolvedValueOnce({ hash: 'a', type: TextureType.Cape })
 
-    const { getByAltText, queryByAltText, queryByText } = render(
-      <Players />,
-    )
+    const { getByAltText, queryByAltText, queryByText } = render(<Players />)
     await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(await screen.findByText(t('user.switch2dPreview')))
@@ -201,7 +205,9 @@ describe('create player', () => {
     )
     await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    await waitFor(() => expect(queryByText(fixture.pid.toString())).toBeInTheDocument())
+    await waitFor(() =>
+      expect(queryByText(fixture.pid.toString())).toBeInTheDocument(),
+    )
     expect(queryByText(fixture.name)).toBeInTheDocument()
   })
 
@@ -277,9 +283,12 @@ describe('edit player name', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.user.player.rename(fixture.pid), {
-        name: 'reina',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.user.player.rename(fixture.pid),
+        {
+          name: 'reina',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -317,9 +326,12 @@ describe('edit player name', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.user.player.rename(fixture.pid), {
-        name: 'reina',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.user.player.rename(fixture.pid),
+        {
+          name: 'reina',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
@@ -455,7 +467,9 @@ describe('delete player', () => {
     fireEvent.click(getByText(t('user.player.delete-player')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.user.player.delete(fixture.pid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.user.player.delete(fixture.pid),
+      ),
     )
     expect(getByText('success')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -471,7 +485,9 @@ describe('delete player', () => {
     fireEvent.click(getByText(t('user.player.delete-player')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.user.player.delete(fixture.pid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.user.player.delete(fixture.pid),
+      ),
     )
     expect(getByText('failed')).toBeInTheDocument()
     expect(getByRole('alert')).toHaveClass('alert-danger')

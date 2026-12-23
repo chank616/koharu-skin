@@ -13,7 +13,9 @@ body {
 }
 
 .navbar {
-  transition: color 0.25s ease-in-out, border-color 0.25s ease-in-out,
+  transition:
+    color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out,
     background-color 0.25s ease-in-out;
 }
 .navbar.transparent {
@@ -48,7 +50,9 @@ body {
   line-height: 1.5em;
   margin: 0.2em 0 0.5em;
   font-family: Minecraft;
-  text-shadow: 0 4px 3px rgba(0, 0, 0, 0.4), 0 8px 13px rgba(0, 0, 0, 0.1),
+  text-shadow:
+    0 4px 3px rgba(0, 0, 0, 0.4),
+    0 8px 13px rgba(0, 0, 0, 0.1),
     0 18px 23px rgba(0, 0, 0, 0.1);
 }
 .splash-subhead {
@@ -56,8 +60,8 @@ body {
   letter-spacing: 0.05em;
   margin-bottom: 3em;
   color: #fff;
-  font-family: Ubuntu, 'Segoe UI', 'Microsoft Yahei', 'Microsoft Jhenghei',
-    sans-serif;
+  font-family:
+    Ubuntu, 'Segoe UI', 'Microsoft Yahei', 'Microsoft Jhenghei', sans-serif;
 }
 @media (max-width: 768px) {
   .splash {
@@ -80,7 +84,9 @@ body {
   background: transparent;
   border: 1px solid #fff;
   font-size: 120%;
-  transition: color 0.25s ease-in-out, border-color 0.25s ease-in-out,
+  transition:
+    color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out,
     background-color 0.25s ease-in-out;
 }
 .main-button:hover {

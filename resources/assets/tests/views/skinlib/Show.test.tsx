@@ -229,9 +229,12 @@ describe('edit texture name', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.name(fixtureSkin.tid), {
-        name: 't',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.name(fixtureSkin.tid),
+        {
+          name: 't',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -256,9 +259,12 @@ describe('edit texture name', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.name(fixtureSkin.tid), {
-        name: 't',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.name(fixtureSkin.tid),
+        {
+          name: 't',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
@@ -296,9 +302,12 @@ describe('edit texture type', () => {
     fireEvent.click(getByLabelText('Alex'))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.type(fixtureSkin.tid), {
-        type: 'alex',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.type(fixtureSkin.tid),
+        {
+          type: 'alex',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -316,9 +325,12 @@ describe('edit texture type', () => {
     fireEvent.click(getByLabelText('Alex'))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.type(fixtureSkin.tid), {
-        type: 'alex',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.type(fixtureSkin.tid),
+        {
+          type: 'alex',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
@@ -542,7 +554,9 @@ describe('change privacy', () => {
     fireEvent.click(getByText(t('skinlib.setAsPrivate')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.privacy(fixtureSkin.tid),
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -559,7 +573,9 @@ describe('change privacy', () => {
     fireEvent.click(getByText(t('skinlib.setAsPublic')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.privacy(fixtureSkin.tid),
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')
@@ -580,7 +596,9 @@ describe('change privacy', () => {
     fireEvent.click(getByText(t('skinlib.setAsPublic')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.privacy(fixtureSkin.tid),
+      ),
     )
     await waitFor(() => expect(queryByText('duplicated')).toBeInTheDocument())
     expect(queryByText(t('skinlib.setAsPublic'))).toBeInTheDocument()
@@ -601,7 +619,9 @@ describe('change privacy', () => {
     fireEvent.click(getByText(t('skinlib.setAsPublic')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.texture.privacy(fixtureSkin.tid)),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.texture.privacy(fixtureSkin.tid),
+      ),
     )
 
     await waitFor(() => expect(queryByText('duplicated')).toBeInTheDocument())
@@ -634,11 +654,12 @@ describe('delete texture', () => {
     fireEvent.click(getByText(t('skinlib.show.delete-texture')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.texture.delete(fixtureSkin.tid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.texture.delete(fixtureSkin.tid),
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-
   })
 
   it('failed', async () => {
@@ -650,7 +671,9 @@ describe('delete texture', () => {
     fireEvent.click(getByText(t('skinlib.show.delete-texture')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.texture.delete(fixtureSkin.tid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.texture.delete(fixtureSkin.tid),
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(getByRole('alert')).toHaveClass('alert-danger')

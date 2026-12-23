@@ -20,7 +20,8 @@ function parseURI(uri: string): string {
   }
 
   const type =
-    param.endsWith('id') || ['texture', 'user', 'player', 'report'].includes(param)
+    param.endsWith('id') ||
+    ['texture', 'user', 'player', 'report'].includes(param)
       ? 'number'
       : 'string'
   const before = escapeTemplate(uri.slice(0, match.index))
@@ -33,7 +34,8 @@ function parseTree(tree: TreeObject): string {
     .sort(([a], [b]) => (a > b ? 1 : -1))
     .map(([key, value]) => {
       const name = /^[a-zA-Z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)
-      const code = typeof value === 'string' ? parseURI(value) : parseTree(value)
+      const code =
+        typeof value === 'string' ? parseURI(value) : parseTree(value)
       return `${name}: ${code}`
     })
   return `{ ${properties.join(', ')} }`

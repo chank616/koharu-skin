@@ -113,9 +113,12 @@ describe('update player name', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.players.name(fixture.pid), {
-        player_name: 'reina',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.players.name(fixture.pid),
+        {
+          player_name: 'reina',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -137,9 +140,12 @@ describe('update player name', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.players.name(fixture.pid), {
-        player_name: 'reina',
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.players.name(fixture.pid),
+        {
+          player_name: 'reina',
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -180,9 +186,12 @@ describe('update owner', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.players.owner(fixture.pid), {
-        uid: 2,
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.players.owner(fixture.pid),
+        {
+          uid: 2,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -204,9 +213,12 @@ describe('update owner', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toHaveBeenCalledWith(urls.admin.players.owner(fixture.pid), {
-        uid: 2,
-      }),
+      expect(fetch.put).toHaveBeenCalledWith(
+        urls.admin.players.owner(fixture.pid),
+        {
+          uid: 2,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -342,7 +354,9 @@ describe('delete player', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.admin.players.delete(fixture.pid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.admin.players.delete(fixture.pid),
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -361,7 +375,9 @@ describe('delete player', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toHaveBeenCalledWith(urls.admin.players.delete(fixture.pid)),
+      expect(fetch.del).toHaveBeenCalledWith(
+        urls.admin.players.delete(fixture.pid),
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByRole('alert')).toHaveClass('alert-danger')

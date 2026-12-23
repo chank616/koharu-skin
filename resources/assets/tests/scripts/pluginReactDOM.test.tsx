@@ -5,7 +5,12 @@ import { pluginReactDOM as dom } from '@/scripts/pluginReactDOM'
 test('legacy plugins can mount, update and unmount a stateful component', () => {
   function Counter({ label }: { label: string }) {
     const [count, setCount] = React.useState(0)
-    return <button onClick={() => setCount(count + 1)}>{label}{count}</button>
+    return (
+      <button onClick={() => setCount(count + 1)}>
+        {label}
+        {count}
+      </button>
+    )
   }
 
   const container = document.createElement('div')

@@ -52,7 +52,9 @@ test('install a plugin after first page', async () => {
       name: fixture.name,
     }),
   )
-  await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeDisabled())
+  await waitFor(() =>
+    expect(queryByText(t('admin.installPlugin'))).toBeDisabled(),
+  )
 
   fireEvent.click(getByText('1'))
   expect(queryAllByText(t('admin.installPlugin'))[0]).toBeEnabled()
@@ -115,11 +117,16 @@ describe('install plugin', () => {
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
-        name: fixture.name,
-      }),
+      expect(fetch.post).toHaveBeenCalledWith(
+        '/admin/plugins/market/download',
+        {
+          name: fixture.name,
+        },
+      ),
     )
-    await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeDisabled())
+    await waitFor(() =>
+      expect(queryByText(t('admin.installPlugin'))).toBeDisabled(),
+    )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByRole('status')).toHaveClass('alert-success')
   })
@@ -132,12 +139,17 @@ describe('install plugin', () => {
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
-        name: fixture.name,
-      }),
+      expect(fetch.post).toHaveBeenCalledWith(
+        '/admin/plugins/market/download',
+        {
+          name: fixture.name,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
-    await waitFor(() => expect(queryByText(t('admin.installPlugin'))).toBeEnabled())
+    await waitFor(() =>
+      expect(queryByText(t('admin.installPlugin'))).toBeEnabled(),
+    )
 
     fireEvent.click(getByText(t('general.confirm')))
   })
@@ -154,9 +166,12 @@ describe('install plugin', () => {
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
-        name: fixture.name,
-      }),
+      expect(fetch.post).toHaveBeenCalledWith(
+        '/admin/plugins/market/download',
+        {
+          name: fixture.name,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('failed')).toBeInTheDocument())
     expect(queryByText('version is too low')).toBeInTheDocument()
@@ -202,9 +217,12 @@ describe('update plugin', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
-        name: fixture.name,
-      }),
+      expect(fetch.post).toHaveBeenCalledWith(
+        '/admin/plugins/market/download',
+        {
+          name: fixture.name,
+        },
+      ),
     )
     await waitFor(() => expect(queryByText('ok')).toBeInTheDocument())
     expect(queryByText(t('admin.updatePlugin'))).not.toBeInTheDocument()

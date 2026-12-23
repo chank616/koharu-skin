@@ -79,7 +79,9 @@ describe('enable plugin', () => {
     )
     await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    await waitFor(() => expect(getByTitle(t('admin.disablePlugin'))).toBeChecked())
+    await waitFor(() =>
+      expect(getByTitle(t('admin.disablePlugin'))).toBeChecked(),
+    )
   })
 
   it('failed', async () => {
@@ -136,7 +138,9 @@ describe('disable plugin', () => {
     )
     await waitFor(() => expect(queryByText('success')).toBeInTheDocument())
     expect(getByRole('status')).toHaveClass('alert-success')
-    await waitFor(() => expect(getByTitle(t('admin.enablePlugin'))).not.toBeChecked())
+    await waitFor(() =>
+      expect(getByTitle(t('admin.enablePlugin'))).not.toBeChecked(),
+    )
   })
 
   it('failed', async () => {

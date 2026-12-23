@@ -24,7 +24,9 @@ export function registerNavbarPicker(
 ): void {
   onColorChange([picker], init, (previous, current) => {
     navbar.classList.replace(`navbar-${previous}`, `navbar-${current}`)
-    const light = ['light', 'warning', 'white', 'orange', 'lime'].includes(current)
+    const light = ['light', 'warning', 'white', 'orange', 'lime'].includes(
+      current,
+    )
     navbar.classList.toggle('navbar-light', light)
     navbar.classList.toggle('navbar-dark', !light)
   })

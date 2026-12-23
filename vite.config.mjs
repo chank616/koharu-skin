@@ -27,7 +27,9 @@ async function writeTemplates(manifest) {
       : origin + '/' + (name === 'app' ? 'dev.js' : entry)
     const html = entry.endsWith('.css')
       ? '<link rel="stylesheet" href="' + url + '" crossorigin="anonymous">'
-      : '<script type="module" src="' + url + '" crossorigin="anonymous"></script>'
+      : '<script type="module" src="' +
+        url +
+        '" crossorigin="anonymous"></script>'
     await writeFile(resolve(twig, name + '.twig'), html + '\n')
   }
 }
@@ -37,7 +39,11 @@ async function buildClassic(name, dev) {
   await build({
     configFile: false,
     publicDir: false,
-    define: { 'process.env.NODE_ENV': JSON.stringify(dev ? 'development' : 'production') },
+    define: {
+      'process.env.NODE_ENV': JSON.stringify(
+        dev ? 'development' : 'production',
+      ),
+    },
     build: {
       outDir: 'public',
       emptyOutDir: false,
@@ -61,7 +67,7 @@ function twigAssets() {
     async configureServer(server) {
       for (const name of classicScripts) await buildClassic(name, true)
       await writeTemplates()
-      server.watcher.on('change', async file => {
+      server.watcher.on('change', async (file) => {
         for (const name of classicScripts) {
           if (resolve(file) === resolve(src, 'scripts/entries', name + '.ts')) {
             await buildClassic(name, true)
@@ -77,7 +83,10 @@ function twigAssets() {
           await copyFile(resolve(src, 'images', file), resolve(outDir, file))
         }
       }
-      const manifest = await readFile(resolve(outDir, '.vite/manifest.json'), 'utf8')
+      const manifest = await readFile(
+        resolve(outDir, '.vite/manifest.json'),
+        'utf8',
+      )
       await writeTemplates(JSON.parse(manifest))
     },
   }
@@ -103,10 +112,16 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'jquery', '@emotion/react'],
     alias: [
       { find: '@', replacement: src },
-      { find: 'readline', replacement: resolve(src, 'scripts/cli/readline.ts') },
+      {
+        find: 'readline',
+        replacement: resolve(src, 'scripts/cli/readline.ts'),
+      },
       { find: 'prompts', replacement: 'prompts/lib/index.js' },
       // cac's ESM entry also writes to module.exports.
-      { find: 'cac', replacement: createRequire(import.meta.url).resolve('cac') },
+      {
+        find: 'cac',
+        replacement: createRequire(import.meta.url).resolve('cac'),
+      },
       // Use Three's source modules so shader strings can be cached separately.
       { find: /^three$/, replacement: 'three/src/Three.js' },
     ],
@@ -115,9 +130,17 @@ export default defineConfig({
     entries: ['dev.js', 'src/**/*.tsx', entries.home],
     include: [
       'cac',
-      'react', 'react-dom', 'jquery', 'admin-lte', 'bootstrap', 'nanoid',
-      '@emotion/react', '@emotion/react/jsx-dev-runtime', '@emotion/styled',
-      'react-autosuggest', 'reaptcha',
+      'react',
+      'react-dom',
+      'jquery',
+      'admin-lte',
+      'bootstrap',
+      'nanoid',
+      '@emotion/react',
+      '@emotion/react/jsx-dev-runtime',
+      '@emotion/styled',
+      'react-autosuggest',
+      'reaptcha',
     ],
     exclude: ['blessing-skin-shell'],
   },
@@ -140,7 +163,9 @@ export default defineConfig({
         chunkFileNames: '[name].[hash:7].js',
         assetFileNames: '[name].[hash:7][extname]',
       },
-      input: Object.fromEntries(Object.entries(entries).map(([k, v]) => [k, resolve(root, v)])),
+      input: Object.fromEntries(
+        Object.entries(entries).map(([k, v]) => [k, resolve(root, v)]),
+      ),
     },
   },
 })
