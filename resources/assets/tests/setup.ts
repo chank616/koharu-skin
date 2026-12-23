@@ -1,4 +1,3 @@
-/* eslint-disable max-classes-per-file */
 import * as fs from 'fs'
 import 'jest-extended'
 import '@testing-library/jest-dom'
@@ -27,7 +26,6 @@ class Request {
   constructor(url: string, init: RequestInit) {
     this.url = url
     Object.assign(this, init)
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     this.headers = new Headers(Object.entries(init.headers || {}))
   }
 }

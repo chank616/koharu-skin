@@ -1,7 +1,6 @@
 import { spawnSync } from 'child_process'
 import * as fs from 'fs'
 import ts from 'typescript'
-import prettier from 'prettier'
 
 type Route = { uri: string; name: string | null }
 const supportedPrefixes = ['auth.', 'user.', 'skinlib.', 'texture.', 'admin.']
@@ -142,14 +141,7 @@ const sourceFile = ts.createSourceFile(
 const printer = ts.createPrinter({
   newLine: ts.NewLineKind.LineFeed,
 })
-const code = prettier.format(
-  printer.printNode(ts.EmitHint.Unspecified, ast, sourceFile),
-  {
-    parser: 'typescript',
-    semi: false,
-    singleQuote: true,
-  },
-)
+const code = printer.printNode(ts.EmitHint.Unspecified, ast, sourceFile) + '\n'
 fs.writeFileSync('./resources/assets/src/scripts/urls.ts', code, {
   encoding: 'utf-8',
 })

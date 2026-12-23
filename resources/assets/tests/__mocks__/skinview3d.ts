@@ -1,5 +1,3 @@
-/* eslint-disable max-params */
-/* eslint-disable max-classes-per-file */
 import type { PlayerObject, SkinObject, CapeObject } from 'skinview3d'
 
 export class FXAASkinViewer {

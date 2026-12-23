@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
 const bus = new Map<string | symbol, Set<CallableFunction>>()
 
 export function on(event: string | symbol, listener: CallableFunction) {

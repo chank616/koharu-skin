@@ -29,7 +29,6 @@ function retrieveToken() {
   const csrfField = document.querySelector<HTMLMetaElement>(
     'meta[name="csrf-token"]',
   )
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   return csrfField?.content || ''
 }
 

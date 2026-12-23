@@ -1,4 +1,3 @@
-/* eslint-disable object-curly-newline */
 import { fromEvent, merge, of, partition } from 'rxjs'
 import { filter, map, pairwise } from 'rxjs/operators'
 

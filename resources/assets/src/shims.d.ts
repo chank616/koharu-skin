@@ -3,7 +3,6 @@ import { ModalOptions, ModalResult } from './components/Modal'
 import { Toast } from './scripts/toast'
 
 declare global {
-  // eslint-disable-next-line no-redeclare
   let blessing: {
     base_url: string
     debug: boolean

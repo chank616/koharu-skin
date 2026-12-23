@@ -60,7 +60,6 @@ test('the POST method', async () => {
     url: '/abc',
     data: { a: 'b' },
   })
-  // eslint-disable-next-line prefer-destructuring
   const request = window.fetch.mock.calls[1][0]
   expect(request.url).toBe('/abc')
   expect(request.method).toBe('POST')
@@ -81,7 +80,6 @@ test('the PUT method', () => {
 
   net.put('/abc')
   expect(fetch).toBeCalled()
-  // eslint-disable-next-line prefer-destructuring
   const request = fetch.mock.calls[0][0]
   expect(request.method).toBe('PUT')
 
@@ -101,7 +99,6 @@ test('the DELETE method', () => {
 
   net.del('/abc')
   expect(fetch).toBeCalled()
-  // eslint-disable-next-line prefer-destructuring
   const request = fetch.mock.calls[0][0]
   expect(request.method).toBe('DELETE')
 
