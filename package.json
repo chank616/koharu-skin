@@ -40,7 +40,6 @@
     "react-draggable": "^4.4.2",
     "react-loading-skeleton": "^2.1.1",
     "reaptcha": "^1.7.2",
-    "rxjs": "^6.5.5",
     "skinview-utils": "^0.5.5",
     "skinview3d": "^2.2.1",
     "spectre.css": "^0.5.8",

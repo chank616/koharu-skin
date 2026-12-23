@@ -15,7 +15,11 @@ test('preview navbar color', () => {
   const orange = picker.querySelector<HTMLInputElement>('[value=orange]')!
 
   registerNavbarPicker(nav, picker, 'primary')
+  picker.click()
+  expect(nav.className).toBe('navbar-primary navbar-dark')
+
   cyan.click()
+  expect(nav.className).not.toContain('navbar-primary')
   expect(nav.className).toContain('navbar-cyan')
   expect(nav.className).toContain('navbar-dark')
   expect(nav.className).not.toContain('navbar-light')
@@ -52,5 +56,7 @@ test('preview sidebar color', () => {
   darkCyan.click()
   expect(sidebar.className).toContain('sidebar-dark-cyan')
   lightCyan.click()
-  expect(sidebar.className).toContain('sidebar-light-cyan')
+  expect(sidebar.className).toBe('sidebar-light-cyan')
+  darkPicker.querySelector('label')!.click()
+  expect(sidebar.className).toBe('sidebar-dark-cyan')
 })

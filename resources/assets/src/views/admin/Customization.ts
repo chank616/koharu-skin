@@ -1,37 +1,32 @@
-import { fromEvent, merge, of, partition } from 'rxjs'
-import { filter, map, pairwise } from 'rxjs/operators'
+function onColorChange(
+  pickers: HTMLDivElement[],
+  initial: string,
+  update: (previous: string, current: string) => void,
+): void {
+  let previous = initial
+  const handleClick = (event: MouseEvent) => {
+    if (!(event.target instanceof HTMLInputElement)) return
+
+    const current = event.target.value
+    update(previous, current)
+    previous = current
+  }
+
+  for (const picker of pickers) {
+    picker.addEventListener('click', handleClick)
+  }
+}
 
 export function registerNavbarPicker(
   navbar: HTMLElement,
   picker: HTMLDivElement,
   init: string,
 ): void {
-  const color$ = fromEvent(picker, 'click').pipe(
-    map((event) => event.target as HTMLElement),
-    filter(
-      (element): element is HTMLInputElement => element.tagName === 'INPUT',
-    ),
-    map((element) => element.value),
-  )
-
-  merge(of(init), color$)
-    .pipe(pairwise())
-    .subscribe(([previous, current]) => {
-      navbar.classList.replace(`navbar-${previous}`, `navbar-${current}`)
-    })
-
-  const [light$, dark$] = partition(color$, (color) =>
-    ['light', 'warning', 'white', 'orange', 'lime'].includes(color),
-  )
-  light$.subscribe(() => {
-    // DO NOT use `classList.replace`.
-    navbar.classList.remove('navbar-dark')
-    navbar.classList.add('navbar-light')
-  })
-  dark$.subscribe(() => {
-    // DO NOT use `classList.replace`.
-    navbar.classList.remove('navbar-light')
-    navbar.classList.add('navbar-dark')
+  onColorChange([picker], init, (previous, current) => {
+    navbar.classList.replace(`navbar-${previous}`, `navbar-${current}`)
+    const light = ['light', 'warning', 'white', 'orange', 'lime'].includes(current)
+    navbar.classList.toggle('navbar-light', light)
+    navbar.classList.toggle('navbar-dark', !light)
   })
 }
 
@@ -47,22 +42,9 @@ export function registerSidebarPicker(
   { dark, light }: { dark: HTMLDivElement; light: HTMLDivElement },
   init: string,
 ): void {
-  const color$ = merge(
-    fromEvent(dark, 'click'),
-    fromEvent(light, 'click'),
-  ).pipe(
-    map((event) => event.target as HTMLElement),
-    filter(
-      (element): element is HTMLInputElement => element.tagName === 'INPUT',
-    ),
-    map((element) => element.value),
-  )
-
-  merge(of(init), color$)
-    .pipe(pairwise())
-    .subscribe(([previous, current]) => {
-      sidebar.classList.replace(`sidebar-${previous}`, `sidebar-${current}`)
-    })
+  onColorChange([dark, light], init, (previous, current) => {
+    sidebar.classList.replace(`sidebar-${previous}`, `sidebar-${current}`)
+  })
 }
 
 const sidebar = document.querySelector<HTMLElement>('.main-sidebar')
