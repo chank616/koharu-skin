@@ -6,5 +6,3 @@ export function getExtraData(): Record<string, any> {
     return {}
   }
 }
-
-blessing.extra = getExtraData()

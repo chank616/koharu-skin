@@ -21,8 +21,8 @@ declare global {
     }
 
     event: {
-      on(eventName: string, listener: Function): void
-      emit(eventName: string, payload: object): void
+      on(eventName: string | symbol, listener: CallableFunction): () => void
+      emit(eventName: string | symbol, payload?: unknown): void
     }
 
     notify: {

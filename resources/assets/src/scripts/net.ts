@@ -149,10 +149,3 @@ export function del<T = any>(
 ): Promise<T> {
   return nonGet<T>('DELETE', url, data)
 }
-
-blessing.fetch = {
-  get,
-  post,
-  put,
-  del,
-}

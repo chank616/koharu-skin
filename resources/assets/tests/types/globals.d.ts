@@ -24,5 +24,6 @@ declare let blessing: {
   extra: any
   i18n: object
   fetch: any
+  notify?: { toast: import('../../src/scripts/toast').Toast }
   event: any
 }

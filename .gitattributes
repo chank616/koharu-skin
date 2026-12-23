@@ -4,6 +4,7 @@ resources/assets/**/*.js text eol=lf
 resources/assets/**/*.css text eol=lf
 resources/assets/**/tsconfig.json text eol=lf
 tools/*.ts text eol=lf
+tools/*.mjs text eol=lf
 /*.config.* text eol=lf
 /tsconfig*.json text eol=lf
 /package.json text eol=lf

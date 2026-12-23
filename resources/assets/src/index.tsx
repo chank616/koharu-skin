@@ -1,11 +1,7 @@
 import * as React from 'react'
-import { pluginReactDOM } from './scripts/pluginReactDOM'
 import { createRoot } from 'react-dom/client'
-import $ from 'jquery'
 import './scripts/bootstrap'
 import routes from './scripts/routes'
-
-Object.assign(window, { React, ReactDOM: pluginReactDOM, $ })
 
 if (blessing.route.startsWith('admin')) {
   const entry = document.querySelector<HTMLAnchorElement>('#launch-cli')

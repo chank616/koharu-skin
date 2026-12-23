@@ -52,7 +52,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
 
-修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试和生产构建。只跑测试时用 `bun run test`。
+修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件兼容性测试。只跑测试时用 `bun run test`。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |

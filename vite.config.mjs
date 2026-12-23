@@ -20,6 +20,8 @@ const entries = {
 }
 
 async function writeTemplates(manifest) {
+  const runtime = await buildPluginRuntime()
+
   await mkdir(twig, { recursive: true })
   for (const [name, entry] of Object.entries(entries)) {
     const url = manifest
@@ -30,8 +32,34 @@ async function writeTemplates(manifest) {
       : '<script type="module" src="' +
         url +
         '" crossorigin="anonymous"></script>'
-    await writeFile(resolve(twig, name + '.twig'), html + '\n')
+    const before =
+      name === 'app'
+        ? '<script src="{{ cdn_base }}/app/' +
+          runtime +
+          '" crossorigin="anonymous"></script>\n'
+        : ''
+    await writeFile(resolve(twig, name + '.twig'), before + html + '\n')
   }
+}
+
+async function buildPluginRuntime() {
+  const [bundle] = await build({
+    configFile: false,
+    publicDir: false,
+    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
+    resolve: { alias: { '@': src } },
+    build: {
+      outDir,
+      emptyOutDir: false,
+      lib: {
+        entry: resolve(src, 'scripts/entries/plugins.ts'),
+        formats: ['iife'],
+        name: 'pluginRuntime',
+        fileName: () => 'plugins.[hash:7].js',
+      },
+    },
+  })
+  return bundle.output[0].fileName
 }
 
 // These scripts must run without module imports, at their original root URLs.
@@ -113,6 +141,10 @@ export default defineConfig({
     alias: [
       { find: '@', replacement: src },
       {
+        find: /^(jquery|bootstrap)$/,
+        replacement: resolve(src, 'scripts/bootstrap/jquery.ts'),
+      },
+      {
         find: 'readline',
         replacement: resolve(src, 'scripts/cli/readline.ts'),
       },
@@ -132,9 +164,6 @@ export default defineConfig({
       'cac',
       'react',
       'react-dom',
-      'jquery',
-      'admin-lte',
-      'bootstrap',
       'nanoid',
       '@emotion/react',
       '@emotion/react/jsx-dev-runtime',

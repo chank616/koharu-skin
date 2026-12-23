@@ -1,6 +1,6 @@
 const bus = new Map<string | symbol, Set<CallableFunction>>()
 
-export function on(event: string | symbol, listener: CallableFunction) {
+function subscribe(event: string | symbol, listener: CallableFunction) {
   if (!bus.has(event)) {
     bus.set(event, new Set())
   }
@@ -12,8 +12,12 @@ export function on(event: string | symbol, listener: CallableFunction) {
   }
 }
 
-export function emit(event: string | symbol, payload?: unknown) {
+function publish(event: string | symbol, payload?: unknown) {
   bus.get(event)?.forEach((listener) => listener(payload))
 }
 
-blessing.event = { on, emit }
+// The synchronous plugin entry and the lazy pages must share one bus.
+export const { on, emit } = (blessing.event ??= {
+  on: subscribe,
+  emit: publish,
+})

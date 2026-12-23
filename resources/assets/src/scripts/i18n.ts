@@ -26,5 +26,7 @@ export function t(key: string, parameters = Object.create(null)): string {
   return result
 }
 
-Object.assign(window, { trans: t })
-Object.assign(blessing, { t })
+if (!('trans' in window)) {
+  Object.assign(window, { trans: t })
+  Object.assign(blessing, { t })
+}

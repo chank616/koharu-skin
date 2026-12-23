@@ -1,8 +1,3 @@
-import 'admin-lte'
-import '../extra'
-import '../i18n'
-import '../net'
-import '../event'
 import './notification'
 import './emailVerification'
 import './logout'
