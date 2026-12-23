@@ -22,7 +22,7 @@
     "noUnusedParameters": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
-    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "useDefineForClassFields": true,
     "resolveJsonModule": true,
     "noEmit": true,
@@ -31,5 +31,6 @@
       "cac": ["./node_modules/cac/dist/index.d.ts"]
     }
   },
-  "include": ["resources/assets/src", "tools"]
+  "include": ["resources/assets/src", "tools"],
+  "exclude": ["resources/assets/src/scripts/entries/sw.ts"]
 }
