@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import ReactDOM from 'react-dom'
+import { flushSync } from 'react-dom'
+import { createRoot, type Root } from 'react-dom/client'
 import { nanoid } from 'nanoid'
 import * as emitter from './event'
 import ToastBox, { ToastType } from '../components/Toast'
@@ -53,6 +54,7 @@ export const ToastContainer: React.FC = () => {
 }
 
 export class Toast {
+  private root?: Root
   private container: HTMLDivElement
 
   constructor(render?: (element: JSX.Element) => void) {
@@ -62,7 +64,10 @@ export class Toast {
     if (render) {
       render(<ToastContainer />)
     } else {
-      ReactDOM.render(<ToastContainer />, this.container)
+      const root = createRoot(this.container)
+      this.root = root
+      // Subscribe before callers can emit the first toast.
+      flushSync(() => root.render(<ToastContainer />))
     }
   }
 
@@ -87,7 +92,7 @@ export class Toast {
   }
 
   dispose() {
-    ReactDOM.unmountComponentAtNode(this.container)
+    this.root?.unmount()
     this.container.remove()
   }
 }

@@ -1,5 +1,6 @@
 import * as React from 'react'
 import * as ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import $ from 'jquery'
 import './scripts/app'
 import routes from './scripts/route'
@@ -34,6 +35,6 @@ if (route) {
     )
     const { el } = route
     const container = typeof el === 'string' ? document.querySelector(el) : el
-    ReactDOM.render(<Root />, container)
+    if (container) createRoot(container).render(<Root />)
   }
 }

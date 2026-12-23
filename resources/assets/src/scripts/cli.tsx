@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import styled from '@emotion/styled'
 import { Terminal } from 'xterm'
 import { FitAddon } from 'xterm-addon-fit'
@@ -130,11 +130,12 @@ export function launch() {
 
   const container = document.createElement('div')
   document.body.appendChild(container)
+  const root = createRoot(container)
 
   const handleClose = () => {
-    ReactDOM.unmountComponentAtNode(container)
+    root.unmount()
     container.remove()
   }
 
-  ReactDOM.render(<TerminalWindow onClose={handleClose} />, container)
+  root.render(<TerminalWindow onClose={handleClose} />)
 }

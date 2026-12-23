@@ -1,4 +1,5 @@
 @import './common.css';
+@import 'react-loading-skeleton/dist/skeleton.css';
 @import 'admin-lte/dist/css/alt/adminlte.components.min.css';
 @import 'admin-lte/dist/css/alt/adminlte.core.min.css';
 @import 'admin-lte/dist/css/alt/adminlte.pages.min.css';

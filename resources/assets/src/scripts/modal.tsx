@@ -1,18 +1,19 @@
 import React from 'react'
-import ReactDOM from 'react-dom'
+import { createRoot } from 'react-dom/client'
 import Modal, { ModalOptions, ModalResult } from '../components/Modal'
 
 export function showModal(options: ModalOptions = {}): Promise<ModalResult> {
   return new Promise((resolve, reject) => {
     const container = document.createElement('div')
     document.body.appendChild(container)
+    const root = createRoot(container)
 
     const handleClose = () => {
-      ReactDOM.unmountComponentAtNode(container)
+      root.unmount()
       document.body.removeChild(container)
     }
 
-    ReactDOM.render(
+    root.render(
       <Modal
         {...options}
         show
@@ -21,7 +22,6 @@ export function showModal(options: ModalOptions = {}): Promise<ModalResult> {
         onDismiss={reject}
         onClose={handleClose}
       />,
-      container,
     )
   })
 }
