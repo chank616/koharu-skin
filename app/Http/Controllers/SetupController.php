@@ -119,7 +119,6 @@ class SetupController extends Controller
             '--force' => true,
             '--path' => [
                 'database/migrations',
-                'vendor/laravel/passport/database/migrations',
             ],
           ]);
 

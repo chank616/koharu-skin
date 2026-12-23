@@ -3,7 +3,7 @@
   "description": "A web application brings your custom skins back in offline Minecraft servers.",
   "license": "MIT",
   "require": {
-    "php": ">=8.0.2",
+    "php": "^8.5",
     "ext-ctype": "*",
     "ext-gd": "*",
     "ext-json": "*",
@@ -13,37 +13,37 @@
     "ext-tokenizer": "*",
     "ext-xml": "*",
     "ext-zip": "*",
-    "blessing/filter": "^1.0",
-    "blessing/rejection": "^1.0",
-    "blessing/texture-renderer": "^0.2",
-    "composer/ca-bundle": "^1.2",
-    "composer/semver": "^3.2",
-    "doctrine/dbal": "^2.10",
-    "facade/ignition": "^2.0",
-    "gregwar/captcha": "1.*",
-    "guzzlehttp/guzzle": "^7.0",
+    "blessing/filter": "^1.2.0",
+    "blessing/rejection": "^1.2.0",
+    "blessing/texture-renderer": "^0.2.1",
+    "composer/ca-bundle": "^1.6.2",
+    "composer/semver": "^3.6.2",
+    "doctrine/dbal": "^3.0",
+    "gregwar/captcha": "^2.1.1",
+    "guzzlehttp/guzzle": "^7.19.1",
     "intervention/image": "^2.7",
-    "laravel/framework": "^8.0",
-    "laravel/passport": "^10.0",
-    "lorisleiva/laravel-search-string": "^1.0",
-    "nesbot/carbon": "^2.0",
-    "nunomaduro/collision": "^5.0",
-    "rcrowe/twigbridge": "^0.12",
-    "spatie/laravel-translation-loader": "^2.6",
-    "symfony/process": "^5.0",
-    "symfony/yaml": "^5.0",
-    "twig/twig": "^2.11",
-    "vectorface/whip": "^0.3.2"
+    "laravel/framework": "^13.0",
+    "laravel/passport": "^13.14.0",
+    "lorisleiva/laravel-search-string": "^1.1.3",
+    "nesbot/carbon": "^3.8.4",
+    "nunomaduro/collision": "^8.10.0",
+    "rcrowe/twigbridge": "^0.14.8",
+    "spatie/laravel-translation-loader": "^2.8.3",
+    "symfony/process": "^8.2.2",
+    "symfony/yaml": "^8.2.2",
+    "twig/twig": "^3.0",
+    "vectorface/whip": "^0.5.0"
   },
   "require-dev": {
-    "barryvdh/laravel-debugbar": "^3.5",
-    "barryvdh/laravel-ide-helper": "^2.10",
-    "fakerphp/faker": "^1.13",
-    "laravel/browser-kit-testing": "^6.1",
-    "laravel/tinker": "^2.4",
-    "mockery/mockery": "^1.4",
-    "phpunit/phpunit": "^9.4",
-    "symfony/dom-crawler": "^5.0"
+    "barryvdh/laravel-debugbar": "^4.4.5",
+    "barryvdh/laravel-ide-helper": "^3.8.0",
+    "fakerphp/faker": "^1.24.1",
+    "laravel/browser-kit-testing": "^7.3.0",
+    "laravel/tinker": "^3.2.0",
+    "mockery/mockery": "^1.6.15",
+    "phpseclib/phpseclib": "^4.0",
+    "phpunit/phpunit": "^11.5",
+    "symfony/dom-crawler": "^8.2.2"
   },
   "autoload": {
     "psr-4": {
@@ -77,10 +77,95 @@
       ]
     }
   },
-  "repositories": {
-    "packagist": {
-      "type": "composer",
-      "url": "https://packagist.org/"
+  "repositories": [
+    {
+      "type": "package",
+      "package": {
+        "name": "blessing/filter",
+        "version": "v1.2.0",
+        "dist": {
+          "type": "zip",
+          "url": "https://api.github.com/repos/bs-community/filter/zipball/b2e48bcb852bdc92cee39f2188e32550f95be8d2",
+          "reference": "b2e48bcb852bdc92cee39f2188e32550f95be8d2",
+          "shasum": ""
+        },
+        "require": {
+          "illuminate/contracts": "^13.0",
+          "illuminate/support": "^13.0"
+        },
+        "autoload": {
+          "psr-4": {
+            "Blessing\\": "src/Blessing"
+          }
+        },
+        "extra": {
+          "laravel": {
+            "providers": [
+              "Blessing\\FilterServiceProvider"
+            ]
+          }
+        },
+        "license": [
+          "MIT"
+        ]
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "blessing/rejection",
+        "version": "v1.2.0",
+        "dist": {
+          "type": "zip",
+          "url": "https://api.github.com/repos/bs-community/rejection/zipball/2de752ba7793060ae7bc6607d885a8be2be2e08c",
+          "reference": "2de752ba7793060ae7bc6607d885a8be2be2e08c",
+          "shasum": ""
+        },
+        "require": {
+          "illuminate/support": "^13.0"
+        },
+        "autoload": {
+          "psr-4": {
+            "Blessing\\": "src/Blessing"
+          }
+        },
+        "license": [
+          "MIT"
+        ]
+      }
+    },
+    {
+      "type": "package",
+      "package": {
+        "name": "lorisleiva/laravel-search-string",
+        "version": "v1.1.3",
+        "dist": {
+          "type": "zip",
+          "url": "https://api.github.com/repos/lorisleiva/laravel-search-string/zipball/366f5584f2ae13d6751644f05079f2c0d6634c0e",
+          "reference": "366f5584f2ae13d6751644f05079f2c0d6634c0e",
+          "shasum": ""
+        },
+        "require": {
+          "hoa/compiler": "^3.17",
+          "illuminate/support": "^13.0",
+          "sanmai/hoa-protocol": "^1.17"
+        },
+        "autoload": {
+          "psr-4": {
+            "Lorisleiva\\LaravelSearchString\\": "src"
+          }
+        },
+        "extra": {
+          "laravel": {
+            "providers": [
+              "Lorisleiva\\LaravelSearchString\\ServiceProvider"
+            ]
+          }
+        },
+        "license": [
+          "MIT"
+        ]
+      }
     }
-  }
+  ]
 }

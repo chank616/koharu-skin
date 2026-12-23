@@ -3,7 +3,6 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Support\Arr;
 
 class DetectLanguagePrefer
@@ -26,9 +25,8 @@ class DetectLanguagePrefer
 
         app()->setLocale($locale);
 
-        /** @var Response */
         $response = $next($request);
-        $response->cookie('locale', $locale, 120);
+        $response->headers->setCookie(cookie('locale', $locale, 120));
 
         return $response;
     }

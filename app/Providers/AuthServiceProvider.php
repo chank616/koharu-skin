@@ -17,15 +17,20 @@ class AuthServiceProvider extends ServiceProvider
     ];
 
     /**
-     * Register any authentication / authorization services.
-     *
-     * @return void
+     * Keep the original integer client IDs and OAuth management routes.
      */
+    public function register(): void
+    {
+        parent::register();
+        Passport::$clientUuids = false;
+        Passport::$deviceCodeGrantEnabled = false;
+        Passport::$registersJsonApiRoutes = true;
+    }
+
     public function boot()
     {
         $this->registerPolicies();
-
-        Passport::routes();
+        Passport::authorizationView('vendor.passport.authorize');
 
         $defaultScopes = [
             'User.Read' => 'auth.oauth.scope.user.read',

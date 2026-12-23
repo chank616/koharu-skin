@@ -6,14 +6,18 @@ use Spatie\TranslationLoader\TranslationLoaderManager;
 
 class Loader extends TranslationLoaderManager
 {
-    protected function loadPath($path, $locale, $group)
+    protected function loadPaths(array $paths, $locale, $group)
     {
-        $translations = parent::loadPath($path, $locale, $group);
+        $translations = [];
+        foreach ($paths as $path) {
+            $lines = parent::loadPaths([$path], $locale, $group);
+            $yaml = "{$path}/{$locale}/{$group}.yml";
+            if (!$lines && $this->files->exists($yaml)) {
+                $lines = resolve(Yaml::class)->parse($yaml);
+            }
+            $translations = array_replace_recursive($translations, $lines);
+        }
 
-        $full = "{$path}/{$locale}/{$group}.yml";
-
-        return count($translations) === 0 && $this->files->exists($full)
-            ? resolve(Yaml::class)->parse($full)
-            : [];
+        return $translations;
     }
 }

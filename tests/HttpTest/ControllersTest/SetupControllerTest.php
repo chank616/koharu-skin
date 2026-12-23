@@ -135,7 +135,6 @@ class SetupControllerTest extends TestCase
                     '--force' => true,
                     '--path' => [
                         'database/migrations',
-                        'vendor/laravel/passport/database/migrations',
                     ],
                 ])
                 ->once();

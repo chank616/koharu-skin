@@ -23,7 +23,7 @@ const Row: React.FC<Props> = (props) => {
           onClick={props.onEditName}
         />
       </td>
-      <td>{app.secret}</td>
+      <td>{app.plain_secret ?? '—'}</td>
       <td>
         <span>{app.redirect}</span>
         <ButtonEdit

@@ -29,6 +29,12 @@ class TestCase extends \Illuminate\Foundation\Testing\TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        static $key;
+        $key ??= \phpseclib4\Crypt\RSA::createKey(2048);
+        config([
+            'passport.private_key' => (string) $key,
+            'passport.public_key' => (string) $key->getPublicKey(),
+        ]);
         $this->spy(\App\Services\Translations\JavaScript::class);
     }
 }

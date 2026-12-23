@@ -20,7 +20,7 @@ class UpdateCommandTest extends TestCase
                 ->once()
                 ->andReturn(true);
         });
-        Cache::partialMock()->shouldReceive('flush')->once();
+        Cache::put('before-update', true);
         option(['version' => '0.0.0']);
         config([
             'app.version' => '0.0.1',
@@ -30,6 +30,7 @@ class UpdateCommandTest extends TestCase
         $this->artisan('update')
             ->expectsOutput(trans('setup.updates.success.title'));
         $this->assertEquals('0.0.1', option('version'));
+        $this->assertFalse(Cache::has('before-update'));
         Event::assertDispatched('__0.0.1');
     }
 }

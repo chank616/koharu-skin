@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\Contracts\OAuthenticatable;
 use Laravel\Passport\HasApiTokens;
 use Lorisleiva\LaravelSearchString\Concerns\SearchString;
 
@@ -28,7 +29,7 @@ use Lorisleiva\LaravelSearchString\Concerns\SearchString;
  * @property Collection  $players
  * @property Collection  $closet
  */
-class User extends Authenticatable
+class User extends Authenticatable implements OAuthenticatable
 {
     use Notifiable;
     use HasFactory;

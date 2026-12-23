@@ -11,7 +11,7 @@ const fixture: Readonly<App> = Object.freeze({
   id: 1,
   name: 'My App',
   redirect: 'http://url.test/',
-  secret: 'abc',
+  plain_secret: 'abc',
 })
 
 test('loading data', () => {
@@ -47,7 +47,7 @@ describe('create app', () => {
     expect(queryByText(fixture.id.toString())).toBeInTheDocument()
     expect(queryByText(fixture.name)).toBeInTheDocument()
     expect(queryByText(fixture.redirect)).toBeInTheDocument()
-    expect(queryByText(fixture.secret)).toBeInTheDocument()
+    expect(queryByText('abc')).toBeInTheDocument()
   })
 
   it('failed', async () => {

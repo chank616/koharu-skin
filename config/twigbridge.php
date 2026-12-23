@@ -107,6 +107,7 @@ return [
             'TwigBridge\Extension\Laravel\Auth',
             'TwigBridge\Extension\Laravel\Config',
             'TwigBridge\Extension\Laravel\Dump',
+            'TwigBridge\Extension\Laravel\Event',
             // 'TwigBridge\Extension\Laravel\Input',
             'TwigBridge\Extension\Laravel\Session',
             // 'TwigBridge\Extension\Laravel\Str',
