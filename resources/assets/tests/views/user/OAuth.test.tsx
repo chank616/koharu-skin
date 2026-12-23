@@ -5,7 +5,7 @@ import { t } from '@/scripts/i18n'
 import OAuth from '@/views/user/OAuth'
 import type { App } from '@/views/user/OAuth/types'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 const fixture: Readonly<App> = Object.freeze({
   id: 1,
@@ -28,7 +28,7 @@ describe('create app', () => {
   it('succeeded', async () => {
     fetch.post.mockResolvedValue(fixture)
     const { getByLabelText, getByText, queryByText } = render(<OAuth />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.oauth.create')))
     fireEvent.input(getByLabelText(t('user.oauth.name')), {
@@ -39,7 +39,7 @@ describe('create app', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/oauth/clients', {
+      expect(fetch.post).toHaveBeenCalledWith('/oauth/clients', {
         name: 'My App',
         redirect: 'http://url.test/',
       }),
@@ -55,7 +55,7 @@ describe('create app', () => {
     const { getByLabelText, getByText, getByRole, queryByText } = render(
       <OAuth />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.oauth.create')))
     fireEvent.input(getByLabelText(t('user.oauth.name')), {
@@ -66,7 +66,7 @@ describe('create app', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/oauth/clients', {
+      expect(fetch.post).toHaveBeenCalledWith('/oauth/clients', {
         name: 'My App',
         redirect: 'http://url.test/',
       }),
@@ -79,7 +79,7 @@ describe('create app', () => {
 
   it('cancel dialog', async () => {
     const { getByLabelText, getByText } = render(<OAuth />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.oauth.create')))
     fireEvent.input(getByLabelText(t('user.oauth.name')), {
@@ -90,7 +90,7 @@ describe('create app', () => {
     })
     fireEvent.click(getByText(t('general.cancel')))
 
-    await waitFor(() => expect(fetch.post).not.toBeCalled())
+    await waitFor(() => expect(fetch.post).not.toHaveBeenCalled())
 
     fireEvent.click(getByText(t('user.oauth.create')))
     expect(getByLabelText(t('user.oauth.name'))).toHaveValue('')
@@ -110,7 +110,7 @@ describe('edit app', () => {
       const { getByTitle, getByText, getByDisplayValue, queryByText } = render(
         <OAuth />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyName')))
       fireEvent.input(getByDisplayValue(fixture.name), {
@@ -118,7 +118,7 @@ describe('edit app', () => {
       })
       fireEvent.click(getByText(t('general.confirm')))
       await waitFor(() =>
-        expect(fetch.put).toBeCalledWith(`/oauth/clients/${fixture.id}`, {
+        expect(fetch.put).toHaveBeenCalledWith(`/oauth/clients/${fixture.id}`, {
           ...fixture,
           name: 'new name',
         }),
@@ -136,7 +136,7 @@ describe('edit app', () => {
         getByRole,
         queryByText,
       } = render(<OAuth />)
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyName')))
       fireEvent.input(getByDisplayValue(fixture.name), {
@@ -144,7 +144,7 @@ describe('edit app', () => {
       })
       fireEvent.click(getByText(t('general.confirm')))
       await waitFor(() =>
-        expect(fetch.put).toBeCalledWith(`/oauth/clients/${fixture.id}`, {
+        expect(fetch.put).toHaveBeenCalledWith(`/oauth/clients/${fixture.id}`, {
           ...fixture,
           name: 'new name',
         }),
@@ -156,11 +156,11 @@ describe('edit app', () => {
 
     it('cancel dialog', async () => {
       const { getByTitle, getByText, queryByText } = render(<OAuth />)
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyName')))
       fireEvent.click(getByText(t('general.cancel')))
-      await waitFor(() => expect(fetch.put).not.toBeCalled())
+      await waitFor(() => expect(fetch.put).not.toHaveBeenCalled())
       expect(queryByText(fixture.name)).toBeInTheDocument()
     })
   })
@@ -172,7 +172,7 @@ describe('edit app', () => {
       const { getByTitle, getByDisplayValue, getByText, queryByText } = render(
         <OAuth />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyUrl')))
       fireEvent.input(getByDisplayValue(fixture.redirect), {
@@ -180,7 +180,7 @@ describe('edit app', () => {
       })
       fireEvent.click(getByText(t('general.confirm')))
       await waitFor(() =>
-        expect(fetch.put).toBeCalledWith(`/oauth/clients/${fixture.id}`, {
+        expect(fetch.put).toHaveBeenCalledWith(`/oauth/clients/${fixture.id}`, {
           ...fixture,
           redirect: 'http://new.test/',
         }),
@@ -198,7 +198,7 @@ describe('edit app', () => {
         getByRole,
         queryByText,
       } = render(<OAuth />)
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyUrl')))
       fireEvent.input(getByDisplayValue(fixture.redirect), {
@@ -206,7 +206,7 @@ describe('edit app', () => {
       })
       fireEvent.click(getByText(t('general.confirm')))
       await waitFor(() =>
-        expect(fetch.put).toBeCalledWith(`/oauth/clients/${fixture.id}`, {
+        expect(fetch.put).toHaveBeenCalledWith(`/oauth/clients/${fixture.id}`, {
           ...fixture,
           redirect: 'http://new.test/',
         }),
@@ -218,11 +218,11 @@ describe('edit app', () => {
 
     it('cancel dialog', async () => {
       const { getByTitle, getByText, queryByText } = render(<OAuth />)
-      await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+      await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
       fireEvent.click(getByTitle(t('user.oauth.modifyUrl')))
       fireEvent.click(getByText(t('general.cancel')))
-      await waitFor(() => expect(fetch.put).not.toBeCalled())
+      await waitFor(() => expect(fetch.put).not.toHaveBeenCalled())
       expect(queryByText(fixture.redirect)).toBeInTheDocument()
     })
   })
@@ -235,12 +235,12 @@ describe('delete app', () => {
 
   it('succeeded', async () => {
     const { getByText, queryByText } = render(<OAuth />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('report.delete')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toBeCalledWith(`/oauth/clients/${fixture.id}`),
+      expect(fetch.del).toHaveBeenCalledWith(`/oauth/clients/${fixture.id}`),
     )
     expect(queryByText(fixture.name)).not.toBeInTheDocument()
     expect(queryByText(fixture.redirect)).not.toBeInTheDocument()
@@ -248,11 +248,11 @@ describe('delete app', () => {
 
   it('cancel dialog', async () => {
     const { getByText, queryByText } = render(<OAuth />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('report.delete')))
     fireEvent.click(getByText(t('general.cancel')))
-    await waitFor(() => expect(fetch.del).not.toBeCalled())
+    await waitFor(() => expect(fetch.del).not.toHaveBeenCalled())
     expect(queryByText(fixture.name)).toBeInTheDocument()
     expect(queryByText(fixture.redirect)).toBeInTheDocument()
   })

@@ -7,7 +7,7 @@ import { User, UserPermission } from '@/scripts/types'
 import urls from '@/scripts/urls'
 import UsersManagement from '@/views/admin/UsersManagement'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 const fixture: Readonly<User> = Object.freeze<User>({
   uid: 1,
@@ -43,7 +43,7 @@ test('search users', async () => {
 
   const { getByTitle, getByText } = render(<UsersManagement />)
   await waitFor(() =>
-    expect(fetch.get).toBeCalledWith(urls.admin.users.list(), {
+    expect(fetch.get).toHaveBeenCalledWith(urls.admin.users.list(), {
       q: '',
       page: 1,
     }),
@@ -54,7 +54,7 @@ test('search users', async () => {
   })
   fireEvent.click(getByText(t('vendor.datatable.search')))
   await waitFor(() =>
-    expect(fetch.get).toBeCalledWith(urls.admin.users.list(), {
+    expect(fetch.get).toHaveBeenCalledWith(urls.admin.users.list(), {
       q: 's',
       page: 1,
     }),
@@ -83,7 +83,7 @@ describe('access control', () => {
       const { getByTitle, getByText, queryByText, queryByTitle } = render(
         <UsersManagement />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalled())
+      await waitFor(() => expect(fetch.get).toHaveBeenCalled())
       expect(queryByText(t('admin.changeEmail'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changeNickName'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changePassword'))).not.toBeInTheDocument()
@@ -112,7 +112,7 @@ describe('access control', () => {
       const { getByTitle, getByText, queryByText, queryByTitle } = render(
         <UsersManagement />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalled())
+      await waitFor(() => expect(fetch.get).toHaveBeenCalled())
       expect(queryByText(t('admin.changeEmail'))).toBeInTheDocument()
       expect(queryByText(t('admin.changeNickName'))).toBeInTheDocument()
       expect(queryByText(t('admin.changePassword'))).toBeInTheDocument()
@@ -153,7 +153,7 @@ describe('access control', () => {
       const { getByTitle, getByText, queryByText, queryByTitle } = render(
         <UsersManagement />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalled())
+      await waitFor(() => expect(fetch.get).toHaveBeenCalled())
       expect(queryByText(t('admin.changeEmail'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changeNickName'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changePassword'))).not.toBeInTheDocument()
@@ -182,7 +182,7 @@ describe('access control', () => {
       const { getByTitle, getByText, queryByText, queryByTitle } = render(
         <UsersManagement />,
       )
-      await waitFor(() => expect(fetch.get).toBeCalled())
+      await waitFor(() => expect(fetch.get).toHaveBeenCalled())
       expect(queryByText(t('admin.changeEmail'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changeNickName'))).not.toBeInTheDocument()
       expect(queryByText(t('admin.changePassword'))).not.toBeInTheDocument()
@@ -215,7 +215,7 @@ describe('access control', () => {
     const { getByTitle, getByText, queryByText, queryByTitle } = render(
       <UsersManagement />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(t('admin.changeEmail'))).toBeInTheDocument()
     expect(queryByText(t('admin.changeNickName'))).toBeInTheDocument()
     expect(queryByText(t('admin.changePassword'))).toBeInTheDocument()
@@ -245,7 +245,7 @@ describe('update email', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeEmail')))
     fireEvent.input(getByDisplayValue(fixture.email), {
       target: { value: '' },
@@ -254,7 +254,7 @@ describe('update email', () => {
     expect(queryByText(t('auth.emptyEmail'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
 
@@ -265,7 +265,7 @@ describe('update email', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeEmail')))
     fireEvent.input(getByDisplayValue(fixture.email), {
       target: { value: 'd@e.f' },
@@ -273,7 +273,7 @@ describe('update email', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.email(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.email(fixture.uid), {
         email: 'd@e.f',
       }),
     )
@@ -289,7 +289,7 @@ describe('update email', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeEmail')))
     fireEvent.input(getByDisplayValue(fixture.email), {
       target: { value: 'd@e.f' },
@@ -297,7 +297,7 @@ describe('update email', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.email(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.email(fixture.uid), {
         email: 'd@e.f',
       }),
     )
@@ -317,7 +317,7 @@ describe('update nickname', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeNickName')))
     fireEvent.input(getByDisplayValue(fixture.nickname), {
       target: { value: '' },
@@ -326,7 +326,7 @@ describe('update nickname', () => {
     expect(queryByText(t('auth.emptyNickname'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.nickname)).toBeInTheDocument()
   })
 
@@ -337,7 +337,7 @@ describe('update nickname', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeNickName')))
     fireEvent.input(getByDisplayValue(fixture.nickname), {
       target: { value: 'kumiko' },
@@ -345,7 +345,7 @@ describe('update nickname', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.nickname(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.nickname(fixture.uid), {
         nickname: 'kumiko',
       }),
     )
@@ -361,7 +361,7 @@ describe('update nickname', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeNickName')))
     fireEvent.input(getByDisplayValue(fixture.nickname), {
       target: { value: 'kumiko' },
@@ -369,7 +369,7 @@ describe('update nickname', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.nickname(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.nickname(fixture.uid), {
         nickname: 'kumiko',
       }),
     )
@@ -387,10 +387,10 @@ describe('update score', () => {
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeScore')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.score.toString())).toBeInTheDocument()
   })
 
@@ -401,7 +401,7 @@ describe('update score', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeScore')))
     fireEvent.input(getByDisplayValue(fixture.score.toString()), {
       target: { value: '999' },
@@ -409,7 +409,7 @@ describe('update score', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.score(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.score(fixture.uid), {
         score: 999,
       }),
     )
@@ -425,7 +425,7 @@ describe('update score', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changeScore')))
     fireEvent.input(getByDisplayValue(fixture.score.toString()), {
       target: { value: '999' },
@@ -433,7 +433,7 @@ describe('update score', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.score(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.score(fixture.uid), {
         score: 999,
       }),
     )
@@ -451,10 +451,10 @@ describe('update permission', () => {
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePermission')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(t('admin.normal'))).toBeInTheDocument()
   })
 
@@ -465,13 +465,13 @@ describe('update permission', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePermission')))
     fireEvent.click(getByLabelText(t('admin.banned')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.admin.users.permission(fixture.uid),
         {
           permission: UserPermission.Banned,
@@ -490,13 +490,13 @@ describe('update permission', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePermission')))
     fireEvent.click(getByLabelText(t('admin.banned')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.admin.users.permission(fixture.uid),
         {
           permission: UserPermission.Banned,
@@ -522,13 +522,13 @@ describe('update permission', () => {
       <UsersManagement />,
     )
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePermission')))
     fireEvent.click(getByLabelText(t('admin.admin')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.admin.users.permission(fixture.uid),
         {
           permission: UserPermission.Admin,
@@ -551,11 +551,11 @@ describe('toggle verification', () => {
 
     const { getByText, queryByText, queryByRole } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.toggleVerification')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.admin.users.verification(fixture.uid),
       ),
     )
@@ -569,11 +569,11 @@ describe('toggle verification', () => {
 
     const { getByText, queryByText, queryByRole } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.toggleVerification')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.admin.users.verification(fixture.uid),
       ),
     )
@@ -591,10 +591,10 @@ describe('update password', () => {
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePassword')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.score.toString())).toBeInTheDocument()
   })
 
@@ -604,7 +604,7 @@ describe('update password', () => {
     const { getByText, getByPlaceholderText, queryByText, queryByRole } =
       render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePassword')))
     fireEvent.input(getByPlaceholderText(t('admin.changePassword')), {
       target: { value: '123' },
@@ -612,7 +612,7 @@ describe('update password', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.password(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.password(fixture.uid), {
         password: '123',
       }),
     )
@@ -626,7 +626,7 @@ describe('update password', () => {
     const { getByText, getByPlaceholderText, queryByText, queryByRole } =
       render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.changePassword')))
     fireEvent.input(getByPlaceholderText(t('admin.changePassword')), {
       target: { value: '123' },
@@ -634,7 +634,7 @@ describe('update password', () => {
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(urls.admin.users.password(fixture.uid), {
+      expect(fetch.put).toHaveBeenCalledWith(urls.admin.users.password(fixture.uid), {
         password: '123',
       }),
     )
@@ -651,10 +651,10 @@ describe('delete user', () => {
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.deleteUser')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.del).not.toBeCalled()
+    expect(fetch.del).not.toHaveBeenCalled()
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
 
@@ -663,12 +663,12 @@ describe('delete user', () => {
 
     const { getByText, queryByText, queryByRole } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.deleteUser')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toBeCalledWith(urls.admin.users.delete(fixture.uid)),
+      expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
     )
     expect(queryByText('ok')).toBeInTheDocument()
     expect(queryByRole('status')).toHaveClass('alert-success')
@@ -680,12 +680,12 @@ describe('delete user', () => {
 
     const { getByText, queryByText, queryByRole } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('admin.deleteUser')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.del).toBeCalledWith(urls.admin.users.delete(fixture.uid)),
+      expect(fetch.del).toHaveBeenCalledWith(urls.admin.users.delete(fixture.uid)),
     )
     expect(queryByText('failed')).toBeInTheDocument()
     expect(queryByRole('alert')).toHaveClass('alert-danger')
@@ -703,7 +703,7 @@ describe('table mode', () => {
 
     const { queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(t('admin.operationsTitle'))).toBeInTheDocument()
 
     Object.assign(window, { innerWidth: 500 })
@@ -712,44 +712,44 @@ describe('table mode', () => {
   it('update email', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByTitle(t('admin.changeEmail')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
 
   it('update nickname', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByTitle(t('admin.changeNickName')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.nickname)).toBeInTheDocument()
   })
 
   it('update score', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByTitle(t('admin.changeScore')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.score.toString())).toBeInTheDocument()
   })
 
   it('update permission', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByTitle(t('admin.changePermission')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(t('admin.normal'))).toBeInTheDocument()
   })
 
@@ -758,11 +758,11 @@ describe('table mode', () => {
 
     const { getByTitle, queryByText, queryByRole } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByTitle(t('admin.toggleVerification')))
 
-    await waitFor(() => expect(fetch.put).toBeCalled())
+    await waitFor(() => expect(fetch.put).toHaveBeenCalled())
     expect(queryByText('ok')).toBeInTheDocument()
     expect(queryByRole('status')).toHaveClass('alert-success')
     expect(queryByText(t('admin.unverified'))).toBeInTheDocument()
@@ -771,22 +771,22 @@ describe('table mode', () => {
   it('update password', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByText(t('admin.changePassword')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
     expect(queryByText(fixture.score.toString())).toBeInTheDocument()
   })
 
   it('delete user', async () => {
     const { getByText, getByTitle, queryByText } = render(<UsersManagement />)
 
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle('Table Mode'))
     fireEvent.click(getByText(t('admin.deleteUser')))
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.del).not.toBeCalled()
+    expect(fetch.del).not.toHaveBeenCalled()
     expect(queryByText(fixture.email)).toBeInTheDocument()
   })
 })

@@ -14,7 +14,8 @@
   },
   "include": [
     "resources/assets/src",
-    "tools"
+    "tools",
+    "resources/assets/tests/globals.d.ts"
   ],
   "ts-node": {
     "compilerOptions": {

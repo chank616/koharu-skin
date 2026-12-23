@@ -1,1 +1,2 @@
-export const isAlex = {} as jest.Mock<Promise<boolean>, [string]>
+import type { Mock } from 'vitest'
+export const isAlex = {} as Mock<(value: string) => Promise<boolean>>

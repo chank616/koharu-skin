@@ -3,8 +3,8 @@ import { showModal } from '@/scripts/notify'
 import { post } from '@/scripts/net'
 import handler from '@/views/user/profile/deleteAccount'
 
-jest.mock('@/scripts/notify')
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/notify')
+vi.mock('@/scripts/net')
 
 test('delete account', async () => {
   post
@@ -23,12 +23,12 @@ test('delete account', async () => {
   const event = new Event('submit')
   form.dispatchEvent(event)
   await flushPromises()
-  expect(post).toBeCalledWith('/user/profile?action=delete', {
+  expect(post).toHaveBeenCalledWith('/user/profile?action=delete', {
     password: 'abc',
   })
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'w' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'w' })
 
   form.dispatchEvent(event)
   await flushPromises()
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'o' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'o' })
 })

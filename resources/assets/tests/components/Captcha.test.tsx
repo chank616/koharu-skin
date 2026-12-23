@@ -16,23 +16,23 @@ describe('picture captcha', () => {
   })
 
   it('refresh on click', async () => {
-    const spy = jest.spyOn(Date, 'now')
+    const spy = vi.spyOn(Date, 'now')
 
     const ref = React.createRef<Captcha>()
     const { getByAltText } = render(<Captcha ref={ref} />)
 
     fireEvent.click(getByAltText(t('auth.captcha')))
-    expect(spy).toBeCalled()
+    expect(spy).toHaveBeenCalled()
   })
 
   it('refresh programatically', async () => {
-    const spy = jest.spyOn(Date, 'now')
+    const spy = vi.spyOn(Date, 'now')
 
     const ref = React.createRef<Captcha>()
     render(<Captcha ref={ref} />)
 
     ref.current?.reset()
-    expect(spy).toBeCalled()
+    expect(spy).toHaveBeenCalled()
   })
 })
 
@@ -43,23 +43,23 @@ describe('recaptcha', () => {
 
   it('retrieve value', async () => {
     window.blessing.extra.invisible = true
-    const spy = jest.spyOn(Reaptcha.prototype, 'execute')
+    const spy = vi.spyOn(Reaptcha.prototype, 'execute')
 
     const ref = React.createRef<Captcha>()
     render(<Captcha ref={ref} />)
 
     const value = await ref.current?.execute()
-    expect(spy).toBeCalled()
+    expect(spy).toHaveBeenCalled()
     expect(value).toBe('token')
   })
 
   it('refresh programatically', async () => {
-    const spy = jest.spyOn(Reaptcha.prototype, 'reset')
+    const spy = vi.spyOn(Reaptcha.prototype, 'reset')
 
     const ref = React.createRef<Captcha>()
     render(<Captcha ref={ref} />)
 
     ref.current?.reset()
-    expect(spy).toBeCalled()
+    expect(spy).toHaveBeenCalled()
   })
 })

@@ -13,82 +13,82 @@ test('hide when total pages is invalid', () => {
 
 describe('previous page', () => {
   it('enabled', () => {
-    const mock = jest.fn()
+    const mock = vi.fn()
     const { getByText } = render(
       <Pagination page={3} totalPages={5} onChange={mock} />,
     )
     fireEvent.click(getByText(t('vendor.datatable.prev')))
-    expect(mock).toBeCalledWith(2)
+    expect(mock).toHaveBeenCalledWith(2)
   })
 
   it('disabled', () => {
-    const mock = jest.fn()
+    const mock = vi.fn()
     const { getByText } = render(
       <Pagination page={1} totalPages={5} onChange={mock} />,
     )
     fireEvent.click(getByText(t('vendor.datatable.prev')))
-    expect(mock).not.toBeCalled()
+    expect(mock).not.toHaveBeenCalled()
   })
 })
 
 describe('next page', () => {
   it('enabled', () => {
-    const mock = jest.fn()
+    const mock = vi.fn()
     const { getByText } = render(
       <Pagination page={3} totalPages={5} onChange={mock} />,
     )
     fireEvent.click(getByText(t('vendor.datatable.next')))
-    expect(mock).toBeCalledWith(4)
+    expect(mock).toHaveBeenCalledWith(4)
   })
 
   it('disabled', () => {
-    const mock = jest.fn()
+    const mock = vi.fn()
     const { getByText } = render(
       <Pagination page={5} totalPages={5} onChange={mock} />,
     )
     fireEvent.click(getByText(t('vendor.datatable.next')))
-    expect(mock).not.toBeCalled()
+    expect(mock).not.toHaveBeenCalled()
   })
 })
 
 describe('middle pages', () => {
   it('pages count less than 8', () => {
-    const mock = jest.fn()
+    const mock = vi.fn()
     const { getByText } = render(
       <Pagination page={1} totalPages={7} onChange={mock} />,
     )
 
     fireEvent.click(getByText('1'))
-    expect(mock).toBeCalledWith(1)
+    expect(mock).toHaveBeenCalledWith(1)
 
     fireEvent.click(getByText('2'))
-    expect(mock).toBeCalledWith(2)
+    expect(mock).toHaveBeenCalledWith(2)
 
     fireEvent.click(getByText('3'))
-    expect(mock).toBeCalledWith(3)
+    expect(mock).toHaveBeenCalledWith(3)
 
     fireEvent.click(getByText('4'))
-    expect(mock).toBeCalledWith(4)
+    expect(mock).toHaveBeenCalledWith(4)
 
     fireEvent.click(getByText('5'))
-    expect(mock).toBeCalledWith(5)
+    expect(mock).toHaveBeenCalledWith(5)
 
     fireEvent.click(getByText('6'))
-    expect(mock).toBeCalledWith(6)
+    expect(mock).toHaveBeenCalledWith(6)
 
     fireEvent.click(getByText('7'))
-    expect(mock).toBeCalledWith(7)
+    expect(mock).toHaveBeenCalledWith(7)
   })
 
   describe('pages count greater than or equals to 8', () => {
     it('left edge', () => {
-      const mock = jest.fn()
+      const mock = vi.fn()
       const { getByText, queryByText } = render(
         <Pagination page={2} totalPages={10} onChange={mock} />,
       )
 
       fireEvent.click(getByText('1'))
-      expect(mock).toBeCalledWith(1)
+      expect(mock).toHaveBeenCalledWith(1)
       expect(queryByText('1')).toBeInTheDocument()
       expect(queryByText('2')).toBeInTheDocument()
       expect(queryByText('3')).toBeInTheDocument()
@@ -96,7 +96,7 @@ describe('middle pages', () => {
       expect(queryByText('10')).toBeInTheDocument()
 
       fireEvent.click(getByText('2'))
-      expect(mock).toBeCalledWith(2)
+      expect(mock).toHaveBeenCalledWith(2)
       expect(queryByText('1')).toBeInTheDocument()
       expect(queryByText('2')).toBeInTheDocument()
       expect(queryByText('3')).toBeInTheDocument()
@@ -105,13 +105,13 @@ describe('middle pages', () => {
     })
 
     it('right edge', () => {
-      const mock = jest.fn()
+      const mock = vi.fn()
       const { getByText, queryByText } = render(
         <Pagination page={9} totalPages={10} onChange={mock} />,
       )
 
       fireEvent.click(getByText('10'))
-      expect(mock).toBeCalledWith(10)
+      expect(mock).toHaveBeenCalledWith(10)
       expect(queryByText('1')).toBeInTheDocument()
       expect(queryByText('...')).toBeInTheDocument()
       expect(queryByText('8')).toBeInTheDocument()
@@ -119,7 +119,7 @@ describe('middle pages', () => {
       expect(queryByText('10')).toBeInTheDocument()
 
       fireEvent.click(getByText('9'))
-      expect(mock).toBeCalledWith(9)
+      expect(mock).toHaveBeenCalledWith(9)
       expect(queryByText('1')).toBeInTheDocument()
       expect(queryByText('...')).toBeInTheDocument()
       expect(queryByText('8')).toBeInTheDocument()
@@ -128,7 +128,7 @@ describe('middle pages', () => {
     })
 
     it('middle', () => {
-      const mock = jest.fn()
+      const mock = vi.fn()
       const { getByText, queryByText, queryAllByText } = render(
         <Pagination page={4} totalPages={10} onChange={mock} />,
       )
@@ -141,13 +141,13 @@ describe('middle pages', () => {
       expect(queryByText('10')).toBeInTheDocument()
 
       fireEvent.click(getByText('5'))
-      expect(mock).toBeCalledWith(5)
+      expect(mock).toHaveBeenCalledWith(5)
 
       fireEvent.click(getByText('1'))
-      expect(mock).toBeCalledWith(1)
+      expect(mock).toHaveBeenCalledWith(1)
 
       fireEvent.click(getByText('10'))
-      expect(mock).toBeCalledWith(10)
+      expect(mock).toHaveBeenCalledWith(10)
     })
   })
 })

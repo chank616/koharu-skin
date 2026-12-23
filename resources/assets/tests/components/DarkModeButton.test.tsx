@@ -3,14 +3,14 @@ import { render, fireEvent, waitFor } from '@testing-library/react'
 import * as fetch from '@/scripts/net'
 import DarkModeButton from '@/components/DarkModeButton'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 test('click to toggle', async () => {
   const { getByRole } = render(<DarkModeButton initMode={false} />)
   const button = getByRole('button')
 
   fireEvent.click(button)
-  await waitFor(() => expect(fetch.put).toBeCalledWith('/user/dark-mode'))
+  await waitFor(() => expect(fetch.put).toHaveBeenCalledWith('/user/dark-mode'))
 })
 
 test('default is dark', async () => {
@@ -18,5 +18,5 @@ test('default is dark', async () => {
   const button = getByRole('button')
 
   fireEvent.click(button)
-  await waitFor(() => expect(fetch.put).toBeCalledWith('/user/dark-mode'))
+  await waitFor(() => expect(fetch.put).toHaveBeenCalledWith('/user/dark-mode'))
 })

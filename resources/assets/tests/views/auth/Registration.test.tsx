@@ -5,7 +5,7 @@ import * as fetch from '@/scripts/net'
 import urls from '@/scripts/urls'
 import Registration from '@/views/auth/Registration'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 beforeEach(() => {
   window.blessing.extra = { player: false }
@@ -34,7 +34,7 @@ test('confirmation is not matched', () => {
   fireEvent.click(getByText(t('auth.register')))
 
   expect(queryByText(t('auth.invalidConfirmPwd'))).toBeInTheDocument()
-  expect(fetch.post).not.toBeCalled()
+  expect(fetch.post).not.toHaveBeenCalled()
 })
 
 test('succeeded', async () => {
@@ -60,7 +60,7 @@ test('succeeded', async () => {
   })
   fireEvent.click(getByText(t('auth.register')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith(urls.auth.register(), {
+    expect(fetch.post).toHaveBeenCalledWith(urls.auth.register(), {
       email: 'a@b.c',
       password: 'password',
       nickname: 't',
@@ -69,7 +69,6 @@ test('succeeded', async () => {
   )
   expect(queryByText('ok')).toBeInTheDocument()
   expect(getByRole('status')).toHaveClass('alert-success')
-  jest.runAllTimers()
 })
 
 test('failed', async () => {
@@ -95,7 +94,7 @@ test('failed', async () => {
   })
   fireEvent.click(getByText(t('auth.register')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith(urls.auth.register(), {
+    expect(fetch.post).toHaveBeenCalledWith(urls.auth.register(), {
       email: 'a@b.c',
       password: 'password',
       nickname: 't',
@@ -129,7 +128,7 @@ test('register with new player', async () => {
   })
   fireEvent.click(getByText(t('auth.register')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith(urls.auth.register(), {
+    expect(fetch.post).toHaveBeenCalledWith(urls.auth.register(), {
       email: 'a@b.c',
       password: 'password',
       player_name: 'player',

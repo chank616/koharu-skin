@@ -1,6 +1,5 @@
 import * as fs from 'fs'
-import 'jest-extended'
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 import yaml from 'js-yaml'
 
 window.blessing = {

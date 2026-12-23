@@ -5,7 +5,7 @@ import * as fetch from '@/scripts/net'
 import PluginsMarket from '@/views/admin/PluginsMarket'
 import type { Plugin } from '@/views/admin/PluginsMarket/types'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 const fixture: Readonly<Plugin> = Object.freeze<Readonly<Plugin>>({
   name: 'yggdrasil-api',
@@ -26,7 +26,7 @@ test('search plugins', async () => {
   fetch.get.mockResolvedValue([fixture])
 
   const { getByPlaceholderText, queryByText } = render(<PluginsMarket />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   fireEvent.input(getByPlaceholderText(t('vendor.datatable.search')), {
     target: { value: 'test' },
@@ -43,12 +43,12 @@ test('install a plugin after first page', async () => {
   fetch.post.mockResolvedValue({ code: 0, message: 'ok' })
 
   const { getByText, queryByText, queryAllByText } = render(<PluginsMarket />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   fireEvent.click(getByText('2'))
   fireEvent.click(getByText(t('admin.installPlugin')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
       name: fixture.name,
     }),
   )
@@ -65,7 +65,7 @@ describe('dependencies', () => {
     ])
 
     const { queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(t('admin.noDependencies'))).toBeInTheDocument()
   })
 
@@ -73,7 +73,7 @@ describe('dependencies', () => {
     fetch.get.mockResolvedValue([fixture])
 
     const { queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(
       queryByText(
         `blessing-skin-server: ${fixture.dependencies.all['blessing-skin-server']}`,
@@ -93,7 +93,7 @@ describe('dependencies', () => {
     ])
 
     const { queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(
       queryByText(
         `blessing-skin-server: ${fixture.dependencies.all['blessing-skin-server']}`,
@@ -111,11 +111,11 @@ describe('install plugin', () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'ok' })
 
     const { getByText, queryByRole, queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
         name: fixture.name,
       }),
     )
@@ -128,11 +128,11 @@ describe('install plugin', () => {
     fetch.post.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByText, queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
         name: fixture.name,
       }),
     )
@@ -150,11 +150,11 @@ describe('install plugin', () => {
     })
 
     const { getByText, queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('admin.installPlugin')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
         name: fixture.name,
       }),
     )
@@ -175,7 +175,7 @@ describe('update plugin', () => {
 
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('admin.updatePlugin')))
     expect(
@@ -189,20 +189,20 @@ describe('update plugin', () => {
     ).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.cancel')))
-    expect(fetch.post).not.toBeCalled()
+    expect(fetch.post).not.toHaveBeenCalled()
   })
 
   it('confirm to update', async () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'ok' })
 
     const { getByText, queryByText } = render(<PluginsMarket />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('admin.updatePlugin')))
     fireEvent.click(getByText(t('general.confirm')))
 
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+      expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
         name: fixture.name,
       }),
     )

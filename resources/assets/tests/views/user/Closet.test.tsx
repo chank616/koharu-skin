@@ -8,7 +8,7 @@ import { ClosetItem, Player, TextureType } from '@/scripts/types'
 import urls from '@/scripts/urls'
 import Closet from '@/views/user/Closet'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 const fixtureSkin: Readonly<ClosetItem> = Object.freeze<ClosetItem>({
   tid: 1,
@@ -67,7 +67,7 @@ test('empty closet', async () => {
   fetch.get.mockResolvedValue(createPaginator([]))
 
   const { queryByText } = render(<Closet />)
-  await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+  await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
   expect(queryByText(/skin library/i)).toBeInTheDocument()
 })
 
@@ -77,7 +77,7 @@ test('search textures', async () => {
     .mockResolvedValueOnce(createPaginator([]))
 
   const { getByPlaceholderText, findByText } = render(<Closet />)
-  await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+  await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
   fireEvent.input(getByPlaceholderText(t('user.typeToSearch')), {
     target: { value: 'abc' },
@@ -91,7 +91,7 @@ test('switch page', async () => {
     .mockResolvedValueOnce({ ...createPaginator([fixtureSkin]), last_page: 2 })
 
   const { getByText, findByText } = render(<Closet />)
-  await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+  await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
   fireEvent.click(getByText('2'))
   expect(await findByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
 })
@@ -104,17 +104,17 @@ describe('switch category', () => {
       .mockResolvedValueOnce(createPaginator([fixtureSkin]))
 
     const { getByText, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
     expect(queryByText(fixtureCape.pivot.item_name)).not.toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.cape')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(fixtureSkin.pivot.item_name)).not.toBeInTheDocument()
     expect(queryByText(fixtureCape.pivot.item_name)).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.skin')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     expect(queryByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
     expect(queryByText(fixtureCape.pivot.item_name)).not.toBeInTheDocument()
   })
@@ -123,10 +123,10 @@ describe('switch category', () => {
     fetch.get.mockResolvedValue(createPaginator([fixtureSkin]))
 
     const { getByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('general.skin')))
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
   })
 
   it('reset page', async () => {
@@ -151,7 +151,7 @@ describe('switch category', () => {
 
     const { getByText } = render(<Closet />)
     await waitFor(() =>
-      expect(fetch.get).toBeCalledWith(urls.user.closet.list(), {
+      expect(fetch.get).toHaveBeenCalledWith(urls.user.closet.list(), {
         category: 'skin',
         q: '',
         page: 1,
@@ -161,7 +161,7 @@ describe('switch category', () => {
 
     fireEvent.click(getByText('3'))
     await waitFor(() =>
-      expect(fetch.get).toBeCalledWith(urls.user.closet.list(), {
+      expect(fetch.get).toHaveBeenCalledWith(urls.user.closet.list(), {
         category: 'skin',
         q: '',
         page: 3,
@@ -171,7 +171,7 @@ describe('switch category', () => {
 
     fireEvent.click(getByText(t('general.cape')))
     await waitFor(() =>
-      expect(fetch.get).toBeCalledWith(urls.user.closet.list(), {
+      expect(fetch.get).toHaveBeenCalledWith(urls.user.closet.list(), {
         category: 'cape',
         q: '',
         page: 1,
@@ -192,7 +192,7 @@ describe('rename item', () => {
     const { getByText, getByDisplayValue, getByRole, queryByText } = render(
       <Closet />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.renameItem')))
     fireEvent.input(getByDisplayValue(fixtureSkin.pivot.item_name), {
@@ -200,7 +200,7 @@ describe('rename item', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.user.closet.rename(fixtureSkin.tid),
         { name: 'my skin' },
       ),
@@ -212,14 +212,14 @@ describe('rename item', () => {
 
   it('empty name', async () => {
     const { getByText, getByDisplayValue, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.renameItem')))
     fireEvent.input(getByDisplayValue(fixtureSkin.pivot.item_name), {
       target: { value: '' },
     })
     fireEvent.click(getByText(t('general.confirm')))
-    await waitFor(() => expect(fetch.put).not.toBeCalled())
+    await waitFor(() => expect(fetch.put).not.toHaveBeenCalled())
     expect(queryByText(t('skinlib.emptyNewTextureName'))).toBeInTheDocument()
 
     fireEvent.click(getByText(t('general.cancel')))
@@ -231,7 +231,7 @@ describe('rename item', () => {
     const { getByText, getByDisplayValue, getByRole, queryByText } = render(
       <Closet />,
     )
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.renameItem')))
     fireEvent.input(getByDisplayValue(fixtureSkin.pivot.item_name), {
@@ -239,7 +239,7 @@ describe('rename item', () => {
     })
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.user.closet.rename(fixtureSkin.tid),
         { name: 'my skin' },
       ),
@@ -259,12 +259,12 @@ describe('remove item', () => {
     fetch.del.mockResolvedValue({ code: 0, message: 'success' })
 
     const { getByText, getByRole, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.removeItem')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toBeCalledWith(
+      expect(fetch.del).toHaveBeenCalledWith(
         urls.user.closet.remove(fixtureSkin.tid),
       ),
     )
@@ -277,12 +277,12 @@ describe('remove item', () => {
     fetch.del.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByText, getByRole, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.removeItem')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.del).toBeCalledWith(
+      expect(fetch.del).toHaveBeenCalledWith(
         urls.user.closet.remove(fixtureSkin.tid),
       ),
     )
@@ -293,11 +293,11 @@ describe('remove item', () => {
 
   it('cancelled', async () => {
     const { getByText, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.removeItem')))
     fireEvent.click(getByText(t('general.cancel')))
-    await waitFor(() => expect(fetch.del).not.toBeCalled())
+    await waitFor(() => expect(fetch.del).not.toHaveBeenCalled())
     expect(queryByText(fixtureSkin.pivot.item_name)).toBeInTheDocument()
   })
 })
@@ -311,7 +311,7 @@ describe('select textures', () => {
 
   it('select skin', async () => {
     const { getByAltText, queryAllByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     expect(queryAllByText(t('general.skin'))).toHaveLength(2)
@@ -319,10 +319,10 @@ describe('select textures', () => {
 
   it('select cape', async () => {
     const { getByText, getByAltText, queryAllByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('general.cape')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByAltText(fixtureCape.pivot.item_name))
     expect(queryAllByText(t('general.cape'))).toHaveLength(2)
@@ -330,11 +330,11 @@ describe('select textures', () => {
 
   it('reset selected', async () => {
     const { getByText, getByAltText, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     fireEvent.click(getByText(t('general.cape')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByAltText(fixtureCape.pivot.item_name))
 
     expect(
@@ -365,12 +365,12 @@ describe('set avatar', () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'success' })
 
     const { getByText, getByRole, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.setAsAvatar')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.user.profile.avatar(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.user.profile.avatar(), {
         tid: fixtureSkin.tid,
       }),
     )
@@ -386,12 +386,12 @@ describe('set avatar', () => {
     fetch.post.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByText, getByRole, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.setAsAvatar')))
     fireEvent.click(getByText(t('general.confirm')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.user.profile.avatar(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.user.profile.avatar(), {
         tid: fixtureSkin.tid,
       }),
     )
@@ -401,11 +401,11 @@ describe('set avatar', () => {
 
   it('cancelled', async () => {
     const { getByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.setAsAvatar')))
     fireEvent.click(getByText(t('general.cancel')))
-    await waitFor(() => expect(fetch.post).not.toBeCalled())
+    await waitFor(() => expect(fetch.post).not.toHaveBeenCalled())
   })
 })
 
@@ -414,7 +414,7 @@ describe('apply textures to player', () => {
     fetch.get.mockResolvedValue(createPaginator([]))
 
     const { getByText, getByRole, queryByText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByText(t('user.useAs')))
 
@@ -434,7 +434,7 @@ describe('apply textures to player', () => {
       queryByText,
       findByText,
     } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalledTimes(1))
+    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     fireEvent.click(getByText(t('user.useAs')))
@@ -455,14 +455,14 @@ describe('apply textures to player', () => {
 
     const { getByText, getByAltText, getByTitle, getByRole, queryByText } =
       render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     fireEvent.click(getByText(t('user.useAs')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle(fixturePlayer.name))
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.user.player.set(fixturePlayer.pid),
         { skin: fixtureSkin.tid },
       ),
@@ -479,14 +479,14 @@ describe('apply textures to player', () => {
 
     const { getByText, getByAltText, getByTitle, getByRole, queryByText } =
       render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     fireEvent.click(getByText(t('user.useAs')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByTitle(fixturePlayer.name))
     await waitFor(() =>
-      expect(fetch.put).toBeCalledWith(
+      expect(fetch.put).toHaveBeenCalledWith(
         urls.user.player.set(fixturePlayer.pid),
         { skin: fixtureSkin.tid },
       ),
@@ -501,14 +501,14 @@ describe('apply textures to player', () => {
       .mockResolvedValueOnce([fixturePlayer])
 
     const { getByText, getByAltText } = render(<Closet />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByAltText(fixtureSkin.pivot.item_name))
     fireEvent.click(getByText(t('user.useAs')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     $('#modal-apply').modal('hide').trigger('hidden.bs.modal')
 
-    expect(fetch.put).not.toBeCalled()
+    expect(fetch.put).not.toHaveBeenCalled()
   })
 })

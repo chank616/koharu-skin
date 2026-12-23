@@ -1,9 +1,9 @@
 import * as emitter from '@/scripts/event'
 
 test('add listener and emit event', () => {
-  const mockA1 = jest.fn()
-  const mockA2 = jest.fn()
-  const mockB = jest.fn()
+  const mockA1 = vi.fn()
+  const mockA2 = vi.fn()
+  const mockB = vi.fn()
 
   emitter.on('a', mockA1)
   emitter.on('a', mockA2)
@@ -11,9 +11,9 @@ test('add listener and emit event', () => {
 
   emitter.emit('a')
 
-  expect(mockA1).toBeCalledTimes(1)
-  expect(mockA2).toBeCalledTimes(1)
-  expect(mockB).not.toBeCalled()
+  expect(mockA1).toHaveBeenCalledTimes(1)
+  expect(mockA2).toHaveBeenCalledTimes(1)
+  expect(mockB).not.toHaveBeenCalled()
 })
 
 test('not throw for un-existed event', () => {
@@ -21,10 +21,10 @@ test('not throw for un-existed event', () => {
 })
 
 test('unsubscribe event', () => {
-  const mock = jest.fn()
+  const mock = vi.fn()
 
   const off = emitter.on('c', mock)
   off()
 
-  expect(mock).not.toBeCalled()
+  expect(mock).not.toHaveBeenCalled()
 })

@@ -3,8 +3,8 @@ import { showModal } from '@/scripts/notify'
 import { post } from '@/scripts/net'
 import handler from '@/views/admin/Update'
 
-jest.mock('@/scripts/notify')
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/notify')
+vi.mock('@/scripts/net')
 
 test('click button', async () => {
   post
@@ -17,9 +17,9 @@ test('click button', async () => {
   const event = new MouseEvent('click')
   button.dispatchEvent(event)
   await flushPromises()
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'failed' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'failed' })
 
   button.dispatchEvent(event)
   await flushPromises()
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'ok' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'ok' })
 })

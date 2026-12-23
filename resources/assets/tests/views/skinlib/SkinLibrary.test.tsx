@@ -8,7 +8,7 @@ import urls from '@/scripts/urls'
 import SkinLibrary from '@/views/skinlib/SkinLibrary'
 import type { LibraryItem } from '@/views/skinlib/SkinLibrary/types'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 const fixtureItem: Readonly<LibraryItem> = Object.freeze<LibraryItem>({
   tid: 1,
@@ -28,9 +28,9 @@ test('without authenticated', async () => {
   fetch.get.mockResolvedValue(createPaginator([]))
 
   const { queryByText } = render(<SkinLibrary />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
-  expect(fetch.get).toBeCalledWith(
+  expect(fetch.get).toHaveBeenCalledWith(
     urls.skinlib.list(),
     expect.toSatisfy((search: URLSearchParams) => {
       expect(search.get('filter')).toBe('skin')
@@ -39,7 +39,7 @@ test('without authenticated', async () => {
       return true
     }),
   )
-  expect(fetch.get).not.toBeCalledWith('/user/closet/ids')
+  expect(fetch.get).not.toHaveBeenCalledWith('/user/closet/ids')
   expect(queryByText(t('skinlib.seeMyUpload'))).not.toBeInTheDocument()
 })
 
@@ -49,7 +49,7 @@ test('search by keyword', async () => {
   const { getByText, getByTitle, getByPlaceholderText } = render(
     <SkinLibrary />,
   )
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   // test for resetting page
   fireEvent.click(getByText('2'))
@@ -75,7 +75,7 @@ test('select uploaded by self', async () => {
   fetch.get.mockResolvedValue({ ...createPaginator([]), last_page: 10 })
 
   const { getByText, queryByText } = render(<SkinLibrary />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   // test for resetting page
   fireEvent.click(getByText('2'))
@@ -101,19 +101,19 @@ test('reset query', async () => {
   const { getByText, getByTitle, getByPlaceholderText, queryByText } = render(
     <SkinLibrary />,
   )
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   fireEvent.click(getByText('Steve'))
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
   fireEvent.input(getByPlaceholderText(t('vendor.datatable.search')), {
     target: { value: 'k' },
   })
   fireEvent.click(getByTitle(t('vendor.datatable.search')))
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
   fireEvent.click(getByText(t('skinlib.seeMyUpload')))
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
   fireEvent.click(getByText(t('skinlib.sort.likes')))
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
   fireEvent.click(getByText(t('skinlib.reset')))
   await waitFor(() =>
     expect(fetch.get).toHaveBeenLastCalledWith(
@@ -135,10 +135,10 @@ test('browser goes back', async () => {
   fetch.get.mockResolvedValue(createPaginator([]))
 
   const { getByText } = render(<SkinLibrary />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   fireEvent.click(getByText('Steve'))
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   const state: string = window.history.state
   const event = new PopStateEvent('popstate', {
@@ -161,7 +161,7 @@ test('pagination', async () => {
   fetch.get.mockResolvedValue(response)
 
   const { getByText } = render(<SkinLibrary />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   fireEvent.click(getByText('2'))
 
@@ -180,7 +180,7 @@ test('library item', async () => {
   const { getByText, queryByText, queryAllByText, queryByAltText } = render(
     <SkinLibrary />,
   )
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   expect(queryAllByText('Steve')).toHaveLength(2)
   expect(queryByText(fixtureItem.name)).toBeInTheDocument()
@@ -209,7 +209,7 @@ test('private texture', async () => {
   fetch.get.mockResolvedValue(createPaginator([item]))
 
   const { queryByTitle } = render(<SkinLibrary />)
-  await waitFor(() => expect(fetch.get).toBeCalled())
+  await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
   expect(queryByTitle(t('skinlib.private'))).toBeInTheDocument()
 })
@@ -221,13 +221,13 @@ describe('by filter', () => {
 
   it('skin', async () => {
     const { getByText, queryAllByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     // test for resetting page
     fireEvent.click(getByText('2'))
 
     fireEvent.click(getByText('Steve'))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('general.skin')))
     await waitFor(() =>
       expect(fetch.get).toHaveBeenLastCalledWith(
@@ -246,7 +246,7 @@ describe('by filter', () => {
 
   it('steve', async () => {
     const { getByText, queryAllByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     // test for resetting page
     fireEvent.click(getByText('2'))
@@ -269,7 +269,7 @@ describe('by filter', () => {
 
   it('alex', async () => {
     const { getByText, queryAllByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     // test for resetting page
     fireEvent.click(getByText('2'))
@@ -292,7 +292,7 @@ describe('by filter', () => {
 
   it('cape', async () => {
     const { getByText, queryAllByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     // test for resetting page
     fireEvent.click(getByText('2'))
@@ -321,10 +321,10 @@ describe('sorting', () => {
 
   it('by time', async () => {
     const { getByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('skinlib.sort.likes')))
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
     fireEvent.click(getByText(t('skinlib.sort.time')))
     await waitFor(() =>
       expect(fetch.get).toHaveBeenLastCalledWith(
@@ -341,7 +341,7 @@ describe('sorting', () => {
 
   it('by likes', async () => {
     const { getByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(t('skinlib.sort.likes')))
     await waitFor(() =>
@@ -371,11 +371,11 @@ describe('add to closet', () => {
 
   it('without authenticated', async () => {
     const { getByText, queryByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(fixtureItem.likes.toString()))
     expect(queryByText(t('skinlib.anonymous'))).toBeInTheDocument()
-    expect(fetch.post).not.toBeCalled()
+    expect(fetch.post).not.toHaveBeenCalled()
   })
 
   it('succeeded', async () => {
@@ -383,11 +383,11 @@ describe('add to closet', () => {
     fetch.post.mockResolvedValue({ code: 0, message: 'ok' })
 
     const { getByText, queryByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(fixtureItem.likes.toString()))
     fireEvent.click(getByText(t('general.confirm')))
-    await waitFor(() => expect(fetch.post).toBeCalled())
+    await waitFor(() => expect(fetch.post).toHaveBeenCalled())
     expect(queryByText((fixtureItem.likes + 1).toString())).toBeInTheDocument()
   })
 
@@ -396,11 +396,11 @@ describe('add to closet', () => {
     fetch.post.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByText, queryByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(fixtureItem.likes.toString()))
     fireEvent.click(getByText(t('general.confirm')))
-    await waitFor(() => expect(fetch.post).toBeCalled())
+    await waitFor(() => expect(fetch.post).toHaveBeenCalled())
     expect(queryByText(fixtureItem.likes.toString())).toBeInTheDocument()
   })
 })
@@ -421,11 +421,11 @@ describe('remove from closet', () => {
     fetch.del.mockResolvedValue({ code: 0, message: 'ok' })
 
     const { getByText, queryByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(fixtureItem.likes.toString()))
     fireEvent.click(getByText(t('general.confirm')))
-    await waitFor(() => expect(fetch.del).toBeCalled())
+    await waitFor(() => expect(fetch.del).toHaveBeenCalled())
     expect(queryByText((fixtureItem.likes - 1).toString())).toBeInTheDocument()
   })
 
@@ -433,11 +433,11 @@ describe('remove from closet', () => {
     fetch.del.mockResolvedValue({ code: 1, message: 'failed' })
 
     const { getByText, queryByText } = render(<SkinLibrary />)
-    await waitFor(() => expect(fetch.get).toBeCalled())
+    await waitFor(() => expect(fetch.get).toHaveBeenCalled())
 
     fireEvent.click(getByText(fixtureItem.likes.toString()))
     fireEvent.click(getByText(t('general.confirm')))
-    await waitFor(() => expect(fetch.del).toBeCalled())
+    await waitFor(() => expect(fetch.del).toHaveBeenCalled())
     expect(queryByText(fixtureItem.likes.toString())).toBeInTheDocument()
   })
 })

@@ -6,8 +6,8 @@ import { isAlex } from '@/scripts/textureUtils'
 import urls from '@/scripts/urls'
 import Upload from '@/views/skinlib/Upload'
 
-jest.mock('@/scripts/net')
-jest.mock('@/scripts/textureUtils')
+vi.mock('@/scripts/net')
+vi.mock('@/scripts/textureUtils')
 
 beforeEach(() => {
   const container = document.createElement('div')
@@ -25,7 +25,7 @@ beforeEach(() => {
     contentPolicy: 'the policy',
   }
 
-  URL.createObjectURL = jest.fn().mockReturnValue('')
+  URL.createObjectURL = vi.fn().mockReturnValue('')
 })
 
 afterEach(() => {
@@ -207,7 +207,7 @@ describe('upload texture', () => {
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
     expect(queryByText(t('skinlib.uploading'))).toBeInTheDocument()
-    expect(fetch.post).toBeCalledWith(
+    expect(fetch.post).toHaveBeenCalledWith(
       urls.texture.upload(),
       expect.any(FormData),
     )
@@ -231,7 +231,7 @@ describe('upload texture', () => {
     fireEvent.click(getByLabelText(t('skinlib.upload.set-as-private')))
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
-    await waitFor(() => expect(fetch.post).toBeCalled())
+    await waitFor(() => expect(fetch.post).toHaveBeenCalled())
     const formData = fetch.post.mock.calls[0]![1] as FormData
     expect(formData.get('public')).toBe('0')
   })
@@ -247,7 +247,7 @@ describe('upload texture', () => {
     })
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
-    await waitFor(() => expect(fetch.post).toBeCalled())
+    await waitFor(() => expect(fetch.post).toHaveBeenCalled())
     expect(queryByText('dup')).toBeInTheDocument()
 
     fireEvent.click(getByText(t('user.viewInSkinlib')))
@@ -264,7 +264,7 @@ describe('upload texture', () => {
     })
     fireEvent.click(getByText(t('skinlib.upload.button')))
 
-    await waitFor(() => expect(fetch.post).toBeCalled())
+    await waitFor(() => expect(fetch.post).toHaveBeenCalled())
     expect(queryByText('failed')).toBeInTheDocument()
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })

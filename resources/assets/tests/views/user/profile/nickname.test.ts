@@ -3,8 +3,8 @@ import { showModal } from '@/scripts/notify'
 import { post } from '@/scripts/net'
 import handler from '@/views/user/profile/nickname'
 
-jest.mock('@/scripts/notify')
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/notify')
+vi.mock('@/scripts/net')
 
 test('change nickname', async () => {
   document.body.innerHTML = '<span data-mark="nickname"></span>'
@@ -24,13 +24,13 @@ test('change nickname', async () => {
   const event = new Event('submit')
   form.dispatchEvent(event)
   await flushPromises()
-  expect(post).toBeCalledWith('/user/profile?action=nickname', {
+  expect(post).toHaveBeenCalledWith('/user/profile?action=nickname', {
     new_nickname: 'nickname',
   })
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'w' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'w' })
 
   form.dispatchEvent(event)
   await flushPromises()
-  expect(showModal).toBeCalledWith({ mode: 'alert', text: 'o' })
+  expect(showModal).toHaveBeenCalledWith({ mode: 'alert', text: 'o' })
   expect(document.querySelector('span')!.textContent).toBe('nickname')
 })

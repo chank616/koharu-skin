@@ -4,7 +4,7 @@ import { t } from '@/scripts/i18n'
 import * as fetch from '@/scripts/net'
 import Reset from '@/views/auth/Reset'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 test('confirmation is not matched', () => {
   const { getByText, getByPlaceholderText, queryByText } = render(<Reset />)
@@ -18,7 +18,7 @@ test('confirmation is not matched', () => {
   fireEvent.click(getByText(t('auth.reset')))
 
   expect(queryByText(t('auth.invalidConfirmPwd'))).toBeInTheDocument()
-  expect(fetch.post).not.toBeCalled()
+  expect(fetch.post).not.toHaveBeenCalled()
 })
 
 test('succeeded', async () => {
@@ -35,14 +35,13 @@ test('succeeded', async () => {
   })
   fireEvent.click(getByText(t('auth.reset')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith(
+    expect(fetch.post).toHaveBeenCalledWith(
       location.href.replace(blessing.base_url, ''),
       { password: 'password' },
     ),
   )
   expect(queryByText('ok')).toBeInTheDocument()
   expect(getByRole('status')).toHaveClass('alert-success')
-  jest.runAllTimers()
 })
 
 test('failed', async () => {
@@ -57,7 +56,7 @@ test('failed', async () => {
   })
   fireEvent.click(getByText(t('auth.reset')))
   await waitFor(() =>
-    expect(fetch.post).toBeCalledWith(
+    expect(fetch.post).toHaveBeenCalledWith(
       location.href.replace(blessing.base_url, ''),
       { password: 'password' },
     ),

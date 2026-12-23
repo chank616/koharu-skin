@@ -14,7 +14,7 @@
     "dev": "vite",
     "build": "vite build",
     "type:check": "tsc -p . --noEmit && tsc -p ./resources/assets/tests --noEmit",
-    "test": "jest",
+    "test": "vitest run",
     "build:urls": "tsc -p . --noEmit && ts-node --transpile-only tools/generateUrls.ts"
   },
   "dependencies": {
@@ -53,13 +53,13 @@
   },
   "devDependencies": {
     "@gplane/tsconfig": "^4.2.0",
-    "@testing-library/jest-dom": "^5.11.10",
+    "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^11.2.6",
     "@types/bootstrap": "^4.3.3",
-    "@types/jest": "^26.0.23",
     "@types/jquery": "^3.5.13",
     "@types/js-yaml": "^3.12.4",
     "@types/lodash.debounce": "^4.0.6",
+    "@types/node": "16.11.7",
     "@types/prompts": "^2.0.9",
     "@types/react": "^16.9.35",
     "@types/react-autosuggest": "^9.3.14",
@@ -67,15 +67,14 @@
     "@types/tween.js": "^18.5.0",
     "@vitejs/plugin-react": "6.4.0",
     "autoprefixer": "^10.2.6",
-    "jest": "^27.0.4",
-    "jest-extended": "^0.11.5",
     "js-yaml": "^3.13.1",
+    "jsdom": "^26.1.0",
     "postcss": "^8.3.0",
-    "ts-jest": "^27.0.2",
     "ts-node": "^10.0.0",
     "typescript": "4.9.5",
     "vite": "8.4.5",
-    "vite-plugin-wasm": "3.6.0"
+    "vite-plugin-wasm": "3.6.0",
+    "vitest": "^4.1.0"
   },
   "resolutions": {
     "kleur": "^4.1.3"
@@ -85,49 +84,5 @@
     "not dead",
     "not ie 11",
     "Chrome > 52"
-  ],
-  "jest": {
-    "preset": "ts-jest",
-    "resetMocks": true,
-    "testEnvironment": "jsdom",
-    "moduleFileExtensions": [
-      "js",
-      "ts",
-      "tsx",
-      "json",
-      "node"
-    ],
-    "moduleNameMapper": {
-      "\\.css$": "<rootDir>/resources/assets/tests/__mocks__/style.ts",
-      "\\.(png|webp)$": "<rootDir>/resources/assets/tests/__mocks__/file.ts",
-      "^@/(.*)$": "<rootDir>/resources/assets/src/$1"
-    },
-    "setupFilesAfterEnv": [
-      "<rootDir>/resources/assets/tests/setup.ts"
-    ],
-    "coveragePathIgnorePatterns": [
-      "/node_modules/",
-      "<rootDir>/resources/assets/src/styles",
-      "<rootDir>/resources/assets/src/scripts/extra.ts",
-      "<rootDir>/resources/assets/src/scripts/urls.ts",
-      "<rootDir>/resources/assets/tests/setup",
-      "<rootDir>/resources/assets/tests/utils",
-      "<rootDir>/resources/assets/tests/scripts/cli/stdio"
-    ],
-    "testMatch": [
-      "<rootDir>/resources/assets/tests/**/*.test.ts",
-      "<rootDir>/resources/assets/tests/**/*.test.tsx"
-    ],
-    "testPathIgnorePatterns": [
-      "/node_modules/",
-      "<rootDir>/resources/assets/tests/(views|components)/.*\\.ts$"
-    ],
-    "maxWorkers": 1,
-    "globals": {
-      "ts-jest": {
-        "tsconfig": "<rootDir>/resources/assets/tests/tsconfig.json",
-        "isolatedModules": true
-      }
-    }
-  }
+  ]
 }

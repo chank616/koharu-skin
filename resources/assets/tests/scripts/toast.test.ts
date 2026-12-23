@@ -22,7 +22,6 @@ test('"Toast" class', () => {
     'error',
   )
 
-  jest.runAllTimers()
   toast.dispose()
 })
 

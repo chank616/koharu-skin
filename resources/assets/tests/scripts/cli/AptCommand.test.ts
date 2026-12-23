@@ -2,7 +2,7 @@ import * as fetch from '@/scripts/net'
 import apt from '@/scripts/cli/AptCommand'
 import { Stdio } from './stdio'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 describe('install plugin', () => {
   it('succeeded', async () => {
@@ -10,10 +10,10 @@ describe('install plugin', () => {
     const stdio = new Stdio()
 
     await apt(stdio, ['install', 'test'])
-    expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
       name: 'test',
     })
-    expect(stdio.getStdout()).toInclude('ok')
+    expect(stdio.getStdout()).toContain('ok')
   })
 
   it('failed with reasons', async () => {
@@ -25,11 +25,11 @@ describe('install plugin', () => {
     const stdio = new Stdio()
 
     await apt(stdio, ['install', 'test'])
-    expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
       name: 'test',
     })
-    expect(stdio.getStdout()).toInclude('failed')
-    expect(stdio.getStdout()).toInclude('- unresolved')
+    expect(stdio.getStdout()).toContain('failed')
+    expect(stdio.getStdout()).toContain('- unresolved')
   })
 
   it('use `upgrade` command', async () => {
@@ -37,22 +37,22 @@ describe('install plugin', () => {
     const stdio = new Stdio()
 
     await apt(stdio, ['upgrade', 'test'])
-    expect(fetch.post).toBeCalledWith('/admin/plugins/market/download', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/market/download', {
       name: 'test',
     })
-    expect(stdio.getStdout()).toInclude('ok')
+    expect(stdio.getStdout()).toContain('ok')
   })
 })
 
 describe('remove plugin', () => {
-  beforeAll(() => jest.useRealTimers())
+  beforeAll(() => vi.useRealTimers())
 
   it('cancelled', async () => {
     const stdio = new Stdio()
 
     setTimeout(() => process.stdin.emit('keypress', 'n', 'n'), 0)
     await apt(stdio, ['remove', 'test'])
-    expect(fetch.post).not.toBeCalled()
+    expect(fetch.post).not.toHaveBeenCalled()
   })
 
   it('succeeded', async () => {
@@ -61,10 +61,10 @@ describe('remove plugin', () => {
 
     setTimeout(() => process.stdin.emit('keypress', 'y', 'y'), 0)
     await apt(stdio, ['remove', 'test'])
-    expect(fetch.post).toBeCalledWith('/admin/plugins/manage', {
+    expect(fetch.post).toHaveBeenCalledWith('/admin/plugins/manage', {
       action: 'delete',
       name: 'test',
     })
-    expect(stdio.getStdout()).toInclude('ok')
+    expect(stdio.getStdout()).toContain('ok')
   })
 })

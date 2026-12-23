@@ -3,35 +3,35 @@ import { on } from '@/scripts/event'
 import { t } from '@/scripts/i18n'
 import { showModal } from '@/scripts/notify'
 
-jest.mock('@/scripts/notify')
+vi.mock('@/scripts/notify')
 
 test('the GET method', async () => {
-  const json = jest.fn().mockResolvedValue({})
-  window.fetch = jest.fn().mockResolvedValue({
+  const json = vi.fn().mockResolvedValue({})
+  window.fetch = vi.fn().mockResolvedValue({
     ok: true,
     json,
     headers: new Map([['Content-Type', 'application/json']]),
     clone: () => ({}),
   })
 
-  const stub = jest.fn()
+  const stub = vi.fn()
   on('beforeFetch', stub)
 
   await net.get('/abc', { a: 'b' })
-  expect(stub).toBeCalledWith({
+  expect(stub).toHaveBeenCalledWith({
     method: 'GET',
     url: '/abc',
     data: { a: 'b' },
   })
-  expect(window.fetch.mock.calls[0][0].url).toBe('/abc?a=b')
-  expect(json).toBeCalled()
+  expect(window.fetch.mock.calls[0]![0].url).toBe('/abc?a=b')
+  expect(json).toHaveBeenCalled()
 
   await net.get('/abc')
-  expect(window.fetch.mock.calls[1][0].url).toBe('/abc?')
+  expect(window.fetch.mock.calls[1]![0].url).toBe('/abc?')
 })
 
 test('the POST method', async () => {
-  window.fetch = jest.fn().mockResolvedValue({
+  window.fetch = vi.fn().mockResolvedValue({
     ok: true,
     json: () => Promise.resolve({}),
     headers: new Map([['Content-Type', 'application/json']]),
@@ -43,24 +43,24 @@ test('the POST method', async () => {
   meta.content = 'token'
   document.head.appendChild(meta)
 
-  const stub = jest.fn()
+  const stub = vi.fn()
   on('beforeFetch', stub)
 
   const formData = new FormData()
   await net.post('/abc', formData)
-  expect(stub).toBeCalledWith({
+  expect(stub).toHaveBeenCalledWith({
     method: 'POST',
     url: '/abc',
     data: formData,
   })
 
   await net.post('/abc', { a: 'b' })
-  expect(stub).toBeCalledWith({
+  expect(stub).toHaveBeenCalledWith({
     method: 'POST',
     url: '/abc',
     data: { a: 'b' },
   })
-  const request = window.fetch.mock.calls[1][0]
+  const request = window.fetch.mock.calls[1]![0]
   expect(request.url).toBe('/abc')
   expect(request.method).toBe('POST')
   expect(request.body).toBe(JSON.stringify({ a: 'b' }))
@@ -68,22 +68,22 @@ test('the POST method', async () => {
   expect(request.headers.get('Content-Type')).toBe('application/json')
 
   await net.post('/abc')
-  expect(window.fetch.mock.calls[2][0].body).toBeUndefined()
+  expect(window.fetch.mock.calls[2]![0].body).toBeUndefined()
 })
 
 test('the PUT method', () => {
-  const fetch = jest.fn()
+  const fetch = vi.fn()
   window.fetch = fetch
 
-  const stub = jest.fn()
+  const stub = vi.fn()
   on('beforeFetch', stub)
 
   net.put('/abc')
-  expect(fetch).toBeCalled()
-  const request = fetch.mock.calls[0][0]
+  expect(fetch).toHaveBeenCalled()
+  const request = fetch.mock.calls[0]![0]
   expect(request.method).toBe('PUT')
 
-  expect(stub).toBeCalledWith({
+  expect(stub).toHaveBeenCalledWith({
     method: 'PUT',
     url: '/abc',
     data: undefined,
@@ -91,18 +91,18 @@ test('the PUT method', () => {
 })
 
 test('the DELETE method', () => {
-  const fetch = jest.fn()
+  const fetch = vi.fn()
   window.fetch = fetch
 
-  const stub = jest.fn()
+  const stub = vi.fn()
   on('beforeFetch', stub)
 
   net.del('/abc')
-  expect(fetch).toBeCalled()
-  const request = fetch.mock.calls[0][0]
+  expect(fetch).toHaveBeenCalled()
+  const request = fetch.mock.calls[0]![0]
   expect(request.method).toBe('DELETE')
 
-  expect(stub).toBeCalledWith({
+  expect(stub).toHaveBeenCalledWith({
     method: 'DELETE',
     url: '/abc',
     data: undefined,
@@ -110,8 +110,8 @@ test('the DELETE method', () => {
 })
 
 test('low level fetch', async () => {
-  const json = jest.fn().mockResolvedValue({})
-  window.fetch = jest
+  const json = vi.fn().mockResolvedValue({})
+  window.fetch = vi
     .fn()
     .mockRejectedValueOnce(new Error('network'))
     .mockResolvedValueOnce({
@@ -141,49 +141,49 @@ test('low level fetch', async () => {
 
   const request: RequestInit = { headers: new Headers() }
 
-  const stub = jest.fn()
+  const stub = vi.fn()
   on('fetchError', stub)
 
   await net.walkFetch(request as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     title: t('general.fatalError'),
     dangerousHTML: 'network',
     type: 'danger',
     okButtonType: 'outline-light',
   })
-  expect(stub).toBeCalledWith(expect.any(Error))
+  expect(stub).toHaveBeenCalledWith(expect.any(Error))
 
   await net.walkFetch(request as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     title: t('general.fatalError'),
     dangerousHTML: '404',
     type: 'danger',
     okButtonType: 'outline-light',
   })
-  expect(stub.mock.calls[1][0]).toHaveProperty('message', '404')
-  expect(stub.mock.calls[1][0]).toHaveProperty('response')
+  expect(stub.mock.calls[1]![0]).toHaveProperty('message', '404')
+  expect(stub.mock.calls[1]![0]).toHaveProperty('response')
 
   await net.walkFetch(request as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     title: t('general.fatalError'),
     dangerousHTML: 'error',
     type: 'danger',
     okButtonType: 'outline-light',
   })
-  expect(stub.mock.calls[2][0]).toHaveProperty('message', 'error')
-  expect(stub.mock.calls[2][0]).toHaveProperty('response')
+  expect(stub.mock.calls[2]![0]).toHaveProperty('message', 'error')
+  expect(stub.mock.calls[2]![0]).toHaveProperty('response')
 
   await net.walkFetch(request as Request)
-  expect(json).toBeCalled()
+  expect(json).toHaveBeenCalled()
 
   expect(await net.walkFetch(request as Request)).toBe('text')
 })
 
 test('process backend errors', async () => {
-  window.fetch = jest
+  window.fetch = vi
     .fn()
     .mockResolvedValueOnce({
       status: 422,
@@ -237,20 +237,20 @@ test('process backend errors', async () => {
   expect(result.message).toBe('required')
 
   await net.walkFetch({ headers: new Headers() } as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     text: t('general.csrf'),
   })
 
   await net.walkFetch({ headers: new Headers() } as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     text: 'forbidden',
     type: 'warning',
   })
 
   await net.walkFetch({ headers: new Headers() } as Request)
-  expect(showModal).toBeCalledWith({
+  expect(showModal).toHaveBeenCalledWith({
     mode: 'alert',
     title: t('general.fatalError'),
     dangerousHTML:

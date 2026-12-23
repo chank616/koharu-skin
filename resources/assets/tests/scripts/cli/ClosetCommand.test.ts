@@ -2,7 +2,7 @@ import * as fetch from '@/scripts/net'
 import runCommand from '@/scripts/cli/ClosetCommand'
 import { Stdio } from './stdio'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 describe('add texture', () => {
   it('succeeded', async () => {
@@ -15,9 +15,9 @@ describe('add texture', () => {
     await runCommand(stdio, ['add', '1', '2'])
 
     const stdout = stdio.getStdout()
-    expect(stdout).toInclude('kumiko')
-    expect(stdout).toInclude('eupho')
-    expect(fetch.post).toBeCalledWith('/admin/closet/1', { tid: '2' })
+    expect(stdout).toContain('kumiko')
+    expect(stdout).toContain('eupho')
+    expect(fetch.post).toHaveBeenCalledWith('/admin/closet/1', { tid: '2' })
   })
 
   it('failed', async () => {
@@ -27,8 +27,8 @@ describe('add texture', () => {
     await runCommand(stdio, ['add', '1', '2'])
 
     const stdout = stdio.getStdout()
-    expect(stdout).toInclude('Error occurred.')
-    expect(fetch.post).toBeCalledWith('/admin/closet/1', { tid: '2' })
+    expect(stdout).toContain('Error occurred.')
+    expect(fetch.post).toHaveBeenCalledWith('/admin/closet/1', { tid: '2' })
   })
 })
 
@@ -43,9 +43,9 @@ describe('remove texture', () => {
     await runCommand(stdio, ['remove', '1', '2'])
 
     const stdout = stdio.getStdout()
-    expect(stdout).toInclude('kumiko')
-    expect(stdout).toInclude('eupho')
-    expect(fetch.del).toBeCalledWith('/admin/closet/1', { tid: '2' })
+    expect(stdout).toContain('kumiko')
+    expect(stdout).toContain('eupho')
+    expect(fetch.del).toHaveBeenCalledWith('/admin/closet/1', { tid: '2' })
   })
 
   it('failed', async () => {
@@ -55,7 +55,7 @@ describe('remove texture', () => {
     await runCommand(stdio, ['remove', '1', '2'])
 
     const stdout = stdio.getStdout()
-    expect(stdout).toInclude('Error occurred.')
-    expect(fetch.del).toBeCalledWith('/admin/closet/1', { tid: '2' })
+    expect(stdout).toContain('Error occurred.')
+    expect(fetch.del).toHaveBeenCalledWith('/admin/closet/1', { tid: '2' })
   })
 })

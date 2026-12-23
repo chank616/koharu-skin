@@ -5,7 +5,7 @@ import * as fetch from '@/scripts/net'
 import urls from '@/scripts/urls'
 import Login from '@/views/auth/Login'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 beforeEach(() => {
   window.blessing.extra = { tooManyFails: false }
@@ -34,7 +34,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,
@@ -61,7 +61,7 @@ describe('submit form', () => {
     fireEvent.click(getByLabelText(t('auth.keep')))
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: true,
@@ -85,7 +85,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,
@@ -111,7 +111,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,
@@ -127,7 +127,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,
@@ -153,7 +153,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,
@@ -180,7 +180,7 @@ describe('submit form', () => {
     })
     fireEvent.click(getByText(t('auth.login')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith(urls.auth.login(), {
+      expect(fetch.post).toHaveBeenCalledWith(urls.auth.login(), {
         identification: 'a@b.c',
         password: 'password',
         keep: false,

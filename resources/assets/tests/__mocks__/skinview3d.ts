@@ -44,7 +44,7 @@ export const WalkingAnimation = new Proxy(
   {},
   {
     get() {
-      return jest.fn()
+      return vi.fn()
     },
   },
 )
@@ -52,7 +52,7 @@ export const RunningAnimation = new Proxy(
   {},
   {
     get() {
-      return jest.fn()
+      return vi.fn()
     },
   },
 )
@@ -60,7 +60,7 @@ export const RotatingAnimation = new Proxy(
   {},
   {
     get() {
-      return jest.fn()
+      return vi.fn()
     },
   },
 )

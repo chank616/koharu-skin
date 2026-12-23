@@ -16,9 +16,9 @@ interface Window {
     extra: any
   }
 
-  fetch: jest.Mock
+  fetch: import('vitest').Mock
 
-  $: jest.Mock
+  $: import('vitest').Mock
 }
 
 declare let blessing: {

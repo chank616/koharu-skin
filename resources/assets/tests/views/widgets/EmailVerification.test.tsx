@@ -4,7 +4,7 @@ import { t } from '@/scripts/i18n'
 import * as fetch from '@/scripts/net'
 import EmailVerification from '@/views/widgets/EmailVerification'
 
-jest.mock('@/scripts/net')
+vi.mock('@/scripts/net')
 
 describe('send email', () => {
   it('succeeded', async () => {
@@ -14,7 +14,7 @@ describe('send email', () => {
 
     fireEvent.click(getByText(t('user.verification.resend')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/user/email-verification'),
+      expect(fetch.post).toHaveBeenCalledWith('/user/email-verification'),
     )
     expect(queryByText('success')).toBeInTheDocument()
     expect(getByRole('status')).toHaveClass('alert-success')
@@ -27,9 +27,9 @@ describe('send email', () => {
 
     fireEvent.click(getByText(t('user.verification.resend')))
     await waitFor(() =>
-      expect(fetch.post).toBeCalledWith('/user/email-verification'),
+      expect(fetch.post).toHaveBeenCalledWith('/user/email-verification'),
     )
-    expect(fetch.post).toBeCalledWith('/user/email-verification')
+    expect(fetch.post).toHaveBeenCalledWith('/user/email-verification')
     expect(queryByText('failed')).toBeInTheDocument()
     expect(getByRole('alert')).toHaveClass('alert-danger')
   })

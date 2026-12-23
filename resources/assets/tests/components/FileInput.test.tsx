@@ -30,10 +30,10 @@ test('display file name', () => {
 })
 
 test('input file', () => {
-  const mock = jest.fn()
+  const mock = vi.fn()
 
   const { getByLabelText } = render(<FileInput file={null} onChange={mock} />)
   fireEvent.change(getByLabelText(t('skinlib.upload.select-file')))
 
-  expect(mock).toBeCalled()
+  expect(mock).toHaveBeenCalled()
 })

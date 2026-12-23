@@ -3,6 +3,7 @@
   "compilerOptions": {
     "baseUrl": "..",
     "noEmit": true,
+    "importsNotUsedAsValues": "remove",
     "paths": {
       "@/scripts/*": ["./tests/ts-shims/*", "./src/scripts/*"],
       "@/components/*": ["./src/components/*"],
