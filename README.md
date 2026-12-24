@@ -46,8 +46,6 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 访问 [本地首页](http://127.0.0.1:8000)，跟着安装向导走完最后几步。使用 Nginx 或 Apache 时，记得把网站根目录指向 `public/`。
 
-> 已经有自己的皮肤站了？先备份数据库、`.env`、插件和材质文件，在独立副本里试跑。上面的初始化步骤只适合新站。
-
 ## 常驻运行与性能对比
 
 默认的开发服务不需要 Swoole。如果想用 Laravel Octane 常驻运行，先为 **PHP CLI** 安装 Swoole 扩展，在站点安装完成后执行以下命令。
@@ -83,21 +81,24 @@ php -d opcache.enable_cli=1 artisan octane:start --server=swoole --task-workers=
 
 ## 会话存储
 
-默认使用文件会话（`SESSION_DRIVER=file`）。`SESSION_LIFETIME=120` 表示空闲 120 分钟后会话失效。
+在 `.env` 中设置会话存储方式和有效期。默认使用文件，空闲 120 分钟后登录状态失效。
 
-按上面的命令启动 Octane 即可。Swoole 的 Task Worker 首次收到定时事件时清理过期文件，之后每 5 分钟清理一次，无需单独运行 `schedule:run`。普通 PHP 服务、未启用 Task Worker 或关闭 Octane 定时事件时，沿用 Laravel 默认的请求随机清理机制。
+```dotenv
+SESSION_DRIVER=file
+SESSION_LIFETIME=120
+```
 
-从旧版升级时，如果原来的定时任务只负责清理会话，确认新服务运行正常后即可移除。其他依赖 Laravel 调度器的任务仍需保留调度器。
+按上面的命令启动 Octane 后，Swoole 的 Task Worker 每 5 分钟清理一次过期会话文件。
 
-如需 Redis，安装 PHP Redis 扩展，配置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`，再设 `SESSION_DRIVER=redis`。Redis 按会话有效期自动过期，无需文件清理任务。切换驱动不会迁移登录状态，请预留重新登录的时间。已缓存配置的站点需重新执行 `php artisan config:cache`，使用 Octane 时还需重启服务。
+如需使用 Redis，安装 PHP Redis 扩展，将 `SESSION_DRIVER` 设为 `redis`，填写 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`。Redis 会按会话有效期自动清理过期数据。
 
 ## 🧰 小春的工作台
 
 开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
 
-修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件兼容性测试。只跑测试时用 `bun run test`。
+修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件测试。只跑测试时用 `bun run test`。
 
-插件仍可通过原来的钩子注入脚本。主站和插件共用 React 19，挂载组件请用 `window.ReactDOM.createRoot(element).render(component)`。依赖 React 17 或 `ReactDOM.render` 的老插件需要先适配。启用 Octane 前，也请检查插件是否把当前请求、用户或进程设置留给了下一次请求。
+插件可以通过钩子注入脚本。主站和插件共用 React 19，挂载组件请用 `window.ReactDOM.createRoot(element).render(component)`。Octane 会复用进程，请在每次请求中获取当前用户，避免把用户信息保存在静态变量中。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
