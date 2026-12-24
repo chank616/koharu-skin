@@ -25,6 +25,10 @@ $changes = [
         'imagedestroy($img);' => 'unset($img);',
     ],
     $renderer.'CapeRenderer.php' => [
+        // Keep GD's truncation for fractional pixel coordinates and sizes.
+        '$outWidth = $outHeight / 16 * 10;' => '$outWidth = (int) ($outHeight / 16 * 10);',
+        '1 * $hdRatio, 1 * $hdRatio,' => '(int) $hdRatio, (int) $hdRatio,',
+        '$srcWidth * 10 / 64, $srcHeight * 16 / 32' => '(int) ($srcWidth * 10 / 64), (int) ($srcHeight * 16 / 32)',
         'imagedestroy($resource);' => 'unset($resource);',
     ],
     $image.'Size.php' => [
