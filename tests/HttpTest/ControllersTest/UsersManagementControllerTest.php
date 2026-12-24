@@ -25,6 +25,32 @@ class UsersManagementControllerTest extends TestCase
             ->assertJson(['data' => [[/* admin is here */], $user->toArray()]]);
     }
 
+    public function testSearchByNicknameOrEmail()
+    {
+        $byName = User::factory()->create(['nickname' => 'koharu42']);
+        $byEmail = User::factory()->create(['email' => 'koharu42@example.org']);
+
+        $this->getJson(route('admin.users.list', ['q' => 'koharu42']))
+            ->assertOk()
+            ->assertJsonCount(2, 'data')
+            ->assertJsonFragment(['uid' => $byName->uid])
+            ->assertJsonFragment(['uid' => $byEmail->uid]);
+
+        $this->getJson(route('admin.users.list', ['q' => 'not koharu42']))
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonFragment(['uid' => auth()->id()]);
+    }
+
+    public function testSearchByRegistrationDate()
+    {
+        $user = User::factory()->create(['register_at' => '2024-01-01 12:00:00']);
+
+        $this->getJson(route('admin.users.list', ['q' => 'register_at:2024-01-01']))
+            ->assertOk()
+            ->assertJsonFragment(['uid' => $user->uid]);
+    }
+
     public function testAccessControl()
     {
         // an administrator operating on other administrator should be forbidden

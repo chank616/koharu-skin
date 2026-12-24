@@ -1,6 +1,6 @@
 <?php
 
-// Compatibility fixes for the locked GD libraries until they support PHP 8.5.
+// Compatibility fixes for the locked GD and search libraries until they support PHP 8.5.
 $vendor = dirname(__DIR__).'/vendor/';
 $renderer = 'blessing/texture-renderer/src/Blessing/Renderer/';
 $image = 'intervention/image/src/Intervention/Image/';
@@ -42,6 +42,43 @@ $changes = [
     ],
     $image.'Gd/Decoder.php' => [
         'imagedestroy($resource);' => 'unset($resource);',
+    ],
+    'lorisleiva/laravel-search-string/src/Options/Rule.php' => [
+        'preg_match($pattern, null);' => "preg_match(\$pattern, '');",
+    ],
+    'lorisleiva/laravel-search-string/src/Visitors/BuildColumnsVisitor.php' => [
+        // Laravel supplies its own named boolean for array conditions. Preserve the
+        // search library's inner OR (AND for negation) separately from the group.
+        'return $this->builder->where($wheres->toArray(), null, null, $this->boolean);' => <<<'PHP'
+return $this->builder->where(function ($query) use ($wheres) {
+            foreach ($wheres as $where) {
+                $query->where(...$where);
+            }
+        }, null, null, $this->boolean);
+PHP,
+        '$start, $this->boolean],' => '$start],',
+        '$end, $this->boolean],' => '$end],',
+    ],
+    'hoa/compiler/Llk/Rule/Rule.php' => [
+        'strpos($nodeId,' => 'strpos((string) $nodeId,',
+    ],
+    'hoa/compiler/Llk/Parser.php' => [
+        'array_key_exists($rule, $this->_rules)' => "array_key_exists(\$rule ?? '', \$this->_rules)",
+    ],
+    'hoa/compiler/Llk/TreeNode.php' => [
+        'array $value    = null' => '?array $value    = null',
+        'self  $parent   = null' => '?self  $parent   = null',
+    ],
+    'hoa/compiler/Llk/Rule/Invocation.php' => [
+        'array $todo = null' => '?array $todo = null',
+    ],
+    'hoa/iterator/Buffer.php' => [
+        'function getInnerIterator()' => 'function getInnerIterator(): ?\Iterator',
+        'function current()' => 'function current(): mixed',
+        'function key()' => 'function key(): mixed',
+        'function next()' => 'function next(): void',
+        'function rewind()' => 'function rewind(): void',
+        'function valid()' => 'function valid(): bool',
     ],
 ];
 
