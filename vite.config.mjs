@@ -20,7 +20,7 @@ const entries = {
 }
 
 async function writeTemplates(manifest) {
-  const runtime = await buildPluginRuntime()
+  const runtime = await buildPluginRuntime(!manifest)
 
   await mkdir(twig, { recursive: true })
   for (const [name, entry] of Object.entries(entries)) {
@@ -42,25 +42,17 @@ async function writeTemplates(manifest) {
   }
 }
 
-async function buildPluginRuntime() {
+async function buildPluginRuntime(dev) {
   const [bundle] = await build({
     configFile: false,
     publicDir: false,
-    // Keep the standalone runtime and its JSX transform in the same mode under Vite dev.
-    oxc: { jsx: { development: false } },
-    define: { 'process.env.NODE_ENV': JSON.stringify('production') },
-    // Only the blocking plugin bundle uses the 6.0.2 React pair.
-    resolve: {
-      alias: [
-        { find: '@', replacement: src },
-        {
-          find: 'react-dom/client',
-          replacement: resolve(src, 'scripts/entries/legacyRoot.js'),
-        },
-        { find: 'react-dom', replacement: 'react-dom-legacy' },
-        { find: 'react', replacement: 'react-legacy' },
-      ],
+    oxc: { jsx: { development: dev } },
+    define: {
+      'process.env.NODE_ENV': JSON.stringify(
+        dev ? 'development' : 'production',
+      ),
     },
+    resolve: { alias: { '@': src } },
     build: {
       outDir,
       emptyOutDir: false,
@@ -153,6 +145,15 @@ export default defineConfig({
     dedupe: ['react', 'react-dom', 'jquery', '@emotion/react'],
     alias: [
       { find: '@', replacement: src },
+      // The blocking plugin script loads React before the app modules.
+      {
+        find: /^react$/,
+        replacement: resolve(src, 'scripts/bootstrap/react.cjs'),
+      },
+      {
+        find: /^react-dom(\/client)?$/,
+        replacement: resolve(src, 'scripts/bootstrap/react-dom.cjs'),
+      },
       {
         find: /^(jquery|bootstrap)$/,
         replacement: resolve(src, 'scripts/bootstrap/jquery.ts'),
@@ -177,6 +178,7 @@ export default defineConfig({
       'cac',
       'react',
       'react-dom',
+      'react-dom/client',
       'nanoid',
       '@emotion/react',
       '@emotion/react/jsx-dev-runtime',

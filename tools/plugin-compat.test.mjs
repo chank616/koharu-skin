@@ -21,7 +21,7 @@ class LocalAssets extends ResourceLoader {
     if (path === '/first.js')
       return Buffer.from(`
       window.order = ['first']
-      window.ready = !!(React.createElement && ReactDOM.render && $.fn.modal &&
+      window.ready = !!(React.createElement && ReactDOM.createRoot && $.fn.modal &&
         blessing.fetch.get && blessing.notify.showModal && blessing.event.on && trans)
     `)
     if (path === '/second.js') return Buffer.from("order.push('second')")
@@ -76,45 +76,33 @@ test('custom JS shares classic globals with inline handlers and footer scripts',
   assert.equal(button.textContent, '2')
 })
 
-test('React 17 plugins receive the class instance and the original DOM node', async (t) => {
+test('React 19 plugins can mount, update and unmount a root', async (t) => {
   const dom = await page('<div id="host"></div>')
   t.after(() => dom.window.close())
   const { React, ReactDOM, document } = dom.window
+  assert.equal(React.version.split('.')[0], '19')
+  assert.equal(ReactDOM.version, React.version)
   const host = document.getElementById('host')
-  class Label extends React.Component {
-    render() {
-      return React.createElement('span', null, this.props.text)
-    }
+  const root = ReactDOM.createRoot(host)
+  for (const text of ['before', 'after']) {
+    ReactDOM.flushSync(() =>
+      root.render(React.createElement('span', null, text)),
+    )
+    assert.equal(host.textContent, text)
   }
-
-  let callbackInstance
-  const instance = ReactDOM.render(
-    React.createElement(Label, { text: 'before' }),
-    host,
-    function () {
-      callbackInstance = this
-    },
-  )
-  assert.ok(instance instanceof Label)
-  assert.equal(callbackInstance, instance)
-  assert.equal(ReactDOM.findDOMNode(instance), host.firstChild)
-  assert.equal(
-    ReactDOM.render(React.createElement(Label, { text: 'after' }), host),
-    instance,
-  )
-  assert.equal(host.textContent, 'after')
-  assert.equal(ReactDOM.unmountComponentAtNode(host), true)
+  root.unmount()
   assert.equal(host.childNodes.length, 0)
-  assert.equal(ReactDOM.unmountComponentAtNode(host), false)
 })
 
-test('ReactDOM.hydrate reuses server markup and hooks stay live across updates', async (t) => {
+test('hydrateRoot reuses server markup and hooks stay live across updates', async (t) => {
   const dom = await page('<div id="host"><button>A0</button></div>')
   t.after(() => dom.window.close())
   const { React, ReactDOM, document } = dom.window
   const host = document.getElementById('host')
   const button = host.firstChild
+  const ready = Promise.withResolvers()
   function Counter({ label }) {
+    React.useEffect(() => ready.resolve(), [])
     const [count, setCount] = React.useState(0)
     return React.createElement(
       'button',
@@ -122,25 +110,32 @@ test('ReactDOM.hydrate reuses server markup and hooks stay live across updates',
       label + count,
     )
   }
-  ReactDOM.hydrate(React.createElement(Counter, { label: 'A' }), host)
+  const root = ReactDOM.hydrateRoot(
+    host,
+    React.createElement(Counter, { label: 'A' }),
+  )
+  await ready.promise
   assert.equal(host.firstChild, button)
-  button.click()
+  ReactDOM.flushSync(() => button.click())
   assert.equal(host.textContent, 'A1')
-  ReactDOM.render(React.createElement(Counter, { label: 'B' }), host)
+  ReactDOM.flushSync(() =>
+    root.render(React.createElement(Counter, { label: 'B' })),
+  )
   assert.equal(host.textContent, 'B1')
-  assert.equal(ReactDOM.unmountComponentAtNode(host), true)
+  root.unmount()
 })
 
 test('plugins can use toast and render their React children in a modal', async (t) => {
   const dom = await page('')
   t.after(() => dom.window.close())
   const { React, ReactDOM, blessing, document } = dom.window
-  assert.equal(React.version, '17.0.1')
-  assert.equal(ReactDOM.version, React.version)
-  blessing.notify.toast.success('saved')
+  ReactDOM.flushSync(() => blessing.notify.toast.success('saved'))
   assert.match(document.body.textContent, /saved/)
-  const result = blessing.notify.showModal({
-    children: React.createElement('span', { id: 'plugin-body' }, 'plugin'),
+  let result
+  ReactDOM.flushSync(() => {
+    result = blessing.notify.showModal({
+      children: React.createElement('span', { id: 'plugin-body' }, 'plugin'),
+    })
   })
   assert.equal(document.querySelector('#plugin-body').textContent, 'plugin')
   document.querySelector('.modal .btn-primary').click()
