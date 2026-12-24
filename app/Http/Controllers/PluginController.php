@@ -43,7 +43,7 @@ class PluginController extends Controller
         $title = trans($plugin->title);
         $path = $plugin->getPath().'/'.$readmePath;
         $converter = new GithubFlavoredMarkdownConverter();
-        $content = $converter->convertToHtml(file_get_contents($path));
+        $content = $converter->convert(file_get_contents($path));
 
         return view('admin.plugin.readme', compact('content', 'title'));
     }

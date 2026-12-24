@@ -1,0 +1,64 @@
+<?php
+
+// Compatibility fixes for the locked GD libraries until they support PHP 8.5.
+$vendor = dirname(__DIR__).'/vendor/';
+$renderer = 'blessing/texture-renderer/src/Blessing/Renderer/';
+$image = 'intervention/image/src/Intervention/Image/';
+$changes = [
+    'blessing/texture-renderer/src/Blessing/Minecraft.php' => [
+        'imagedestroy($front);' => 'unset($front);',
+        'imagedestroy($back);' => 'unset($back);',
+        'imagedestroy($cape);' => 'unset($cape);',
+    ],
+    $renderer.'Polygon.php' => [
+        'private $isProjected = false;' => 'private $isProjected = false;'."\n".'    public $_face, $_faceDepth;',
+        '        $nb_points = 0;' => '',
+        '            $nb_points++;' => '',
+        'imagefilledpolygon($image, $points_2d, $nb_points, $colour)' => 'imagefilledpolygon($image, $points_2d, $colour)',
+    ],
+    $renderer.'SkinRenderer.php' => [
+        'imagedestroy($this->playerSkin);' => 'unset($this->playerSkin);',
+        '$realWidth, $realHeight, $srcWidth, $srcHeight);' => '(int) $realWidth, (int) $realHeight, (int) $srcWidth, (int) $srcHeight);',
+    ],
+    $renderer.'ImageUtil.php' => [
+        'imagecreatetruecolor($width, $height)' => 'imagecreatetruecolor((int) $width, (int) $height)',
+        'imagedestroy($img);' => 'unset($img);',
+    ],
+    $renderer.'CapeRenderer.php' => [
+        'imagedestroy($resource);' => 'unset($resource);',
+    ],
+    $image.'Size.php' => [
+        ', Point $pivot = null' => ', ?Point $pivot = null',
+        'resize($width, $height, Closure' => 'resize($width, $height, ?Closure',
+        'resizeWidth($width, Closure' => 'resizeWidth($width, ?Closure',
+        'resizeHeight($height, Closure' => 'resizeHeight($height, ?Closure',
+        'getConstraint(Closure' => 'getConstraint(?Closure',
+    ],
+    $image.'Gd/Driver.php' => [
+        '__construct(Decoder $decoder = null, Encoder $encoder = null)' => '__construct(?Decoder $decoder = null, ?Encoder $encoder = null)',
+    ],
+    $image.'Image.php' => [
+        '__construct(AbstractDriver $driver = null,' => '__construct(?AbstractDriver $driver = null,',
+    ],
+    $image.'Gd/Decoder.php' => [
+        'imagedestroy($resource);' => 'unset($resource);',
+    ],
+];
+
+foreach ($changes as $file => $replacements) {
+    $path = $vendor.$file;
+    $source = file_get_contents($path);
+    $updated = $source;
+    foreach ($replacements as $old => $new) {
+        if ($new !== '' && str_contains($updated, $new)) {
+            continue;
+        }
+        if ($new !== '' && substr_count($updated, $old) !== 1) {
+            throw new RuntimeException("Review PHP 8.5 patch for $file");
+        }
+        $updated = str_replace($old, $new, $updated);
+    }
+    if ($source !== $updated && file_put_contents($path, $updated) === false) {
+        throw new RuntimeException("Cannot patch $file");
+    }
+}

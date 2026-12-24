@@ -65,7 +65,7 @@ class NotificationsController extends Controller
 
         return [
             'title' => $notification->data['title'],
-            'content' => $converter->convertToHtml($notification->data['content'] ?? '')->getContent(),
+            'content' => $converter->convert($notification->data['content'] ?? '')->getContent(),
             'time' => $notification->created_at->toDateTimeString(),
         ];
     }

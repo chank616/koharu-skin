@@ -35,6 +35,11 @@ return [
     */
 
     'channels' => [
+        'deprecations' => [
+            'driver' => 'stack',
+            'channels' => ['daily'],
+        ],
+
         'stack' => [
             'driver' => 'stack',
             'channels' => ['single'],
