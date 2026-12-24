@@ -26,7 +26,18 @@ Koharu Skin 是一款可以自己搭建的 Minecraft 皮肤站，基于 [Blessin
 
 ## 🎣 第一次搭建
 
-先准备 PHP 8.5、Composer 和 Bun 1.4.4。PHP 扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
+先准备 PHP 8.5、Composer 和 Bun 1.4.4。用 `php -m` 查看 PHP CLI 已加载的扩展。
+
+**必需扩展**
+
+- 基础运行需要 `ctype`、`dom`、`fileinfo`、`filter`、`gd`、`hash`、`iconv`、`json`、`libxml`、`mbstring`、`openssl`、`pcre`、`pdo`、`session`、`sodium`、`tokenizer`、`xml`、`zip`，以及对应的数据库驱动（MySQL 用 `pdo_mysql`）。
+- 下方的 `composer install` 默认安装开发依赖，还需要 `phar` 和 `xmlwriter`。
+
+**可选扩展**
+
+- 使用 Octane + Swoole 常驻运行时，需启用 `swoole`、`pcntl` 和 `posix`。
+- 使用 Redis 会话时，需启用 `redis`。
+- 推荐启用 `OPcache` 加速 PHP 执行，启用 `curl` 处理外部 HTTP 请求。
 
 在全新的本地开发目录里，先装好依赖，再给站点生成一把自己的密钥。
 
