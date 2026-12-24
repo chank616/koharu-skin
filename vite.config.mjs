@@ -111,6 +111,7 @@ function twigAssets() {
     },
     async writeBundle() {
       for (const name of classicScripts) await buildClassic(name, false)
+      await copyFile(resolve(src, 'images/favicon.ico'), 'public/favicon.ico')
       if (!simple) {
         for (const file of ['bg.webp', 'favicon.ico']) {
           await copyFile(resolve(src, 'images', file), resolve(outDir, file))

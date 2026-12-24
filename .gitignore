@@ -24,5 +24,6 @@ storage/install.lock
 storage/options.php
 .phpunit.result.cache
 resources/views/overrides
+public/favicon.ico
 public/sw.js
 public/meta.js
