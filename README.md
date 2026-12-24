@@ -81,11 +81,11 @@ php -d opcache.enable_cli=1 artisan octane:start --server=swoole --task-workers=
 
 ## 会话存储
 
-在 `.env` 中设置会话存储方式和有效期。默认使用文件，空闲 120 分钟后登录状态失效。
+在 `.env` 中设置会话存储方式和有效期。默认使用文件，普通会话连续空闲 24 小时后过期。
 
 ```dotenv
 SESSION_DRIVER=file
-SESSION_LIFETIME=120
+SESSION_LIFETIME=1440
 ```
 
 按上面的命令启动 Octane 后，Swoole 的 Task Worker 每 5 分钟清理一次过期会话文件。
