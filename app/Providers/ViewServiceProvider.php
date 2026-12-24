@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Http\View\Composers;
+use App\Services\Copyright;
 use Illuminate\Support\ServiceProvider;
 use View;
 
@@ -60,7 +61,7 @@ class ViewServiceProvider extends ServiceProvider
 
         View::composer('shared.copyright', function ($view) {
             $view->with([
-                'copyright' => option_localized('copyright_prefer', 0),
+                'copyright' => Copyright::current(),
                 'custom_copyright' => option_localized('copyright_text'),
                 'site_name' => option_localized('site_name'),
                 'site_url' => option('site_url'),

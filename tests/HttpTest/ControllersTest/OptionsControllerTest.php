@@ -32,8 +32,13 @@ class OptionsControllerTest extends BrowserKitTestCase
         $this->assertEquals('orange', option('navbar_color'));
         $this->assertEquals('light-fuchsia', option('sidebar_color'));
 
-        $this->visit('/admin/customize')
-            ->type('url', 'home_pic_url')
+        $this->visit('/admin/customize');
+        $this->assertCount(7, \App\Services\Copyright::OPTIONS);
+        foreach (\App\Services\Copyright::OPTIONS as $label) {
+            $this->see($label);
+        }
+
+        $this->type('url', 'home_pic_url')
             ->type('url', 'favicon_url')
             ->check('transparent_navbar')
             ->check('hide_intro')

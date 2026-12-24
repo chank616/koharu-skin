@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Support\Arr;
+use App\Services\Copyright;
 
 class HomeController extends Controller
 {
@@ -19,23 +19,10 @@ class HomeController extends Controller
 
     public function apiRoot()
     {
-        $copyright = Arr::get(
-            [
-                'Powered with ❤ by Blessing Skin Server.',
-                'Powered by Blessing Skin Server.',
-                'Proudly powered by Blessing Skin Server.',
-                '由 Blessing Skin Server 强力驱动。',
-                '采用 Blessing Skin Server 搭建。',
-                '使用 Blessing Skin Server 稳定运行。',
-                '自豪地采用 Blessing Skin Server。',
-            ],
-            option_localized('copyright_prefer', 0)
-        );
-
         return response()->json([
             'blessing_skin' => config('app.version'),
             'spec' => 0,
-            'copyright' => $copyright,
+            'copyright' => Copyright::current(),
             'site_name' => option('site_name'),
         ]);
     }
