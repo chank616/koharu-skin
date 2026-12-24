@@ -54,9 +54,8 @@ test('read notification', async () => {
   const { getByText, queryByText } = render(<NotificationsList />)
 
   fireEvent.click(getByText('hi'))
-  await waitFor(() => expect(fetch.post).toHaveBeenCalled())
-
-  expect(queryByText(fixture.title)).toBeInTheDocument()
+  await waitFor(() => expect(queryByText(fixture.title)).toBeInTheDocument())
+  expect(fetch.post).toHaveBeenCalled()
   expect(queryByText(fixture.content)).toBeInTheDocument()
   expect(queryByText(fixture.time)).toBeInTheDocument()
   await waitFor(() => expect(queryByText('no unread')).toBeInTheDocument())

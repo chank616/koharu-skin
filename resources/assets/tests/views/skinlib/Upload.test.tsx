@@ -101,14 +101,14 @@ describe('input file', () => {
   it('select skin type automatically', async () => {
     isAlex.mockResolvedValue(true)
 
-    const { getByTitle, findByLabelText } = render(<Upload />)
+    const { getByTitle, getByLabelText } = render(<Upload />)
 
     const file = new File([], 't.png')
     fireEvent.change(getByTitle(t('skinlib.upload.select-file')), {
       target: { files: [file] },
     })
 
-    expect(await findByLabelText('Alex')).toBeChecked()
+    await waitFor(() => expect(getByLabelText('Alex')).toBeChecked())
   })
 
   it('do not overwrite "cape" type', async () => {

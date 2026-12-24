@@ -19,7 +19,7 @@
     "lint": "eslint resources/assets tools *.config.* --max-warnings=0",
     "format": "prettier --write resources/assets tools/*.{ts,mjs} *.config.* tsconfig*.json package.json",
     "format:check": "prettier --check resources/assets tools/*.{ts,mjs} *.config.* tsconfig*.json package.json",
-    "test:plugins": "node --test tools/plugin-compat.test.mjs",
+    "test:plugins": "bun test tools/plugin-compat.test.mjs",
     "check": "bun run lint && bun run format:check && bun run type:check && bun run test && bun run build && bun run test:plugins"
   },
   "dependencies": {

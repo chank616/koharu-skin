@@ -36,10 +36,11 @@ test('plugin info box', async () => {
     },
   ])
 
-  const { queryByTitle, queryByText } = render(<PluginsManagement />)
-  await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
-
-  expect(queryByTitle(t('admin.configurePlugin'))).not.toBeNull()
+  const { findByTitle, queryByTitle, queryByText } = render(
+    <PluginsManagement />,
+  )
+  expect(await findByTitle(t('admin.configurePlugin'))).toBeInTheDocument()
+  expect(fetch.get).toHaveBeenCalledTimes(1)
   expect(queryByTitle(t('admin.pluginReadme'))).not.toBeNull()
   expect(queryByText('My Plugin')).not.toBeNull()
   expect(queryByText('v1.0.0')).not.toBeNull()

@@ -22,7 +22,7 @@ class Request {
     this.headers = new Headers(init.headers)
   }
 }
-// Tests use relative URLs, which Node’s Request constructor rejects.
+// Tests use relative URLs, which the native Request constructor rejects.
 Object.assign(window, { Request })
 
 const noop = () => undefined

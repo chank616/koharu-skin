@@ -29,9 +29,9 @@ describe('info box', () => {
   it('players', async () => {
     fetch.get.mockResolvedValue(scoreInfo({}, { score: 40 }))
 
-    const { getByText } = render(<Dashboard />)
-    await waitFor(() => expect(fetch.get).toHaveBeenCalledTimes(1))
-    expect(getByText('3')).toBeInTheDocument()
+    const { findByText, getByText } = render(<Dashboard />)
+    expect(await findByText('3')).toBeInTheDocument()
+    expect(fetch.get).toHaveBeenCalledTimes(1)
     expect(getByText(/7/)).toBeInTheDocument()
   })
 

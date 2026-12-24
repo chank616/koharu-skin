@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { Buffer } from 'node:buffer'
 import { URL } from 'node:url'
-import { test } from 'node:test'
+import { afterEach, test } from 'bun:test'
 import { JSDOM, ResourceLoader } from 'jsdom'
 
 const app = readFileSync('resources/views/assets/app.twig', 'utf8').replaceAll(
@@ -29,6 +29,12 @@ class LocalAssets extends ResourceLoader {
   }
 }
 
+let currentWindow
+afterEach(() => {
+  currentWindow?.close()
+  currentWindow = undefined
+})
+
 function page(html) {
   return new Promise((resolve, reject) => {
     const dom = new JSDOM(
@@ -38,6 +44,7 @@ function page(html) {
         resources: new LocalAssets(),
         runScripts: 'dangerously',
         beforeParse(window) {
+          currentWindow = window
           window.addEventListener('error', (event) => reject(event.error))
           window.addEventListener('load', () => resolve(dom))
         },
@@ -46,16 +53,15 @@ function page(html) {
   })
 }
 
-test('plugin scripts run in order before later footer code', async (t) => {
+test('plugin scripts run in order before later footer code', async () => {
   const dom = await page(
     `${tag('first')}${tag('second')}<script>window.snapshot = window.order?.join(',')</script>`,
   )
-  t.after(() => dom.window.close())
   assert.equal(dom.window.ready, true)
   assert.equal(dom.window.snapshot, 'first,second')
 })
 
-test('custom JS shares classic globals with inline handlers and footer scripts', async (t) => {
+test('custom JS shares classic globals with inline handlers and footer scripts', async () => {
   const inline = footer
     .split('{% if inline_js %}')[1]
     .split('{% endif %}')[0]
@@ -69,16 +75,14 @@ test('custom JS shares classic globals with inline handlers and footer scripts',
   const dom = await page(`${tag('first')}${inline}
     <script>window.beforeClick = window.customValue</script>
     <button onclick="this.textContent = customHandler()">run</button>`)
-  t.after(() => dom.window.close())
   assert.equal(dom.window.beforeClick, 1)
   const button = dom.window.document.querySelector('button')
   button.click()
   assert.equal(button.textContent, '2')
 })
 
-test('React 19 plugins can mount, update and unmount a root', async (t) => {
+test('React 19 plugins can mount, update and unmount a root', async () => {
   const dom = await page('<div id="host"></div>')
-  t.after(() => dom.window.close())
   const { React, ReactDOM, document } = dom.window
   assert.equal(React.version.split('.')[0], '19')
   assert.equal(ReactDOM.version, React.version)
@@ -94,9 +98,8 @@ test('React 19 plugins can mount, update and unmount a root', async (t) => {
   assert.equal(host.childNodes.length, 0)
 })
 
-test('hydrateRoot reuses server markup and hooks stay live across updates', async (t) => {
+test('hydrateRoot reuses server markup and hooks stay live across updates', async () => {
   const dom = await page('<div id="host"><button>A0</button></div>')
-  t.after(() => dom.window.close())
   const { React, ReactDOM, document } = dom.window
   const host = document.getElementById('host')
   const button = host.firstChild
@@ -125,9 +128,8 @@ test('hydrateRoot reuses server markup and hooks stay live across updates', asyn
   root.unmount()
 })
 
-test('plugins can use toast and render their React children in a modal', async (t) => {
+test('plugins can use toast and render their React children in a modal', async () => {
   const dom = await page('')
-  t.after(() => dom.window.close())
   const { React, ReactDOM, blessing, document } = dom.window
   ReactDOM.flushSync(() => blessing.notify.toast.success('saved'))
   assert.match(document.body.textContent, /saved/)

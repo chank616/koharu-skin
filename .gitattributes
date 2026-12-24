@@ -1,6 +1,7 @@
 resources/assets/**/*.ts text eol=lf
 resources/assets/**/*.tsx text eol=lf
 resources/assets/**/*.js text eol=lf
+resources/assets/**/*.cjs text eol=lf
 resources/assets/**/*.css text eol=lf
 resources/assets/**/tsconfig.json text eol=lf
 tools/*.ts text eol=lf

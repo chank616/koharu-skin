@@ -26,7 +26,7 @@ Koharu Skin 是一款可以自己搭建的 Minecraft 皮肤站，基于 [Blessin
 
 ## 🎣 第一次搭建
 
-先准备 PHP 8.5、Composer、Node.js（建议使用 24.11 及以上的 LTS 版本）和 Bun 1.4.4。PHP 扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
+先准备 PHP 8.5、Composer 和 Bun 1.4.4。PHP 扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
 
 在全新的本地开发目录里，先装好依赖，再给站点生成一把自己的密钥。
 
@@ -94,9 +94,9 @@ SESSION_LIFETIME=120
 
 ## 🧰 小春的工作台
 
-开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
+前端依赖安装、开发、构建和测试统一使用 Bun。开发时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
 
-修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件测试。只跑测试时用 `bun run test`。
+修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件测试。单独运行前端测试用 `bun run test`。单独运行插件测试前，先执行 `bun run build`，再执行 `bun run test:plugins`。
 
 插件可以通过钩子注入脚本。主站和插件共用 React 19，挂载组件请用 `window.ReactDOM.createRoot(element).render(component)`。Octane 会复用进程，请在每次请求中获取当前用户，避免把用户信息保存在静态变量中。
 
