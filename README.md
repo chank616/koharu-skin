@@ -6,8 +6,8 @@
 
 **给 Minecraft 的小伙伴们开一间海边衣柜，收藏喜欢的皮肤和披风。**
 
-[![PHP](https://img.shields.io/badge/PHP-8.0.2%2B-f9d5e5?style=flat-square)](composer.json)
-[![Laravel](https://img.shields.io/badge/Laravel-8-ffd6a5?style=flat-square)](composer.json)
+[![PHP](https://img.shields.io/badge/PHP-8.5%2B-f9d5e5?style=flat-square)](composer.json)
+[![Laravel](https://img.shields.io/badge/Laravel-13-ffd6a5?style=flat-square)](composer.json)
 [![React](https://img.shields.io/badge/React-19-d0f4de?style=flat-square)](package.json)
 [![Blessing Skin](https://img.shields.io/badge/Blessing%20Skin-6.0.2-cadcf8?style=flat-square)](https://github.com/bs-community/blessing-skin-server/tree/6.0.2)
 [![License](https://img.shields.io/badge/License-MIT-e6dcfa?style=flat-square)](LICENSE)
@@ -26,7 +26,7 @@ Koharu Skin 是一款可以自己搭建的 Minecraft 皮肤站，基于 [Blessin
 
 ## 🎣 第一次搭建
 
-先准备 PHP、Composer、Node.js（建议使用 24.11 及以上的 LTS 版本）和 Bun 1.4.4。源码声明的 PHP 最低版本是 8.0.2，扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
+先准备 PHP 8.5、Composer、Node.js（建议使用 24.11 及以上的 LTS 版本）和 Bun 1.4.4。PHP 扩展要求见 [composer.json](composer.json)。数据库需要对应的 PDO 驱动。
 
 在全新的本地开发目录里，先装好依赖，再给站点生成一把自己的密钥。
 
@@ -48,6 +48,39 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 > 已经有自己的皮肤站了？先备份数据库、`.env`、插件和材质文件，在独立副本里试跑。上面的初始化步骤只适合新站。
 
+## 常驻运行与性能对比
+
+默认的开发服务不需要 Swoole。如果想用 Laravel Octane 常驻运行，先为 **PHP CLI** 安装 Swoole 扩展，在站点安装完成后执行以下命令。
+
+```bash
+php --ri swoole
+php -d opcache.enable_cli=1 artisan octane:start --server=swoole --host=127.0.0.1 --port=8000
+```
+
+生产环境可让 Nginx 转发动态请求，由进程管理器托管 Octane。更新 PHP 代码或插件后执行 `php artisan octane:reload`，更改进程环境变量后重启服务。
+
+### Benchmark
+
+同一份 Koharu Skin 代码，切换 PHP 运行方式。在这次混合只读测试里，**32 并发时，Octane 每秒处理 662 次请求，约为开启 OPcache 的 PHP-FPM 的 5.45 倍**。P95 表示 95% 的请求在该时间内完成，数值越低越好。
+
+| 并发 | PHP-FPM + OPcache（请求/秒） | Octane + Swoole（请求/秒） | 吞吐量倍数 | FPM P95 | Octane P95 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 8 | 176.62 | 728.47 | 4.12× | 59 ms | 88 ms |
+| 32 | 121.55 | 662.14 | 5.45× | 413 ms | 290 ms |
+| 64 | 43.94 | 247.18 | 5.63× | 1,571 ms | 1,001 ms |
+
+8 并发时，Octane 的吞吐量更高，但最慢的那部分请求耗时更长。并发升到 64 后，两组吞吐量都下降，Octane 的 P95 也达到约 1 秒。选 Worker 数量时，建议同时看吞吐量和延迟。
+
+<details>
+<summary>测试环境与方法</summary>
+
+- 同机隔离副本，8 个逻辑 CPU、约 8 GB 内存，Nginx、PHP 8.5.14、Laravel 13.49、MariaDB 11.8、Octane 2.28、Swoole 6.3。FPM 使用 8 个静态进程，Octane 使用 8 个 HTTP Worker 和 1 个 Task Worker。
+- 启用 6 个插件，使用脱敏数据，包含 1,273 个用户、1,236 个角色和 860 条材质记录。文件会话目录位于内存文件系统。
+- 两个压测线程轮换请求首页、登录页、皮肤库列表和 Yggdrasil 角色查询。每组预热 2 秒，交替运行 3 轮，每轮 5 秒，各列取中位数。检查 HTTP 状态和响应正文。
+- 结果来自短时回环测试，未覆盖登录提交、上传、外部认证和公网延迟。不同插件、会话存储和硬件下的表现会有差异。
+
+</details>
+
 ## 会话存储
 
 默认使用文件会话，`.env` 中的 `SESSION_LIFETIME=120` 表示空闲 120 分钟后过期。使用 `SESSION_DRIVER=file` 时，请先让站点运行用户每分钟执行 Laravel 调度器。已有调度器的站点无需重复配置。以下 crontab 示例中的项目路径和 PHP 路径请按实际情况替换。
@@ -66,7 +99,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 修改前端后，运行 `bun run format` 统一格式，再运行 `bun run check`。它会依次执行 ESLint、Prettier 格式检查、TypeScript 类型检查、Vitest 测试、生产构建和插件兼容性测试。只跑测试时用 `bun run test`。
 
-插件可以继续按 Blessing Skin 6.0.2 的方式注入脚本。页面提供的 `window.React` 和 `window.ReactDOM` 保留 17.0.1 版，站点内部使用 React 19。插件组件请配套使用这两个全局对象，避免跨版本混用组件和渲染器。
+插件仍可通过原来的钩子注入脚本。主站和插件共用 React 19，挂载组件请用 `window.ReactDOM.createRoot(element).render(component)`。依赖 React 17 或 `ReactDOM.render` 的老插件需要先适配。启用 Octane 前，也请检查插件是否把当前请求、用户或进程设置留给了下一次请求。
 
 | 想做什么 | 从这里开始 |
 | --- | --- |
