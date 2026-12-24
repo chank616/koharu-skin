@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
+use Laravel\Octane\Facades\Octane;
+use Swoole\Http\Server;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +24,14 @@ class AppServiceProvider extends ServiceProvider
         Paginator::useBootstrap();
 
         $this->configureUrlGenerator($request);
+
+        if (config('session.driver') === 'file' && $this->app->bound(Server::class)
+            && config('octane.tick', true) && ($this->app[Server::class]->setting['task_worker_num'] ?? 0) > 0) {
+            config(['session.lottery' => [0, 100]]);
+            Octane::tick('session:prune-files', static function () {
+                app('session')->driver('file')->getHandler()->gc(config('session.lifetime') * 60);
+            })->seconds(300);
+        }
     }
 
     /**

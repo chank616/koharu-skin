@@ -54,7 +54,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 ```bash
 php --ri swoole
-php -d opcache.enable_cli=1 artisan octane:start --server=swoole --host=127.0.0.1 --port=8000
+php -d opcache.enable_cli=1 artisan octane:start --server=swoole --task-workers=1 --host=127.0.0.1 --port=8000
 ```
 
 生产环境可让 Nginx 转发动态请求，由进程管理器托管 Octane。更新 PHP 代码或插件后执行 `php artisan octane:reload`，更改进程环境变量后重启服务。
@@ -83,13 +83,11 @@ php -d opcache.enable_cli=1 artisan octane:start --server=swoole --host=127.0.0.
 
 ## 会话存储
 
-默认使用文件会话，`.env` 中的 `SESSION_LIFETIME=120` 表示空闲 120 分钟后过期。使用 `SESSION_DRIVER=file` 时，请先让站点运行用户每分钟执行 Laravel 调度器。已有调度器的站点无需重复配置。以下 crontab 示例中的项目路径和 PHP 路径请按实际情况替换。
+默认使用文件会话（`SESSION_DRIVER=file`）。`SESSION_LIFETIME=120` 表示空闲 120 分钟后会话失效。
 
-```cron
-* * * * * cd /path/to/koharu-skin && /usr/bin/php artisan schedule:run
-```
+按上面的命令启动 Octane 即可。Swoole 的 Task Worker 首次收到定时事件时清理过期文件，之后每 5 分钟清理一次，无需单独运行 `schedule:run`。普通 PHP 服务、未启用 Task Worker 或关闭 Octane 定时事件时，沿用 Laravel 默认的请求随机清理机制。
 
-运行 `php artisan schedule:list` 应能看到每 5 分钟执行的 `session:prune-files`。未启动调度器时，过期会话仍会失效，但旧文件会持续积累。
+从旧版升级时，如果原来的定时任务只负责清理会话，确认新服务运行正常后即可移除。其他依赖 Laravel 调度器的任务仍需保留调度器。
 
 如需 Redis，安装 PHP Redis 扩展，配置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`，再设 `SESSION_DRIVER=redis`。Redis 按会话有效期自动过期，无需文件清理任务。切换驱动不会迁移登录状态，请预留重新登录的时间。已缓存配置的站点需重新执行 `php artisan config:cache`，使用 Octane 时还需重启服务。
 

@@ -2,7 +2,9 @@
 
 namespace Tests;
 
-use Illuminate\Contracts\Console\Kernel;
+use App\Providers\AppServiceProvider;
+use Laravel\Octane\Events\TickReceived;
+use Swoole\Http\Server;
 
 class SessionCleanupTest extends TestCase
 {
@@ -15,13 +17,22 @@ class SessionCleanupTest extends TestCase
             touch($dir.'/expired', time() - 660);
             touch($dir.'/active', time() - 540);
 
-            $event = $this->cleanupEvent();
-            $this->assertSame('*/5 * * * *', $event->expression);
-            $event->run($this->app);
-
+            $this->freezeTime();
+            $this->bootWorker();
+            $this->assertSame([0, 100], config('session.lottery'));
+            $this->tick();
             $this->assertFileDoesNotExist($dir.'/expired');
             $this->assertFileExists($dir.'/active');
+
+            touch($dir.'/next', time() - 660);
+            $this->travel(299)->seconds();
+            $this->tick();
+            $this->assertFileExists($dir.'/next');
+            $this->travel(1)->second();
+            $this->tick();
+            $this->assertFileDoesNotExist($dir.'/next');
         } finally {
+            $this->travelBack();
             $this->app['files']->deleteDirectory($dir);
         }
     }
@@ -29,13 +40,26 @@ class SessionCleanupTest extends TestCase
     public function testRedisDoesNotScheduleFileCleanup(): void
     {
         config(['session.driver' => 'redis']);
-        $this->assertNull($this->cleanupEvent());
+        $this->bootWorker();
+        $this->tick();
+        $this->assertFalse(app('octane.tickCache')->has('tick-session:prune-files'));
     }
 
-    private function cleanupEvent()
+    public function testFileCleanupFallsBackToTheLotteryWithoutTaskWorkers(): void
     {
-        $schedule = $this->app->make(Kernel::class)->resolveConsoleSchedule();
+        config(['session.driver' => 'file', 'session.lottery' => [2, 100]]);
+        $this->bootWorker(0);
+        $this->assertSame([2, 100], config('session.lottery'));
+    }
 
-        return collect($schedule->events())->firstWhere('description', 'session:prune-files');
+    private function bootWorker(int $tasks = 1): void
+    {
+        $this->app->instance(Server::class, (object) ['setting' => ['task_worker_num' => $tasks]]);
+        $this->app->getProvider(AppServiceProvider::class)->boot(request());
+    }
+
+    private function tick(): void
+    {
+        event(new TickReceived($this->app, $this->app));
     }
 }

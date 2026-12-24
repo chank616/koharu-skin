@@ -105,12 +105,12 @@ return [
     | Session Sweeping Lottery
     |--------------------------------------------------------------------------
     |
-    | The scheduler prunes session files. Redis expires its own keys.
-    | Keep request-based garbage collection for other drivers.
+    | Swoole workers disable this lottery when Octane handles file cleanup.
+    | Redis expires its own keys.
     |
     */
 
-    'lottery' => in_array($driver, ['file', 'redis'], true) ? [0, 100] : [2, 100],
+    'lottery' => $driver === 'redis' ? [0, 100] : [2, 100],
 
     /*
     |--------------------------------------------------------------------------
