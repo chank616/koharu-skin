@@ -1,17 +1,24 @@
 import { registerRoute } from 'workbox-routing'
-import {
-  CacheFirst,
-  StaleWhileRevalidate,
-  NetworkOnly,
-} from 'workbox-strategies'
+import { CacheFirst, StaleWhileRevalidate } from 'workbox-strategies'
 import { ExpirationPlugin } from 'workbox-expiration'
 
 const oneWeek = 7 * 24 * 3600
 
-if (process.env.NODE_ENV === 'development') {
-  registerRoute(/\.js/, new NetworkOnly())
-  registerRoute(/\.css/, new NetworkOnly())
-}
+declare const self: ServiceWorkerGlobalScope
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(self.skipWaiting())
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    Promise.all([
+      caches.delete('javascript-v1'),
+      caches.delete('stylesheet-v1'),
+      self.clients.claim(),
+    ]),
+  )
+})
 
 //#region Pictures
 registerRoute(
@@ -50,63 +57,23 @@ registerRoute(
 
 //#endregion
 
-//#region JavaScript files
+// Cache only versioned assets. Workbox includes the full query in the cache key.
 registerRoute(
-  /.+\/app\/\w{2,3}\.\w{7}\.js$/,
+  ({ url }) => {
+    if (url.origin !== self.location.origin) return false
+    if (/^\/app\/[^/]+\.[\w-]{7}\.(js|css)$/.test(url.pathname)) return true
+    return (
+      /^\/plugins\/.+\.(js|css)$/.test(url.pathname) &&
+      ['v', 'version', 'rev'].some((key) => !!url.searchParams.get(key))
+    )
+  },
   new CacheFirst({
-    cacheName: 'javascript-v1',
-    fetchOptions: {
-      credentials: 'omit',
-      mode: 'cors',
-    },
+    cacheName: 'versioned-assets-v1',
     plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: oneWeek, purgeOnQuotaError: true }),
+      new ExpirationPlugin({ maxAgeSeconds: 365 * 86400, maxEntries: 256 }),
     ],
   }),
 )
-registerRoute(
-  /.+\/plugins\/.+\.js$/,
-  new StaleWhileRevalidate({
-    cacheName: 'javascript-v1',
-    fetchOptions: {
-      credentials: 'omit',
-      mode: 'cors',
-    },
-    plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: oneWeek, purgeOnQuotaError: true }),
-    ],
-  }),
-)
-//#endregion
-
-//#region CSS files
-registerRoute(
-  /.+\/app\/.*\.css$/,
-  new CacheFirst({
-    cacheName: 'stylesheet-v1',
-    fetchOptions: {
-      credentials: 'omit',
-      mode: 'cors',
-    },
-    plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: oneWeek, purgeOnQuotaError: true }),
-    ],
-  }),
-)
-registerRoute(
-  /.+\/plugins\/.+\.css$/,
-  new StaleWhileRevalidate({
-    cacheName: 'stylesheet-v1',
-    fetchOptions: {
-      credentials: 'omit',
-      mode: 'cors',
-    },
-    plugins: [
-      new ExpirationPlugin({ maxAgeSeconds: oneWeek, purgeOnQuotaError: true }),
-    ],
-  }),
-)
-//#endregion
 
 //#region Fonts
 registerRoute(
