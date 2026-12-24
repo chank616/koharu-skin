@@ -4,7 +4,7 @@ login:
   message: 登录以管理您的角色与皮肤
   success: 登录成功，欢迎回来
 check:
-  anonymous: 未授权的访问，请先登录
+  anonymous: 登录状态已失效，请重新登录
   verified: 你必须验证邮箱后才能访问此页面
   admin: 只有管理员才能访问此页面
   banned: 你已被本站封禁，详情请联系站点管理员
