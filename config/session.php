@@ -1,5 +1,7 @@
 <?php
 
+$driver = env('SESSION_DRIVER', 'file');
+
 return [
 
     /*
@@ -16,7 +18,7 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'file'),
+    'driver' => $driver,
 
     /*
     |--------------------------------------------------------------------------
@@ -103,13 +105,12 @@ return [
     | Session Sweeping Lottery
     |--------------------------------------------------------------------------
     |
-    | Some session drivers must manually sweep their storage location to get
-    | rid of old sessions from storage. Here are the chances that it will
-    | happen on a given request. By default, the odds are 2 out of 100.
+    | The scheduler prunes session files. Redis expires its own keys.
+    | Keep request-based garbage collection for other drivers.
     |
     */
 
-    'lottery' => [2, 100],
+    'lottery' => in_array($driver, ['file', 'redis'], true) ? [0, 100] : [2, 100],
 
     /*
     |--------------------------------------------------------------------------

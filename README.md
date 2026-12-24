@@ -48,6 +48,18 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 > 已经有自己的皮肤站了？先备份数据库、`.env`、插件和材质文件，在独立副本里试跑。上面的初始化步骤只适合新站。
 
+## 会话存储
+
+默认使用文件会话，`.env` 中的 `SESSION_LIFETIME=120` 表示空闲 120 分钟后过期。使用 `SESSION_DRIVER=file` 时，请先让站点运行用户每分钟执行 Laravel 调度器。已有调度器的站点无需重复配置。以下 crontab 示例中的项目路径和 PHP 路径请按实际情况替换。
+
+```cron
+* * * * * cd /path/to/koharu-skin && /usr/bin/php artisan schedule:run
+```
+
+运行 `php artisan schedule:list` 应能看到每 5 分钟执行的 `session:prune-files`。未启动调度器时，过期会话仍会失效，但旧文件会持续积累。
+
+如需 Redis，安装 PHP Redis 扩展，配置 `REDIS_HOST`、`REDIS_PORT` 和 `REDIS_PASSWORD`，再设 `SESSION_DRIVER=redis`。Redis 按会话有效期自动过期，无需文件清理任务。切换驱动不会迁移登录状态，请预留重新登录的时间。已缓存配置的站点需重新执行 `php artisan config:cache`，使用 Octane 时还需重启服务。
+
 ## 🧰 小春的工作台
 
 开发前端时，保留 PHP 服务，另开一个终端运行 `bun run dev`。Vite 使用 `http://localhost:8080` 提供热更新，请从 PHP 站点访问页面。停止开发后，运行 `bun run build` 让 Twig 重新引用生产资源。构建会刷新 `public/app/`，请勿在其中存放自定义文件。
